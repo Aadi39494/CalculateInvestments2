@@ -2546,7 +2546,7 @@ function calculate(){
     // Nominal and real portfolios are accumulated side-by-side, with each current
     // deposit added at the current timestep and each balance earning its respective rate.
     corpus = corpus * (1 + monthlyNominalRate) + monthlySip;
-    realCorpus = realCorpus * (1 + monthlyRealRate) + monthlySip;
+    realCorpus = realCorpus * (1 + monthlyRealRate) + realMonthlyDeposit;
 
     if(periodUnit === 'months' || m % 12 === 0 || m === months){
       const pointCapitalGain = Math.max(0, corpus - invested);
