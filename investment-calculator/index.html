@@ -3384,6 +3384,25 @@ function initializeLaunchIntro(){
       dashboard.removeAttribute('aria-hidden');
       window.setTimeout(() => dashboard.classList.remove('launch-dashboard-entered'), 750);
     }
+
+    // Finalize the selected calculator only after onboarding has finished and the
+    // dashboard is visible. Earlier startup calculations can run while the
+    // dashboard is inert/hidden and before the chosen currency has settled.
+    // Re-reading the live inputs here prevents a stale first-load SIP projection.
+    window.requestAnimationFrame(() => {
+      window.requestAnimationFrame(() => {
+        const calculateVisibleTool = {
+          sip: calculate,
+          swp: calculateSwp,
+          fire: calculateFire,
+          emi: calculateEmi,
+          rentbuy: calculateRentBuy,
+          salary: calculateSalary
+        }[activeTool];
+        if (typeof calculateVisibleTool === 'function') calculateVisibleTool();
+        setResponsivePageState();
+      });
+    });
   }
 
   function showCurrencyChooser(){
