@@ -4742,13 +4742,35 @@ if(hasSharedPlanOnInitialLoad && defaultCurrencySelect){
   applySiteCurrency(defaultCurrencySelect.value,false);
 }
 
-// After any calculator's existing Calculate handler runs, return to the page top instantly.
-// This shared listener leaves every calculator's calculation logic and visuals untouched.
+// Keep the established desktop behaviour, but on phones take users directly to
+// the newly updated results for every calculator. SIP already has its own
+// dedicated mobile input/results screen, so leave that flow untouched.
 document.addEventListener('click', function(event){
   const target = event.target instanceof Element ? event.target : null;
-  const calculateButton = target ? target.closest('.primary') : null;
+  if (!target) return;
+  const calculateButton = target.closest(
+    '#calculateSwpButton, #calculateFireButton, #calculateEmiButton, #calculateRentBuyButton, #calculateSalaryButton'
+  );
   if (!calculateButton) return;
-  window.requestAnimationFrame(function(){ window.scrollTo(0, 0); });
+
+  window.requestAnimationFrame(function(){
+    const isMobile = window.matchMedia && window.matchMedia('(max-width: 620px)').matches;
+    if (isMobile) {
+      const activeView = document.getElementById({
+        swp: 'swpToolView',
+        fire: 'fireToolView',
+        emi: 'emiToolView',
+        rentbuy: 'rentBuyToolView',
+        salary: 'salaryToolView'
+      }[activeTool]);
+      const resultsCard = activeView && activeView.querySelector('.results');
+      if (resultsCard) {
+        resultsCard.scrollIntoView({ block: 'start', behavior: 'auto' });
+      }
+      return;
+    }
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  });
 });
 
 </script>
