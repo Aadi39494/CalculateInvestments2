@@ -3259,6 +3259,33 @@ function setActiveTool(tool, updateUrl = true){
   Object.entries(toolTabs).forEach(([key, tab]) => { if (tab) tab.setAttribute('aria-selected', String(activeTool === key)); });
   setResponsivePageState();
 
+  // Keep the browser tab title in sync with the calculator that is actually visible.
+  const toolTitles = {
+    sip: 'SIP Investment Calculator | Calculate Investments',
+    swp: 'SWP Withdrawal Calculator | Calculate Investments',
+    fire: 'FIRE Calculator | Calculate Investments',
+    emi: 'Loan & EMI Calculator | Calculate Investments',
+    rentbuy: 'Rent vs Buy Calculator | Calculate Investments',
+    salary: 'In-Hand Salary Calculator | Calculate Investments'
+  };
+  document.title = toolTitles[activeTool] || 'Calculate Investments';
+
+  // Recalculate after the selected panel is visible. This avoids rendering a
+  // calculator against a hidden/zero-width panel and removes the need for refresh.
+  if (changed) {
+    const calculateSelectedTool = {
+      sip: calculate,
+      swp: calculateSwp,
+      fire: calculateFire,
+      emi: calculateEmi,
+      rentbuy: calculateRentBuy,
+      salary: calculateSalary
+    }[activeTool];
+    if (typeof calculateSelectedTool === 'function') {
+      requestAnimationFrame(() => calculateSelectedTool());
+    }
+  }
+
   if (updateUrl) {
     const url = new URL(window.location.href);
     const nextPath = TOOL_ROUTE_PATHS[activeTool] || '/';
