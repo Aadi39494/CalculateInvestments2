@@ -3519,6 +3519,14 @@ function updateArticlesEntryForCurrency(){
   link.firstChild.textContent=label+' ';
 }
 updateArticlesEntryForCurrency();
+
+// Re-sync the Articles shortcut whenever the calculator is restored from the
+// browser back/forward cache. This keeps its destination aligned with the
+// persisted currency after visiting the Articles library and returning.
+window.addEventListener('pageshow',()=>{
+  updateArticlesEntryForCurrency();
+});
+
 document.addEventListener('change',event=>{
   if(event.target?.matches('#currencySelect,#swpCurrencySelect,#fireCurrencySelect,#emiCurrencySelect,#rentBuyCurrencySelect,#salaryCurrencySelect')){
     updateArticlesEntryForCurrency();
