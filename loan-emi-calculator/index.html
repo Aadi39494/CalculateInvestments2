@@ -4789,7 +4789,18 @@ document.addEventListener('click', function(event){
       }
       return;
     }
-    window.scrollTo({ top: 0, behavior: 'auto' });
+    const activeView = document.getElementById({
+      swp: 'swpToolView',
+      fire: 'fireToolView',
+      emi: 'emiToolView',
+      rentbuy: 'rentBuyToolView',
+      salary: 'salaryToolView'
+    }[activeTool]);
+    const resultsCard = activeView && activeView.querySelector('.results');
+    if (resultsCard) {
+      const top = resultsCard.getBoundingClientRect().top + window.scrollY - 24;
+      window.scrollTo({ top: Math.max(0, top), behavior: 'auto' });
+    }
   });
 });
 
