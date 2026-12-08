@@ -3334,12 +3334,11 @@ function initializeLaunchIntro(){
   const onboardingLogo = document.getElementById('onboardingLogo');
   const root = document.documentElement;
   const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  // Show the currency chooser only until the visitor has made a saved choice.
-  // On returning visits and refreshes, restore the saved currency and show the
-  // calculator dashboard immediately so the Articles shortcut remains available.
-  // Users can still change currency from the calculator selectors at any time.
-  // Shared-plan URLs also restore their state immediately and bypass the chooser.
-  const shouldShow = !hasSharedPlanOnInitialLoad && !savedSiteCurrencyOnLoad;
+  // Show the currency chooser whenever the site is opened normally, including
+  // returning visits and page refreshes. The saved currency remains selected as
+  // the starting value; choosing another currency updates the saved preference.
+  // Shared-plan URLs restore their state immediately and bypass the chooser.
+  const shouldShow = !hasSharedPlanOnInitialLoad;
 
   // Shared-plan URLs restore their state immediately and bypass both onboarding stages.
   if (!overlay || !shouldShow) {
