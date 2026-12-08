@@ -1275,11 +1275,11 @@
       'emiCurrencySelect','rentBuyCurrencySelect','salaryCurrencySelect'];
     ids.forEach(function (id) {
       var select = document.getElementById(id);
-      if (select) {
-        select.value = code;
-        select.dispatchEvent(new Event('change', { bubbles: true }));
-      }
+      if (select) select.value = code;
     });
+    /* Trigger the site's shared currency handler once, not once per calculator. */
+    var mainCurrency = document.getElementById('currencySelect');
+    if (mainCurrency) mainCurrency.dispatchEvent(new Event('change', { bubbles: true }));
 
     var overlay = document.getElementById('launchIntro');
     var onboarding = document.getElementById('currencyOnboarding');
@@ -1302,7 +1302,8 @@
     window.requestAnimationFrame(function () {
       try {
         if (typeof applySiteCurrency === 'function') applySiteCurrency(code, true);
-        var active = window.activeTool || 'sip';
+        var selectedTab = document.querySelector('.tool-tab[aria-selected="true"][data-tool]');
+        var active = selectedTab ? selectedTab.getAttribute('data-tool') : 'sip';
         var refresh = {
           sip: window.calculate,
           swp: window.calculateSwp,
