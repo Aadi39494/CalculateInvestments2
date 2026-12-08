@@ -3475,6 +3475,7 @@ function setStartupTaxResidenceForCurrency(code){
     // One choice establishes the default currency across every calculator.
     // Each calculator keeps its own selector so the user can change it later.
     applySiteCurrency(code,true);
+    updateArticlesEntryForCurrency();
     setStartupTaxResidenceForCurrency(code);
     // Refresh the original SIP/SWP projections after the shared currency update.
     calculate();
