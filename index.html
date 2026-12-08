@@ -4762,6 +4762,9 @@ function applySiteCurrency(code, resetAmounts = true){
 // This restores every selector and display on refresh, not just the SIP dropdown.
 if(savedSiteCurrencyOnLoad && !hasSharedPlanOnInitialLoad){
   applySiteCurrency(savedSiteCurrencyOnLoad,false);
+  // Re-sync the Articles shortcut after restoring the saved currency on refresh.
+  // The shortcut is initially rendered before the shared currency is reapplied.
+  updateArticlesEntryForCurrency();
 }
 
 // Capture the change before individual tool listeners run, ensuring a selection
