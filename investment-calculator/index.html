@@ -3017,8 +3017,15 @@ function handleCalculateClick(){
     });
     return;
   }
-  // Desktop keeps its existing same-page calculation behaviour unchanged.
+  // Desktop only: after calculating, bring the results panel into view so
+  // the user can immediately see the updated values without manually scrolling.
   calculate();
+  requestAnimationFrame(() => {
+    const resultsCard = document.querySelector('#sipToolView .card.results') || document.querySelector('.card.results');
+    if (!resultsCard) return;
+    const top = resultsCard.getBoundingClientRect().top + window.scrollY - 24;
+    window.scrollTo({ top: Math.max(0, top), behavior: 'auto' });
+  });
 }
 
 function returnToCalculatorInputs(){
