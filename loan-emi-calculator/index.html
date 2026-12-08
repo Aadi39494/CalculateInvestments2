@@ -4861,7 +4861,7 @@ document.addEventListener('click', function(event){
       const currency=document.getElementById(tool?.[2])?.value||'Selected currency';
       const visible=el=>!!(el.getClientRects().length)&&getComputedStyle(el).visibility!=='hidden';
       const inputs=[...inputPanel.querySelectorAll('input,select,textarea')]
-        .filter(el=>visible(el)&&el.type!=='hidden'&&(el.type!=='checkbox'||el.checked))
+        .filter(el=>el.type!=='hidden'&&!el.closest('[hidden]')&&(el.type!=='checkbox'||el.checked))
         .map(el=>{
           const linked=el.id?inputPanel.querySelector('label[for="'+CSS.escape(el.id)+'"]'):null;
           const label=el.closest('label')||linked;
