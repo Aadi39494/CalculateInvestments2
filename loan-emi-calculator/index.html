@@ -4802,48 +4802,89 @@ document.addEventListener('click', function(event){
     ['rentBuyToolView','Rent vs Buy Report','rentBuyCurrencySelect'],
     ['salaryToolView','In-Hand Salary Report','salaryCurrencySelect']
   ];
-  function activeTool(){return tools.find(x=>{const e=document.getElementById(x[0]);return e&&!e.hidden;})||tools[0];}
-  function addReportButton(){
+  const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const clean=value=>String(value??'').replace(/\s+/g,' ').trim();
+  function addReportButtons(){
     tools.forEach(([viewId])=>{
       const view=document.getElementById(viewId),results=view?.querySelector('.results');
       if(!results||results.querySelector('.pdf-report-button'))return;
       const button=document.createElement('button');
-      button.type='button';button.className='pdf-report-button';button.textContent='↓ Download PDF Report';
+      button.type='button';button.className='pdf-report-button';
+      button.innerHTML='<span aria-hidden="true">↓</span> Download PDF Report';
       button.addEventListener('click',()=>downloadReport(viewId));
       const heading=results.querySelector('.section-heading-row,.results-heading,.mobile-results-heading');
       (heading||results).insertAdjacentElement(heading?'afterend':'afterbegin',button);
     });
   }
   function downloadReport(viewId){
-    const view=document.getElementById(viewId),result=view?.querySelector('.results');
-    const inputPanel=view?.querySelector('.inputs');
+    const view=document.getElementById(viewId),result=view?.querySelector('.results'),inputPanel=view?.querySelector('.inputs');
     if(!view||!result||!inputPanel){window.alert('Calculate your results first, then generate the PDF report.');return;}
-    const title= view.querySelector('h1,h2,h3')?.textContent?.trim()||'Financial Report';
-    const currencyId=tools.find(x=>x[0]===viewId)?.[2];
-    const currency=document.getElementById(currencyId)?.value||'Selected currency';
-    const inputs=[...inputPanel.querySelectorAll('input,select,textarea')].filter(el=>el.type!=='checkbox'||el.checked).map(el=>{
-      const label=el.id?inputPanel.querySelector('label[for="'+CSS.escape(el.id)+'"]'):null;
-      const name=(label?.innerText||el.getAttribute('aria-label')||el.name||el.id||'Input').replace(/\s+/g,' ').trim();
-      let value=el.type==='checkbox'?'Yes':el.value;
-      if(el.tagName==='SELECT')value=el.selectedOptions[0]?.textContent||value;
-      return '<tr><th>'+escapeHtml(name)+'</th><td>'+escapeHtml(value)+'</td></tr>';
-    }).filter(row=>!row.includes('<td></td>')).join('');
-    const clone=result.cloneNode(true);
-    clone.querySelectorAll('.pdf-report-button,.back-to-inputs,button').forEach(el=>el.remove());
-    clone.querySelectorAll('canvas').forEach(canvas=>{try{const img=document.createElement('img');img.src=canvas.toDataURL('image/png');img.style.cssText='width:100%;max-height:280px;object-fit:contain';canvas.replaceWith(img);}catch(e){canvas.remove();}});
-    clone.querySelectorAll('[hidden]').forEach(el=>el.remove());
-    const report=window.open('','_blank');
-    if(!report){window.alert('Please allow pop-ups to generate your PDF report.');return;}
-    report.document.open();
-    report.document.write('<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+escapeHtml(title)+'</title><style>'+
-      '@page{size:A4;margin:16mm}*{box-sizing:border-box}body{font:13px/1.55 Arial,sans-serif;color:#172033;margin:0}header{border-bottom:3px solid #2563eb;padding:0 0 16px;margin-bottom:22px}h1{font-size:25px;margin:0 0 5px}h2,h3{break-after:avoid;color:#172033}p,.muted{color:#64748b}.brand{font-size:11px;font-weight:bold;letter-spacing:2px;color:#2563eb;margin-bottom:8px}.meta{font-size:11px;color:#64748b}.inputs{margin:20px 0}.inputs h2{font-size:16px}table{width:100%;border-collapse:collapse;font-size:11px;margin:10px 0 18px}th,td{text-align:left;padding:7px 9px;border-bottom:1px solid #e5eaf1;vertical-align:top}th{width:48%;color:#526176;font-weight:600}td{font-weight:700;overflow-wrap:anywhere}.card,.hero-box,.stat,.chart-card{break-inside:avoid;box-shadow:none!important;border:1px solid #e2e8f0!important;border-radius:9px!important;margin-bottom:12px;padding:12px!important}.hero{display:grid;grid-template-columns:1fr 1fr;gap:10px}.big{font-size:22px!important}.chart-card img{max-width:100%}.table-wrap{overflow:visible!important}.table-wrap table{min-width:0!important;font-size:9px}.footer{margin-top:20px;border-top:1px solid #e5eaf1;padding-top:10px;font-size:10px;color:#64748b}button{display:none!important}canvas{max-width:100%}section{break-inside:auto}tr{break-inside:avoid}'+
-      '</style></head><body><header><div class="brand">CALCULATE INVESTMENTS</div><h1>'+escapeHtml(title)+'</h1><div class="meta">Generated '+new Date().toLocaleString()+' · Display currency: '+escapeHtml(currency)+'</div><p>Personalised estimate based on the inputs and assumptions entered in the calculator. Results are illustrative and are not guaranteed.</p></header><section class="inputs"><h2>Your Inputs</h2><table>'+inputs+'</table></section><main>'+clone.innerHTML+'</main><footer class="footer">Prepared by CalculateInvestments.com · Estimates depend on the assumptions supplied. This report is for informational purposes and is not financial advice.</footer><script>window.onload=()=>setTimeout(()=>window.print(),350);<\/script></body></html>');
-    report.document.close();
+    const tool=tools.find(item=>item[0]===viewId);
+    const title=tool?.[1]||view.querySelector('h1,h2,h3')?.textContent?.trim()||'Financial Report';
+    const currency=document.getElementById(tool?.[2])?.value||'Selected currency';
+    const inputRows=[...inputPanel.querySelectorAll('input,select,textarea')]
+      .filter(el=>el.type!=='checkbox'||el.checked)
+      .map(el=>{
+        const label=el.id?inputPanel.querySelector('label[for="'+CSS.escape(el.id)+'"]'):null;
+        const name=clean(label?.innerText||el.getAttribute('aria-label')||el.name||el.id||'Input');
+        const value=el.type==='checkbox'?'Included':el.tagName==='SELECT'?(el.selectedOptions[0]?.textContent||el.value):el.value;
+        return value!==''?'<tr><th>'+esc(name)+'</th><td>'+esc(value)+'</td></tr>':'';
+      }).filter(Boolean).join('');
+    const metrics=[...result.querySelectorAll('.hero-box,.stat')].map(card=>{
+      const label=clean(card.querySelector('.kicker,.label')?.innerText||'Result');
+      const value=clean(card.querySelector('.big,.value')?.innerText||card.innerText);
+      const sub=clean(card.querySelector('.sub')?.innerText||'');
+      return value?'<article class="metric"><div class="metric-label">'+esc(label)+'</div><div class="metric-value">'+esc(value)+'</div>'+(sub?'<div class="metric-sub">'+esc(sub)+'</div>':'')+'</article>':'';
+    }).filter(Boolean).join('');
+    let chart='';
+    const canvas=result.querySelector('canvas');
+    if(canvas){try{const src=canvas.toDataURL('image/png');if(src&&src!=='data:,')chart='<section class="section chart-section"><div class="section-title">Growth overview</div><img class="chart-image" src="'+src+'" alt="Calculator projection chart"></section>';}catch(error){}}
+    let schedule='';
+    const tables=[...result.querySelectorAll('table')];
+    let best=null,bestScore=-1;
+    tables.forEach(table=>{
+      const headers=[...table.querySelectorAll('thead th')].map(th=>clean(th.innerText));
+      const rows=[...table.querySelectorAll('tbody tr')];
+      if(!headers.length||!rows.length)return;
+      const score=headers.length+Math.min(rows.length,20);
+      if(score>bestScore){best={headers,rows};bestScore=score;}
+    });
+    if(best){
+      const wanted=[
+        best.headers.findIndex(h=>/period|year|month|age|stage/i.test(h)),
+        best.headers.findIndex(h=>/total invested|invested/i.test(h)),
+        best.headers.findIndex(h=>/portfolio value|future value|ending corpus|closing balance|corpus/i.test(h)),
+        best.headers.findIndex(h=>/real value|inflation.adjusted/i.test(h))
+      ].filter((index,i,array)=>index>=0&&array.indexOf(index)===i).slice(0,4);
+      const indexes=wanted.length?wanted:[0,...best.headers.map((_,i)=>i).filter(i=>i!==0).slice(0,2)];
+      const chosenRows=[best.rows[0],best.rows[Math.floor((best.rows.length-1)/2)],best.rows[best.rows.length-1]]
+        .filter((row,i,array)=>array.indexOf(row)===i);
+      const head='<tr>'+indexes.map(i=>'<th>'+esc(best.headers[i])+'</th>').join('')+'</tr>';
+      const body=chosenRows.map(row=>{
+        const cells=[...row.querySelectorAll('th,td')];
+        return '<tr>'+indexes.map(i=>'<td>'+esc(clean(cells[i]?.innerText||''))+'</td>').join('')+'</tr>';
+      }).join('');
+      schedule='<section class="section"><div class="section-title">Selected projection</div><table class="schedule"><thead>'+head+'</thead><tbody>'+body+'</tbody></table><div class="small-note">Showing key checkpoints from the calculator projection.</div></section>';
+    }
+    const popup=window.open('','_blank');
+    if(!popup){window.alert('Please allow pop-ups to generate your PDF report.');return;}
+    const html='<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+esc(title)+'</title><style>'+
+      '@page{size:A4;margin:14mm}*{box-sizing:border-box}body{margin:0;background:#fff;color:#17243b;font:11px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}.report{max-width:100%;margin:0 auto}.topline{height:4px;background:#2458d3;border-radius:4px;margin-bottom:18px}.brand{font-size:9px;font-weight:800;letter-spacing:2px;color:#2458d3}.report-title{font-size:25px;line-height:1.15;letter-spacing:-.6px;margin:5px 0 4px;color:#101b30}.meta{font-size:9px;color:#64748b}.intro{margin:10px 0 16px;color:#58677d;font-size:10px}.section{margin:15px 0 0;break-inside:avoid}.section-title{font-size:12px;font-weight:800;color:#182943;margin:0 0 8px}.metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.metric{min-width:0;padding:11px 12px;border:1px solid #e2e8f0;border-radius:9px;background:#f8faff;break-inside:avoid}.metric-label{font-size:8px;text-transform:uppercase;letter-spacing:.7px;font-weight:800;color:#65748a}.metric-value{font-size:18px;line-height:1.25;font-weight:800;letter-spacing:-.3px;color:#13233d;overflow-wrap:anywhere;margin-top:3px}.metric-sub{font-size:8px;color:#748198;margin-top:3px}.inputs{width:100%;border-collapse:collapse;table-layout:fixed}.inputs th,.inputs td{padding:6px 8px;border-bottom:1px solid #edf0f5;text-align:left;vertical-align:top;overflow-wrap:anywhere}.inputs th{width:46%;font-weight:600;color:#68768b}.inputs td{font-weight:700;color:#1b2a42}.schedule{width:100%;border-collapse:collapse;table-layout:fixed;font-size:9px}.schedule th{background:#f0f4fb;color:#4a5c76;font-size:8px;text-align:left;font-weight:800;padding:7px 6px;overflow-wrap:anywhere}.schedule td{padding:7px 6px;border-bottom:1px solid #e8edf4;vertical-align:top;overflow-wrap:anywhere;font-weight:650}.schedule th:first-child,.schedule td:first-child{width:20%}.small-note{font-size:8px;color:#8490a2;margin-top:5px}.chart-image{display:block;width:100%;max-height:190px;object-fit:contain;border:1px solid #e7ebf2;border-radius:9px;padding:8px}.footer{margin-top:18px;padding-top:9px;border-top:1px solid #e5eaf1;color:#778398;font-size:8px}.footer strong{color:#40516b}.pdf-report-button{display:block;width:100%;margin:0 0 14px;padding:13px 16px;border:1px solid #cbdaf5;border-radius:12px;background:#eff5ff;color:#1d4ed8;font:800 14px system-ui;cursor:pointer;min-height:46px}.pdf-report-button:hover{background:#e4eeff}@media print{.pdf-report-button{display:none!important}}'+
+      '</style></head><body><main class="report"><div class="topline"></div><div class="brand">CALCULATE INVESTMENTS</div><h1 class="report-title">'+esc(title)+'</h1><div class="meta">Generated '+esc(new Date().toLocaleString())+' &nbsp;·&nbsp; Display currency: '+esc(currency)+'</div><p class="intro">A concise snapshot of your plan, based on the assumptions entered in the calculator. Projections are illustrative and are not guaranteed.</p>'+
+      (metrics?'<section class="section"><div class="section-title">At a glance</div><div class="metrics">'+metrics+'</div></section>':'')+
+      '<section class="section"><div class="section-title">Your inputs</div><table class="inputs"><tbody>'+inputRows+'</tbody></table></section>'+schedule+chart+
+      '<footer class="footer"><strong>CalculateInvestments.com</strong> &nbsp;·&nbsp; For informational purposes only; not financial advice. Actual results may differ.</footer></main><script>window.onload=()=>setTimeout(()=>window.print(),500);<\/script></body></html>';
+    popup.document.open();popup.document.write(html);popup.document.close();
   }
-  function escapeHtml(value){return String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
-  const style=document.createElement('style');style.textContent='.pdf-report-button{display:block;width:100%;margin:0 0 14px;padding:13px 16px;border:1px solid #cbdaf5;border-radius:12px;background:#eff5ff;color:#1d4ed8;font:800 14px system-ui;cursor:pointer;min-height:46px}.pdf-report-button:hover{background:#e4eeff}@media print{.pdf-report-button{display:none!important}}';document.head.appendChild(style);
-  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',addReportButton);else addReportButton();
-  new MutationObserver(addReportButton).observe(document.body,{childList:true,subtree:true});
+  function installStyle(){
+    if(document.getElementById('pdf-report-style'))return;
+    const style=document.createElement('style');style.id='pdf-report-style';
+    style.textContent='.pdf-report-button{display:block;width:100%;margin:0 0 14px;padding:13px 16px;border:1px solid #cbdaf5;border-radius:12px;background:#eff5ff;color:#1d4ed8;font:800 14px system-ui;cursor:pointer;min-height:46px}.pdf-report-button:hover{background:#e4eeff}@media print{.pdf-report-button{display:none!important}}';
+    document.head.appendChild(style);
+  }
+  installStyle();
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',addReportButtons);else addReportButtons();
+  new MutationObserver(addReportButtons).observe(document.body,{childList:true,subtree:true});
 })();
 </script>
 </body>
