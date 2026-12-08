@@ -1279,7 +1279,7 @@
         <button type="button" class="currency-choice-button" data-currency="AUD">🇦🇺 AUD (Australian Dollar)</button>
       </div>
     </section>
-    <div class="articles-entry onboarding-articles-entry"><a id="onboardingArticlesEntryLink" href="/articles/?region=india">Explore India Articles <span aria-hidden="true">↗</span></a></div>
+    
   </div>
 </div>
 <div class="wrap">
@@ -3511,7 +3511,7 @@ initializeLaunchIntro();
 
 // Keep the article-library shortcut aligned with the currently selected currency.
 function updateArticlesEntryForCurrency(){
-  const links=[document.getElementById('articlesEntryLink'),document.getElementById('onboardingArticlesEntryLink')].filter(Boolean);
+  const links=[document.getElementById('articlesEntryLink')].filter(Boolean);
   const code=(document.getElementById('currencySelect')?.value||savedSiteCurrencyOnLoad||'USD').toUpperCase();
   if(!links.length)return;
   const region=code==='INR'?'india':code==='USD'?'us':code==='GBP'?'uk':'global';
