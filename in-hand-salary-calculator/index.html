@@ -4829,7 +4829,7 @@ document.addEventListener('click', function(event){
         const linked=el.id?inputPanel.querySelector('label[for="'+CSS.escape(el.id)+'"]'):null;
         const label=el.closest('label')||linked;
         const byId=el.getAttribute('aria-labelledby');
-        const external=byId?byId.split(/\\s+/).map(id=>document.getElementById(id)?.innerText||'').join(' '):'';
+        const external=byId?byId.split(/\s+/).map(id=>document.getElementById(id)?.innerText||'').join(' '):'';
         const name=clean(label?.innerText||external||el.getAttribute('aria-label')||el.dataset.label||el.name||el.id||'Input');
         const value=el.type==='checkbox'?'Yes':el.tagName==='SELECT'?(el.selectedOptions[0]?.textContent||el.value):el.value;
         return name&&value!==''?{name,value:String(value)}:null;
