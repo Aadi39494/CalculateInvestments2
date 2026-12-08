@@ -4802,82 +4802,126 @@ document.addEventListener('click', function(event){
     ['rentBuyToolView','Rent vs Buy Report','rentBuyCurrencySelect'],
     ['salaryToolView','In-Hand Salary Report','salaryCurrencySelect']
   ];
-  const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  const clean=value=>String(value??'').replace(/\s+/g,' ').trim();
+  const clean=value=>String(value??'').replace(/\\s+/g,' ').trim();
+  const safe=(value,max=90)=>clean(value).slice(0,max);
+  let libraryReady=false;
+  let libraryError=null;
+  function loadScript(url){
+    return new Promise((resolve,reject)=>{
+      const script=document.createElement('script');
+      script.src=url;script.async=true;
+      script.onload=()=>window.jspdf?.jsPDF?resolve():reject(new Error('PDF engine did not initialize'));
+      script.onerror=()=>reject(new Error('Could not load '+url));
+      document.head.appendChild(script);
+    });
+  }
+  function preparePdfEngine(){
+    if(window.jspdf?.jsPDF)return Promise.resolve();
+    if(window.__ciPdfEnginePromise)return window.__ciPdfEnginePromise;
+    window.__ciPdfEnginePromise=loadScript('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.2/jspdf.umd.min.js')
+      .catch(()=>loadScript('https://cdn.jsdelivr.net/npm/jspdf@2.5.2/dist/jspdf.umd.min.js'));
+    return window.__ciPdfEnginePromise;
+  }
+  const pdfEnginePromise=preparePdfEngine().then(()=>{
+    libraryReady=true;libraryError=null;addReportButtons();
+  }).catch(error=>{
+    libraryError=error;libraryReady=false;addReportButtons();
+    console.error('Calculate Investments PDF engine failed to load:',error);
+  });
   function addReportButtons(){
     tools.forEach(([viewId])=>{
       const view=document.getElementById(viewId),results=view?.querySelector('.results');
-      if(!results||results.querySelector('.pdf-report-button'))return;
-      const button=document.createElement('button');
-      button.type='button';button.className='pdf-report-button';
-      button.innerHTML='<span aria-hidden="true">↓</span> Download PDF Report';
-      button.addEventListener('click',()=>downloadReport(viewId));
-      const heading=results.querySelector('.section-heading-row,.results-heading,.mobile-results-heading');
-      (heading||results).insertAdjacentElement(heading?'afterend':'afterbegin',button);
+      if(!results)return;
+      let button=results.querySelector('.pdf-report-button');
+      if(!button){
+        button=document.createElement('button');
+        button.type='button';button.className='pdf-report-button';
+        button.addEventListener('click',()=>downloadReport(viewId,button));
+        const heading=results.querySelector('.section-heading-row,.results-heading,.mobile-results-heading');
+        (heading||results).insertAdjacentElement(heading?'afterend':'afterbegin',button);
+      }
+      button.disabled=!libraryReady;
+      button.textContent=libraryReady?'↓  Download PDF Report':(libraryError?'PDF engine unavailable — reload to retry':'Preparing PDF download…');
+      button.setAttribute('aria-label',button.textContent);
     });
   }
-  function downloadReport(viewId){
+  function downloadReport(viewId,button){
+    if(!libraryReady||!window.jspdf?.jsPDF){
+      window.alert('The PDF engine is still loading. Please wait a moment and try again.');
+      return;
+    }
     const view=document.getElementById(viewId),result=view?.querySelector('.results'),inputPanel=view?.querySelector('.inputs');
-    if(!view||!result||!inputPanel){window.alert('Calculate your results first, then generate the PDF report.');return;}
-    const tool=tools.find(item=>item[0]===viewId),title=tool?.[1]||'Financial Report';
-    const currency=document.getElementById(tool?.[2])?.value||'Selected currency';
-    const button=view.querySelector('.pdf-report-button');
-    const getText=id=>clean(view.querySelector('#'+id)?.innerText||'');
-    const inputs=[...inputPanel.querySelectorAll('input,select,textarea')]
-      .filter(el=>el.type!=='hidden'&&(el.type!=='checkbox'||el.checked))
-      .map(el=>{
-        const linked=el.id?inputPanel.querySelector('label[for="'+CSS.escape(el.id)+'"]'):null;
-        const label=el.closest('label')||linked,byId=el.getAttribute('aria-labelledby');
-        const external=byId?byId.split(/\s+/).map(id=>document.getElementById(id)?.innerText||'').join(' '):'';
-        const name=clean(label?.innerText||external||el.getAttribute('aria-label')||el.dataset.label||el.name||el.id||'Input');
-        const value=el.type==='checkbox'?'Yes':el.tagName==='SELECT'?(el.selectedOptions[0]?.textContent||el.value):el.value;
-        return name&&value!==''?{name,value:String(value)}:null;
-      }).filter(Boolean).slice(0,12);
-    const metrics=[
-      ['Nominal future value',getText('futureValue')||getText('swpFutureValue')||getText('fireCorpus')||getText('emiTotalInterest')],
-      ['Inflation-adjusted value',getText('realValue')||getText('swpInflationAdjusted')||getText('fireRealCorpus')],
-      ['Total invested',getText('invested')||getText('swpTotalInvested')||getText('fireTotalInvested')],
-      ['Estimated gains / ending SIP',getText('gains')||getText('endingSip')||getText('salaryMonthlyTakeHome')||getText('rentBuyFuturePropertyValue')]
-    ].filter(item=>item[1]).slice(0,4);
-    const chartCanvas=result.querySelector('canvas');
-    let chartData=null;
-    if(chartCanvas){try{chartData=chartCanvas.toDataURL('image/png');if(chartData==='data:,')chartData=null;}catch(error){}}
-    if(button){button.disabled=true;button.textContent='Preparing PDF…';}
-    loadPdfLibrary().then(()=>{
-      const JsPDF=window.jspdf?.jsPDF;if(!JsPDF)throw new Error('PDF engine did not load');
-      const pdf=new JsPDF({orientation:'portrait',unit:'mm',format:'a4',compress:true});
-      const W=210,H=297,L=15,R=15,C=W-L-R;
-      const navy=[18,35,62],blue=[39,97,218],green=[20,145,101],muted=[99,115,138],pale=[242,247,255],paleGreen=[237,249,244],line=[222,230,241],white=[255,255,255];
-      const safe=(v,max=72)=>String(v??'').replace(/\s+/g,' ').trim().slice(0,max);
-      pdf.setFillColor(...navy);pdf.rect(0,0,W,38,'F');
-      pdf.setFillColor(...blue);pdf.roundedRect(L,10,25,2,1,1,'F');
-      pdf.setFont('helvetica','bold');pdf.setFontSize(8);pdf.setTextColor(190,211,246);pdf.text('CALCULATE INVESTMENTS',L,18);
-      pdf.setFontSize(19);pdf.setTextColor(...white);pdf.text(safe(title,55),L,28);
-      pdf.setFont('helvetica','normal');pdf.setFontSize(7.5);pdf.setTextColor(218,228,244);
-      pdf.text('Generated '+new Date().toLocaleDateString()+'   |   Currency: '+safe(currency,24),L,34);
-      let y=47;
-      pdf.setFont('helvetica','bold');pdf.setFontSize(10);pdf.setTextColor(...navy);pdf.text('Portfolio summary',L,y);y+=5;
-      const gap=3,cardW=(C-gap)/2,cardH=19;
-      metrics.forEach((m,i)=>{
-        const x=L+(i%2)*(cardW+gap),cy=y+Math.floor(i/2)*(cardH+2);
-        pdf.setFillColor(...(i===1?paleGreen:pale));pdf.setDrawColor(...line);pdf.roundedRect(x,cy,cardW,cardH,2,2,'FD');
-        pdf.setFont('helvetica','bold');pdf.setFontSize(6.5);pdf.setTextColor(...muted);pdf.text(safe(m[0].toUpperCase(),42),x+3,cy+5);
-        pdf.setFontSize(11.5);pdf.setTextColor(...(i===1?green:navy));pdf.text(safe(m[1],42),x+3,cy+13,{maxWidth:cardW-6});
+    if(!view||!result||!inputPanel){
+      window.alert('Calculate your results first, then generate the PDF report.');
+      return;
+    }
+    try{
+      const tool=tools.find(item=>item[0]===viewId);
+      const title=tool?.[1]||'Financial Report';
+      const currency=document.getElementById(tool?.[2])?.value||'Selected currency';
+      const visible=el=>!!(el.getClientRects().length)&&getComputedStyle(el).visibility!=='hidden';
+      const inputs=[...inputPanel.querySelectorAll('input,select,textarea')]
+        .filter(el=>visible(el)&&el.type!=='hidden'&&(el.type!=='checkbox'||el.checked))
+        .map(el=>{
+          const linked=el.id?inputPanel.querySelector('label[for="'+CSS.escape(el.id)+'"]'):null;
+          const label=el.closest('label')||linked;
+          const external=el.getAttribute('aria-labelledby')?.split(/\\s+/).map(id=>document.getElementById(id)?.innerText||'').join(' ');
+          const name=clean(label?.innerText||external||el.getAttribute('aria-label')||el.dataset.label||el.name||el.id||'Input');
+          const value=el.type==='checkbox'?'Yes':el.tagName==='SELECT'?(el.selectedOptions[0]?.textContent||el.value):el.value;
+          return name&&value!==''?{name,value:String(value)}:null;
+        }).filter(Boolean).slice(0,16);
+      const metrics=[];
+      const addMetric=(label,value)=>{value=clean(value);if(value&&value!=='—'&&!metrics.some(m=>m.value===value))metrics.push({label,value});};
+      result.querySelectorAll('.hero-box').forEach(card=>{
+        const label=card.querySelector('.kicker')?.innerText||card.querySelector('.label')?.innerText||'Projected value';
+        const value=card.querySelector('.big,.value')?.innerText;
+        addMetric(label,value);
       });
-      y+=Math.ceil(metrics.length/2)*21+7;
-      pdf.setFont('helvetica','bold');pdf.setFontSize(10);pdf.setTextColor(...navy);pdf.text('Investment details',L,y);y+=4;
-      const colGap=5,colW=(C-colGap)/2,rowH=6.5;
+      result.querySelectorAll('.stats .stat').forEach(card=>{
+        const label=card.querySelector('.label')?.innerText||'Result';
+        const value=card.querySelector('.value')?.innerText;
+        addMetric(label,value);
+      });
+      if(!metrics.length){
+        [['futureValue','Nominal future value'],['realValue','Inflation-adjusted value'],['invested','Total invested'],['gains','Estimated gains'],['swpFinalCorpus','Final remaining corpus'],['swpInflationAdjusted','Inflation-adjusted value'],['fireFinalCorpus','Retirement corpus'],['salaryMonthlyTakeHome','Monthly take-home']].forEach(([id,label])=>addMetric(label,view.querySelector('#'+id)?.innerText));
+      }
+      const canvas=result.querySelector('canvas');
+      let chartData=null;
+      if(canvas){try{chartData=canvas.toDataURL('image/png');if(!chartData||chartData==='data:,')chartData=null;}catch(error){console.warn('PDF chart capture skipped:',error);}}
+      const JsPDF=window.jspdf.jsPDF;
+      const pdf=new JsPDF({orientation:'portrait',unit:'mm',format:'a4',compress:true});
+      const W=210,H=297,L=14,R=14,C=W-L-R;
+      const navy=[18,35,62],blue=[39,97,218],green=[20,145,101],muted=[99,115,138],pale=[242,247,255],paleGreen=[237,249,244],line=[222,230,241],white=[255,255,255];
+      pdf.setFillColor(...navy);pdf.rect(0,0,W,37,'F');
+      pdf.setFillColor(...blue);pdf.roundedRect(L,9,24,2,1,1,'F');
+      pdf.setFont('helvetica','bold');pdf.setFontSize(8);pdf.setTextColor(190,211,246);pdf.text('CALCULATE INVESTMENTS',L,17);
+      pdf.setFontSize(18);pdf.setTextColor(...white);pdf.text(safe(title,58),L,27);
+      pdf.setFont('helvetica','normal');pdf.setFontSize(7.5);pdf.setTextColor(218,228,244);
+      pdf.text('Generated '+new Date().toLocaleDateString()+'  |  Currency: '+safe(currency,24),L,33);
+      let y=44;
+      pdf.setFont('helvetica','bold');pdf.setFontSize(9.5);pdf.setTextColor(...navy);pdf.text('RESULTS SUMMARY',L,y);y+=4;
+      const gap=3,cardW=(C-gap)/2,cardH=17,shownMetrics=metrics.slice(0,6);
+      shownMetrics.forEach((m,i)=>{
+        const x=L+(i%2)*(cardW+gap),cy=y+Math.floor(i/2)*(cardH+2);
+        pdf.setFillColor(...(/inflation|real|purchasing/i.test(m.label)?paleGreen:pale));pdf.setDrawColor(...line);pdf.roundedRect(x,cy,cardW,cardH,2,2,'FD');
+        pdf.setFont('helvetica','bold');pdf.setFontSize(6.3);pdf.setTextColor(...muted);pdf.text(safe(m.label.toUpperCase(),44),x+3,cy+4.8);
+        pdf.setFontSize(10.5);pdf.setTextColor(...(/inflation|real|purchasing/i.test(m.label)?green:navy));
+        pdf.text(safe(m.value,45),x+3,cy+12.1,{maxWidth:cardW-6});
+      });
+      y+=Math.ceil(shownMetrics.length/2)*19+6;
+      pdf.setFont('helvetica','bold');pdf.setFontSize(9.5);pdf.setTextColor(...navy);pdf.text('YOUR INPUTS',L,y);y+=4;
+      const colGap=4,colW=(C-colGap)/2,rowH=6.2,rows=Math.ceil(inputs.length/2);
       inputs.forEach((item,i)=>{
         const col=i%2,row=Math.floor(i/2),x=L+col*(colW+colGap),yy=y+row*rowH;
         if(row%2===0){pdf.setFillColor(248,250,253);pdf.roundedRect(x,yy,colW,rowH,1,1,'F');}
-        pdf.setFont('helvetica','normal');pdf.setFontSize(6.8);pdf.setTextColor(...muted);
-        pdf.text(safe(item.name,37),x+2,yy+4.35,{maxWidth:colW*.54});
-        pdf.setFont('helvetica','bold');pdf.setTextColor(...navy);
-        pdf.text(safe(item.value,31),x+colW*.57,yy+4.35,{maxWidth:colW*.4,align:'right'});
+        pdf.setFont('helvetica','normal');pdf.setFontSize(6.3);pdf.setTextColor(...muted);
+        pdf.text(safe(item.name,38),x+2,yy+4.15,{maxWidth:colW*.53});
+        pdf.setFont('helvetica','bold');pdf.setFontSize(6.6);pdf.setTextColor(...navy);
+        pdf.text(safe(item.value,32),x+colW*.56,yy+4.15,{maxWidth:colW*.41,align:'right'});
       });
-      y+=Math.ceil(inputs.length/2)*rowH+7;
-      pdf.setFont('helvetica','bold');pdf.setFontSize(10);pdf.setTextColor(...navy);pdf.text('Growth projection',L,y);y+=4;
-      const chartH=66;
+      y+=rows*rowH+6;
+      pdf.setFont('helvetica','bold');pdf.setFontSize(9.5);pdf.setTextColor(...navy);pdf.text('GROWTH PROJECTION',L,y);y+=4;
+      const footerTop=H-17,remaining=Math.max(30,footerTop-y-18),chartH=Math.min(68,remaining);
       pdf.setDrawColor(...line);pdf.setFillColor(...white);pdf.roundedRect(L,y,C,chartH,2,2,'FD');
       if(chartData){
         const props=pdf.getImageProperties(chartData),maxW=C-8,maxH=chartH-8,scale=Math.min(maxW/props.width,maxH/props.height);
@@ -4885,34 +4929,26 @@ document.addEventListener('click', function(event){
         pdf.addImage(chartData,'PNG',L+(C-w)/2,y+(chartH-h)/2,w,h,undefined,'FAST');
       }else{
         pdf.setFont('helvetica','normal');pdf.setFontSize(8);pdf.setTextColor(...muted);
-        pdf.text('Chart unavailable for this calculator view.',L+5,y+34);
+        pdf.text('Projection chart is not available for this calculator.',L+5,y+chartH/2);
       }
-      y+=chartH+7;
-      pdf.setFont('helvetica','normal');pdf.setFontSize(7);pdf.setTextColor(...muted);
-      pdf.text('Nominal value reflects projected currency value. Inflation-adjusted value estimates future purchasing power in today’s money.',L,y,{maxWidth:C});
-      pdf.setDrawColor(...line);pdf.line(L,H-15,W-R,H-15);
-      pdf.setFontSize(6.5);pdf.text('Illustrative projections only. Actual results may differ. Not financial advice.  |  CalculateInvestments.com',L,H-9,{maxWidth:C});
+      y+=chartH+5;
+      pdf.setFont('helvetica','normal');pdf.setFontSize(6.5);pdf.setTextColor(...muted);
+      const note='Nominal value is the projected amount in future currency. Inflation-adjusted value estimates purchasing power in today’s money.';
+      pdf.text(note,L,y,{maxWidth:C});
+      pdf.setDrawColor(...line);pdf.line(L,footerTop,W-R,footerTop);
+      pdf.setFontSize(6.2);pdf.text('Illustrative projections only. Actual results may differ. Not financial advice.  |  CalculateInvestments.com',L,H-10,{maxWidth:C});
       const filename=(title+'-'+new Date().toISOString().slice(0,10)).replace(/[^a-z0-9-]+/gi,'-').replace(/-+/g,'-').replace(/^-|-$/g,'')+'.pdf';
+      // This save call runs synchronously inside the original user click handler.
       pdf.save(filename);
-    }).catch(error=>{console.error('PDF generation failed:',error);window.alert('The PDF could not be generated. Please try again.');})
-      .finally(()=>{if(button){button.disabled=false;button.innerHTML='<span aria-hidden="true">↓</span> Download PDF Report';}});
-  }
-  function loadPdfLibrary(){
-    if(window.jspdf?.jsPDF)return Promise.resolve();
-    if(window.__ciPdfLibraryPromise)return window.__ciPdfLibraryPromise;
-    window.__ciPdfLibraryPromise=new Promise((resolve,reject)=>{
-      const script=document.createElement('script');
-      script.src='https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.2/jspdf.umd.min.js';
-      script.onload=()=>window.jspdf?.jsPDF?resolve():reject(new Error('PDF engine unavailable'));
-      script.onerror=()=>reject(new Error('Could not load PDF engine'));
-      document.head.appendChild(script);
-    });
-    return window.__ciPdfLibraryPromise;
+    }catch(error){
+      console.error('Calculate Investments PDF generation failed:',error);
+      window.alert('The PDF could not be generated. Please try again. If it repeats, send us the browser console error.');
+    }
   }
   function installStyle(){
     if(document.getElementById('pdf-report-style'))return;
     const style=document.createElement('style');style.id='pdf-report-style';
-    style.textContent='.pdf-report-button{display:block;width:100%;margin:0 0 14px;padding:13px 16px;border:1px solid #cbdaf5;border-radius:12px;background:#eff5ff;color:#1d4ed8;font:800 14px system-ui;cursor:pointer;min-height:46px}.pdf-report-button:hover{background:#e4eeff}@media print{.pdf-report-button{display:none!important}}';
+    style.textContent='.pdf-report-button{display:block;width:100%;margin:0 0 14px;padding:13px 16px;border:1px solid #cbdaf5;border-radius:12px;background:#eff5ff;color:#1d4ed8;font:800 14px system-ui;cursor:pointer;min-height:46px}.pdf-report-button:hover{background:#e4eeff}.pdf-report-button:disabled{opacity:.58;cursor:wait}@media print{.pdf-report-button{display:none!important}}';
     document.head.appendChild(style);
   }
   installStyle();
