@@ -51,32 +51,33 @@
 const params=new URLSearchParams(location.search);
 const region=['india','us','uk','global'].includes(params.get('region'))?params.get('region'):'all';
 const regionDetails={
- india:{title:'India Personal Finance Guides',intro:'Explore practical guides for Indian investing, retirement, tax, savings, loans and everyday money decisions.',count:'23 India guides'},
- us:{title:'US Personal Finance Guides',intro:'Explore US-focused guides to retirement accounts, taxes, credit scores, mortgages and education savings.',count:'10 US guides'},
- uk:{title:'UK Personal Finance Guides',intro:'Explore UK-focused guides to ISAs, pensions, tax bands, credit, mortgages and retirement income.',count:'10 UK guides'},
- global:{title:'Personal Finance Guides',intro:'Explore personal finance guides for other countries and international money decisions.',count:'10 international and country guides'}
+ india:{title:'India Personal Finance Guides',intro:'Explore Indian finance guides first, then browse articles from the US, UK and around the world.',count:'53 guides · India featured first'},
+ us:{title:'US Personal Finance Guides',intro:'Explore US finance guides first, then browse articles from India, the UK and around the world.',count:'53 guides · US featured first'},
+ uk:{title:'UK Personal Finance Guides',intro:'Explore UK finance guides first, then browse articles from India, the US and around the world.',count:'53 guides · UK featured first'},
+ global:{title:'Personal Finance Guides',intro:'Explore international and other-country guides first, then browse articles from India, the US and the UK.',count:'53 guides · International featured first'}
 };
 const title=document.getElementById('libraryTitle');
 const intro=document.getElementById('libraryIntro');
 const meta=document.querySelector('.meta');
+const sections=[...document.querySelectorAll('.section')];
 if(region!=='all'){
  const details=regionDetails[region];
  title.textContent=details.title;
  intro.textContent=details.intro;
  meta.textContent=details.count;
  document.title=details.title+' | Calculate Investments';
- document.querySelectorAll('.section').forEach(section=>{section.hidden=section.dataset.region!==region;});
+ // Feature the selected region at the top without hiding any other country.
+ const featured=sections.find(section=>section.dataset.region===region);
+ if(featured) featured.parentElement.insertBefore(featured,featured.parentElement.firstElementChild);
 }
 const q=document.getElementById('search');
 q.addEventListener('input',()=>{
  const term=q.value.trim().toLowerCase();
  document.querySelectorAll('.tile').forEach(card=>{
-  const section=card.closest('.section');
-  const inRegion=region==='all'||section?.dataset.region===region;
-  card.hidden=!inRegion||!card.dataset.search.includes(term);
+  card.hidden=!card.dataset.search.includes(term);
  });
  document.querySelectorAll('.section').forEach(section=>{
-  section.hidden=(region!=='all'&&section.dataset.region!==region)||!section.querySelector('.tile:not([hidden])');
+  section.hidden=!section.querySelector('.tile:not([hidden])');
  });
 });
 </script></body></html>
