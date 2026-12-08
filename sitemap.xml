@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://calculateinvestments.com/</loc></url>
-  <url><loc>https://calculateinvestments.com/investment-calculator/</loc></url>
-  <url><loc>https://calculateinvestments.com/swp-calculator/</loc></url>
-  <url><loc>https://calculateinvestments.com/fire-calculator/</loc></url>
-  <url><loc>https://calculateinvestments.com/loan-emi-calculator/</loc></url>
-  <url><loc>https://calculateinvestments.com/rent-vs-buy-calculator/</loc></url>
-  <url><loc>https://calculateinvestments.com/in-hand-salary-calculator/</loc></url>
+  <url><loc>https://calculateinvestments.com/sip/</loc></url>
+  <url><loc>https://calculateinvestments.com/swp/</loc></url>
+  <url><loc>https://calculateinvestments.com/fire/</loc></url>
+  <url><loc>https://calculateinvestments.com/emi/</loc></url>
+  <url><loc>https://calculateinvestments.com/rent-vs-buy/</loc></url>
+  <url><loc>https://calculateinvestments.com/salary/</loc></url>
 </urlset>
