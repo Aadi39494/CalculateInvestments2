@@ -1279,6 +1279,7 @@
         <button type="button" class="currency-choice-button" data-currency="AUD">🇦🇺 AUD (Australian Dollar)</button>
       </div>
     </section>
+    <div class="articles-entry onboarding-articles-entry"><a id="onboardingArticlesEntryLink" href="/articles/?region=india">Explore India Articles <span aria-hidden="true">↗</span></a></div>
   </div>
 </div>
 <div class="wrap">
@@ -3510,13 +3511,15 @@ initializeLaunchIntro();
 
 // Keep the article-library shortcut aligned with the currently selected currency.
 function updateArticlesEntryForCurrency(){
-  const link=document.getElementById('articlesEntryLink');
+  const links=[document.getElementById('articlesEntryLink'),document.getElementById('onboardingArticlesEntryLink')].filter(Boolean);
   const code=(document.getElementById('currencySelect')?.value||savedSiteCurrencyOnLoad||'USD').toUpperCase();
-  if(!link)return;
+  if(!links.length)return;
   const region=code==='INR'?'india':code==='USD'?'us':code==='GBP'?'uk':'global';
   const label=region==='india'?'Explore India Articles':region==='us'?'Explore US Articles':region==='uk'?'Explore UK Articles':'Explore Personal Finance';
-  link.href='/articles/?region='+region;
-  link.firstChild.textContent=label+' ';
+  links.forEach(link=>{
+    link.href='/articles/?region='+region;
+    link.firstChild.textContent=label+' ';
+  });
 }
 updateArticlesEntryForCurrency();
 
