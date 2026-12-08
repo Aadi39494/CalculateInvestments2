@@ -1261,6 +1261,75 @@
   }
 })();
 </script>
+<script>
+/* Emergency currency chooser recovery.
+   This capture-phase handler is registered before the dashboard scripts, so the
+   chooser remains usable even if a later calculator script fails during startup. */
+(function () {
+  document.addEventListener('click', function (event) {
+    var button = event.target && event.target.closest
+      ? event.target.closest('.currency-choice-button[data-currency]')
+      : null;
+    if (!button) return;
+    var code = String(button.getAttribute('data-currency') || '').toUpperCase();
+    var valid = ['INR','USD','EUR','RUB','JPY','GBP','CAD','AUD'];
+    if (valid.indexOf(code) === -1) return;
+
+    event.preventDefault();
+    event.stopPropagation();
+    if (event.stopImmediatePropagation) event.stopImmediatePropagation();
+
+    try { localStorage.setItem('calculateInvestments.siteCurrency.v3', code); } catch (e) {}
+    var ids = ['currencySelect','swpCurrencySelect','fireCurrencySelect',
+      'emiCurrencySelect','rentBuyCurrencySelect','salaryCurrencySelect'];
+    ids.forEach(function (id) {
+      var select = document.getElementById(id);
+      if (select) select.value = code;
+    });
+    /* Trigger the site's shared currency handler once, not once per calculator. */
+    var mainCurrency = document.getElementById('currencySelect');
+    if (mainCurrency) mainCurrency.dispatchEvent(new Event('change', { bubbles: true }));
+
+    var overlay = document.getElementById('launchIntro');
+    var onboarding = document.getElementById('currencyOnboarding');
+    var dashboard = document.querySelector('.wrap');
+    if (overlay) overlay.remove();
+    if (onboarding) onboarding.hidden = true;
+    document.documentElement.classList.remove('currency-onboarding-active','launch-intro-active');
+    document.body.classList.remove('launch-intro-open');
+    if (dashboard) {
+      dashboard.classList.remove('launch-dashboard-hidden','launch-dashboard-entering');
+      dashboard.classList.add('launch-dashboard-entered');
+      dashboard.inert = false;
+      dashboard.removeAttribute('aria-hidden');
+      window.requestAnimationFrame(function () {
+        dashboard.classList.remove('launch-dashboard-entered');
+      });
+    }
+
+    /* If the normal app code loaded, refresh the active calculator. */
+    window.requestAnimationFrame(function () {
+      try {
+        if (typeof applySiteCurrency === 'function') applySiteCurrency(code, true);
+        var selectedTab = document.querySelector('.tool-tab[aria-selected="true"][data-tool]');
+        var active = selectedTab ? selectedTab.getAttribute('data-tool') : 'sip';
+        var refresh = {
+          sip: window.calculate,
+          swp: window.calculateSwp,
+          fire: window.calculateFire,
+          emi: window.calculateEmi,
+          rentbuy: window.calculateRentBuy,
+          salary: window.calculateSalary
+        }[active];
+        if (typeof refresh === 'function') refresh();
+        if (typeof setResponsivePageState === 'function') setResponsivePageState();
+      } catch (e) {
+        console.error('Currency chooser recovery:', e);
+      }
+    });
+  }, true);
+})();
+</script>
 </head>
 <body>
 <div class="launch-intro is-chooser" id="launchIntro" aria-hidden="true">
