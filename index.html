@@ -4802,89 +4802,83 @@ document.addEventListener('click', function(event){
   function downloadReport(viewId){
     const view=document.getElementById(viewId),result=view?.querySelector('.results'),inputPanel=view?.querySelector('.inputs');
     if(!view||!result||!inputPanel){window.alert('Calculate your results first, then generate the PDF report.');return;}
-    const tool=tools.find(item=>item[0]===viewId);
-    const title=tool?.[1]||'Financial Report';
+    const tool=tools.find(item=>item[0]===viewId),title=tool?.[1]||'Financial Report';
     const currency=document.getElementById(tool?.[2])?.value||'Selected currency';
     const button=view.querySelector('.pdf-report-button');
+    const getText=id=>clean(view.querySelector('#'+id)?.innerText||'');
     const inputs=[...inputPanel.querySelectorAll('input,select,textarea')]
       .filter(el=>el.type!=='hidden'&&(el.type!=='checkbox'||el.checked))
       .map(el=>{
         const linked=el.id?inputPanel.querySelector('label[for="'+CSS.escape(el.id)+'"]'):null;
-        const label=el.closest('label')||linked;
-        const byId=el.getAttribute('aria-labelledby');
+        const label=el.closest('label')||linked,byId=el.getAttribute('aria-labelledby');
         const external=byId?byId.split(/\s+/).map(id=>document.getElementById(id)?.innerText||'').join(' '):'';
         const name=clean(label?.innerText||external||el.getAttribute('aria-label')||el.dataset.label||el.name||el.id||'Input');
         const value=el.type==='checkbox'?'Yes':el.tagName==='SELECT'?(el.selectedOptions[0]?.textContent||el.value):el.value;
         return name&&value!==''?{name,value:String(value)}:null;
-      }).filter(Boolean).slice(0,8);
-    const cards=[...result.querySelectorAll('.hero-box,.stat')].map(card=>({
-      label:clean(card.querySelector('.kicker,.label')?.innerText||'Key result'),
-      value:clean(card.querySelector('.big,.value')?.innerText||card.innerText).slice(0,70),
-      sub:clean(card.querySelector('.sub')?.innerText||'').slice(0,90)
-    })).filter(card=>card.value).slice(0,4);
+      }).filter(Boolean).slice(0,12);
+    const metrics=[
+      ['Nominal future value',getText('futureValue')||getText('swpFutureValue')||getText('fireCorpus')||getText('emiTotalInterest')],
+      ['Inflation-adjusted value',getText('realValue')||getText('swpInflationAdjusted')||getText('fireRealCorpus')],
+      ['Total invested',getText('invested')||getText('swpTotalInvested')||getText('fireTotalInvested')],
+      ['Estimated gains / ending SIP',getText('gains')||getText('endingSip')||getText('salaryMonthlyTakeHome')||getText('rentBuyFuturePropertyValue')]
+    ].filter(item=>item[1]).slice(0,4);
     const chartCanvas=result.querySelector('canvas');
     let chartData=null;
     if(chartCanvas){try{chartData=chartCanvas.toDataURL('image/png');if(chartData==='data:,')chartData=null;}catch(error){}}
     if(button){button.disabled=true;button.textContent='Preparing PDF…';}
     loadPdfLibrary().then(()=>{
-      const JsPDF=window.jspdf?.jsPDF;
-      if(!JsPDF)throw new Error('PDF engine did not load');
+      const JsPDF=window.jspdf?.jsPDF;if(!JsPDF)throw new Error('PDF engine did not load');
       const pdf=new JsPDF({orientation:'portrait',unit:'mm',format:'a4',compress:true});
-      const pageW=210,pageH=297,left=17,right=17,contentW=pageW-left-right;
-      const navy=[20,38,67],blue=[37,91,210],muted=[101,116,139],pale=[243,247,255],line=[225,232,242],white=[255,255,255];
-      const moneySafe=value=>String(value??'').replace(/\\s+/g,' ').trim();
-      pdf.setFillColor(...navy);pdf.rect(0,0,pageW,43,'F');
-      pdf.setFillColor(...blue);pdf.roundedRect(left,12,28,2,1,1,'F');
-      pdf.setTextColor(...white);pdf.setFont('helvetica','bold');pdf.setFontSize(8);pdf.text('CALCULATE INVESTMENTS',left,21);
-      pdf.setFontSize(19);pdf.text(title,left,31,{maxWidth:contentW});
-      pdf.setFont('helvetica','normal');pdf.setFontSize(8);pdf.setTextColor(218,228,245);
-      pdf.text('Generated '+new Date().toLocaleString()+'  |  Currency: '+currency,left,38,{maxWidth:contentW});
-      let y=54;
-      pdf.setTextColor(...navy);pdf.setFont('helvetica','bold');pdf.setFontSize(11);pdf.text('Your results',left,y);y+=6;
-      if(cards.length){
-        const gap=4,cols=2,cardW=(contentW-gap)/2,cardH=24;
-        cards.forEach((card,index)=>{
-          const x=left+(index%cols)*(cardW+gap),cy=y+Math.floor(index/cols)*(cardH+3);
-          pdf.setFillColor(...pale);pdf.setDrawColor(...line);pdf.roundedRect(x,cy,cardW,cardH,2,2,'FD');
-          pdf.setFont('helvetica','bold');pdf.setFontSize(7);pdf.setTextColor(...muted);
-          pdf.text(card.label.toUpperCase().slice(0,46),x+4,cy+6,{maxWidth:cardW-8});
-          pdf.setFontSize(13);pdf.setTextColor(...navy);pdf.text(card.value,x+4,cy+14,{maxWidth:cardW-8});
-          if(card.sub){pdf.setFont('helvetica','normal');pdf.setFontSize(6.5);pdf.setTextColor(...muted);pdf.text(card.sub,x+4,cy+20,{maxWidth:cardW-8});}
-        });
-        y+=Math.ceil(cards.length/2)*27+8;
-      }
-      pdf.setFont('helvetica','bold');pdf.setFontSize(11);pdf.setTextColor(...navy);pdf.text('Plan snapshot',left,y);y+=4;
-      const rowH=8.2;
-      inputs.forEach((item,index)=>{
-        if(index%2===0){pdf.setFillColor(248,250,253);pdf.rect(left,y,contentW,rowH,'F');}
-        pdf.setFont('helvetica','normal');pdf.setFontSize(8);pdf.setTextColor(...muted);
-        pdf.text(item.name.slice(0,48),left+3,y+5.4,{maxWidth:contentW*0.48});
-        pdf.setFont('helvetica','bold');pdf.setTextColor(...navy);
-        pdf.text(item.value.slice(0,65),left+contentW*0.52,y+5.4,{maxWidth:contentW*0.45});
-        y+=rowH;
+      const W=210,H=297,L=15,R=15,C=W-L-R;
+      const navy=[18,35,62],blue=[39,97,218],green=[20,145,101],muted=[99,115,138],pale=[242,247,255],paleGreen=[237,249,244],line=[222,230,241],white=[255,255,255];
+      const safe=(v,max=72)=>String(v??'').replace(/\s+/g,' ').trim().slice(0,max);
+      pdf.setFillColor(...navy);pdf.rect(0,0,W,38,'F');
+      pdf.setFillColor(...blue);pdf.roundedRect(L,10,25,2,1,1,'F');
+      pdf.setFont('helvetica','bold');pdf.setFontSize(8);pdf.setTextColor(190,211,246);pdf.text('CALCULATE INVESTMENTS',L,18);
+      pdf.setFontSize(19);pdf.setTextColor(...white);pdf.text(safe(title,55),L,28);
+      pdf.setFont('helvetica','normal');pdf.setFontSize(7.5);pdf.setTextColor(218,228,244);
+      pdf.text('Generated '+new Date().toLocaleDateString()+'   |   Currency: '+safe(currency,24),L,34);
+      let y=47;
+      pdf.setFont('helvetica','bold');pdf.setFontSize(10);pdf.setTextColor(...navy);pdf.text('Portfolio summary',L,y);y+=5;
+      const gap=3,cardW=(C-gap)/2,cardH=19;
+      metrics.forEach((m,i)=>{
+        const x=L+(i%2)*(cardW+gap),cy=y+Math.floor(i/2)*(cardH+2);
+        pdf.setFillColor(...(i===1?paleGreen:pale));pdf.setDrawColor(...line);pdf.roundedRect(x,cy,cardW,cardH,2,2,'FD');
+        pdf.setFont('helvetica','bold');pdf.setFontSize(6.5);pdf.setTextColor(...muted);pdf.text(safe(m[0].toUpperCase(),42),x+3,cy+5);
+        pdf.setFontSize(11.5);pdf.setTextColor(...(i===1?green:navy));pdf.text(safe(m[1],42),x+3,cy+13,{maxWidth:cardW-6});
       });
-      y+=10;
+      y+=Math.ceil(metrics.length/2)*21+7;
+      pdf.setFont('helvetica','bold');pdf.setFontSize(10);pdf.setTextColor(...navy);pdf.text('Investment details',L,y);y+=4;
+      const colGap=5,colW=(C-colGap)/2,rowH=6.5;
+      inputs.forEach((item,i)=>{
+        const col=i%2,row=Math.floor(i/2),x=L+col*(colW+colGap),yy=y+row*rowH;
+        if(row%2===0){pdf.setFillColor(248,250,253);pdf.roundedRect(x,yy,colW,rowH,1,1,'F');}
+        pdf.setFont('helvetica','normal');pdf.setFontSize(6.8);pdf.setTextColor(...muted);
+        pdf.text(safe(item.name,37),x+2,yy+4.35,{maxWidth:colW*.54});
+        pdf.setFont('helvetica','bold');pdf.setTextColor(...navy);
+        pdf.text(safe(item.value,31),x+colW*.57,yy+4.35,{maxWidth:colW*.4,align:'right'});
+      });
+      y+=Math.ceil(inputs.length/2)*rowH+7;
+      pdf.setFont('helvetica','bold');pdf.setFontSize(10);pdf.setTextColor(...navy);pdf.text('Growth projection',L,y);y+=4;
+      const chartH=66;
+      pdf.setDrawColor(...line);pdf.setFillColor(...white);pdf.roundedRect(L,y,C,chartH,2,2,'FD');
       if(chartData){
-        if(y>175){pdf.addPage();y=22;}
-        pdf.setFont('helvetica','bold');pdf.setFontSize(11);pdf.setTextColor(...navy);pdf.text('Growth projection',left,y);y+=5;
-        pdf.setFillColor(255,255,255);pdf.setDrawColor(...line);pdf.roundedRect(left,y,contentW,72,2,2,'FD');
-        const props=pdf.getImageProperties(chartData);
-        const maxW=contentW-10,maxH=62,scale=Math.min(maxW/props.width,maxH/props.height);
+        const props=pdf.getImageProperties(chartData),maxW=C-8,maxH=chartH-8,scale=Math.min(maxW/props.width,maxH/props.height);
         const w=props.width*scale,h=props.height*scale;
-        pdf.addImage(chartData,'PNG',left+(contentW-w)/2,y+(72-h)/2,w,h,undefined,'FAST');
-        y+=80;
+        pdf.addImage(chartData,'PNG',L+(C-w)/2,y+(chartH-h)/2,w,h,undefined,'FAST');
+      }else{
+        pdf.setFont('helvetica','normal');pdf.setFontSize(8);pdf.setTextColor(...muted);
+        pdf.text('Chart unavailable for this calculator view.',L+5,y+34);
       }
-      pdf.setDrawColor(...line);pdf.line(left,pageH-19,pageW-right,pageH-19);
+      y+=chartH+7;
       pdf.setFont('helvetica','normal');pdf.setFontSize(7);pdf.setTextColor(...muted);
-      pdf.text('Illustrative projections only. Actual results may differ. Not financial advice.',left,pageH-13,{maxWidth:contentW});
+      pdf.text('Nominal value reflects projected currency value. Inflation-adjusted value estimates future purchasing power in today’s money.',L,y,{maxWidth:C});
+      pdf.setDrawColor(...line);pdf.line(L,H-15,W-R,H-15);
+      pdf.setFontSize(6.5);pdf.text('Illustrative projections only. Actual results may differ. Not financial advice.  |  CalculateInvestments.com',L,H-9,{maxWidth:C});
       const filename=(title+'-'+new Date().toISOString().slice(0,10)).replace(/[^a-z0-9-]+/gi,'-').replace(/-+/g,'-').replace(/^-|-$/g,'')+'.pdf';
       pdf.save(filename);
-    }).catch(error=>{
-      console.error('PDF generation failed:',error);
-      window.alert('The PDF could not be generated. Please try again.');
-    }).finally(()=>{
-      if(button){button.disabled=false;button.innerHTML='<span aria-hidden="true">↓</span> Download PDF Report';}
-    });
+    }).catch(error=>{console.error('PDF generation failed:',error);window.alert('The PDF could not be generated. Please try again.');})
+      .finally(()=>{if(button){button.disabled=false;button.innerHTML='<span aria-hidden="true">↓</span> Download PDF Report';}});
   }
   function loadPdfLibrary(){
     if(window.jspdf?.jsPDF)return Promise.resolve();
