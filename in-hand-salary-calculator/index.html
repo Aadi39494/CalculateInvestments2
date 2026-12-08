@@ -4791,5 +4791,60 @@ document.addEventListener('click', function(event){
 });
 
 </script>
+
+<script>
+(function(){
+  const tools=[
+    ['sipToolView','SIP Investment Report','currencySelect'],
+    ['swpToolView','SWP Withdrawal Report','swpCurrencySelect'],
+    ['fireToolView','FIRE Retirement Report','fireCurrencySelect'],
+    ['emiToolView','Loan & EMI Report','emiCurrencySelect'],
+    ['rentBuyToolView','Rent vs Buy Report','rentBuyCurrencySelect'],
+    ['salaryToolView','In-Hand Salary Report','salaryCurrencySelect']
+  ];
+  function activeTool(){return tools.find(x=>{const e=document.getElementById(x[0]);return e&&!e.hidden;})||tools[0];}
+  function addReportButton(){
+    tools.forEach(([viewId])=>{
+      const view=document.getElementById(viewId),results=view?.querySelector('.results');
+      if(!results||results.querySelector('.pdf-report-button'))return;
+      const button=document.createElement('button');
+      button.type='button';button.className='pdf-report-button';button.textContent='↓ Download PDF Report';
+      button.addEventListener('click',()=>downloadReport(viewId));
+      const heading=results.querySelector('.section-heading-row,.results-heading,.mobile-results-heading');
+      (heading||results).insertAdjacentElement(heading?'afterend':'afterbegin',button);
+    });
+  }
+  function downloadReport(viewId){
+    const view=document.getElementById(viewId),result=view?.querySelector('.results');
+    const inputPanel=view?.querySelector('.inputs');
+    if(!view||!result||!inputPanel){window.alert('Calculate your results first, then generate the PDF report.');return;}
+    const title= view.querySelector('h1,h2,h3')?.textContent?.trim()||'Financial Report';
+    const currencyId=tools.find(x=>x[0]===viewId)?.[2];
+    const currency=document.getElementById(currencyId)?.value||'Selected currency';
+    const inputs=[...inputPanel.querySelectorAll('input,select,textarea')].filter(el=>el.type!=='checkbox'||el.checked).map(el=>{
+      const label=el.id?inputPanel.querySelector('label[for="'+CSS.escape(el.id)+'"]'):null;
+      const name=(label?.innerText||el.getAttribute('aria-label')||el.name||el.id||'Input').replace(/\s+/g,' ').trim();
+      let value=el.type==='checkbox'?'Yes':el.value;
+      if(el.tagName==='SELECT')value=el.selectedOptions[0]?.textContent||value;
+      return '<tr><th>'+escapeHtml(name)+'</th><td>'+escapeHtml(value)+'</td></tr>';
+    }).filter(row=>!row.includes('<td></td>')).join('');
+    const clone=result.cloneNode(true);
+    clone.querySelectorAll('.pdf-report-button,.back-to-inputs,button').forEach(el=>el.remove());
+    clone.querySelectorAll('canvas').forEach(canvas=>{try{const img=document.createElement('img');img.src=canvas.toDataURL('image/png');img.style.cssText='width:100%;max-height:280px;object-fit:contain';canvas.replaceWith(img);}catch(e){canvas.remove();}});
+    clone.querySelectorAll('[hidden]').forEach(el=>el.remove());
+    const report=window.open('','_blank');
+    if(!report){window.alert('Please allow pop-ups to generate your PDF report.');return;}
+    report.document.open();
+    report.document.write('<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+escapeHtml(title)+'</title><style>'+
+      '@page{size:A4;margin:16mm}*{box-sizing:border-box}body{font:13px/1.55 Arial,sans-serif;color:#172033;margin:0}header{border-bottom:3px solid #2563eb;padding:0 0 16px;margin-bottom:22px}h1{font-size:25px;margin:0 0 5px}h2,h3{break-after:avoid;color:#172033}p,.muted{color:#64748b}.brand{font-size:11px;font-weight:bold;letter-spacing:2px;color:#2563eb;margin-bottom:8px}.meta{font-size:11px;color:#64748b}.inputs{margin:20px 0}.inputs h2{font-size:16px}table{width:100%;border-collapse:collapse;font-size:11px;margin:10px 0 18px}th,td{text-align:left;padding:7px 9px;border-bottom:1px solid #e5eaf1;vertical-align:top}th{width:48%;color:#526176;font-weight:600}td{font-weight:700;overflow-wrap:anywhere}.card,.hero-box,.stat,.chart-card{break-inside:avoid;box-shadow:none!important;border:1px solid #e2e8f0!important;border-radius:9px!important;margin-bottom:12px;padding:12px!important}.hero{display:grid;grid-template-columns:1fr 1fr;gap:10px}.big{font-size:22px!important}.chart-card img{max-width:100%}.table-wrap{overflow:visible!important}.table-wrap table{min-width:0!important;font-size:9px}.footer{margin-top:20px;border-top:1px solid #e5eaf1;padding-top:10px;font-size:10px;color:#64748b}button{display:none!important}canvas{max-width:100%}section{break-inside:auto}tr{break-inside:avoid}'+
+      '</style></head><body><header><div class="brand">CALCULATE INVESTMENTS</div><h1>'+escapeHtml(title)+'</h1><div class="meta">Generated '+new Date().toLocaleString()+' · Display currency: '+escapeHtml(currency)+'</div><p>Personalised estimate based on the inputs and assumptions entered in the calculator. Results are illustrative and are not guaranteed.</p></header><section class="inputs"><h2>Your Inputs</h2><table>'+inputs+'</table></section><main>'+clone.innerHTML+'</main><footer class="footer">Prepared by CalculateInvestments.com · Estimates depend on the assumptions supplied. This report is for informational purposes and is not financial advice.</footer><script>window.onload=()=>setTimeout(()=>window.print(),350);<\/script></body></html>');
+    report.document.close();
+  }
+  function escapeHtml(value){return String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+  const style=document.createElement('style');style.textContent='.pdf-report-button{display:block;width:100%;margin:0 0 14px;padding:13px 16px;border:1px solid #cbdaf5;border-radius:12px;background:#eff5ff;color:#1d4ed8;font:800 14px system-ui;cursor:pointer;min-height:46px}.pdf-report-button:hover{background:#e4eeff}@media print{.pdf-report-button{display:none!important}}';document.head.appendChild(style);
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',addReportButton);else addReportButton();
+  new MutationObserver(addReportButton).observe(document.body,{childList:true,subtree:true});
+})();
+</script>
 </body>
 </html>
