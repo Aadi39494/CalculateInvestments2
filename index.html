@@ -1296,7 +1296,7 @@
     <button class="tool-tab" id="rentBuyToolTab" type="button" role="tab" aria-selected="false" aria-controls="rentBuyToolView" data-tool="rentbuy">Rent vs Buy</button>
     <button class="tool-tab" id="salaryToolTab" type="button" role="tab" aria-selected="false" aria-controls="salaryToolView" data-tool="salary">In-Hand Salary</button>
   </nav>
-  <div class="articles-entry"><a href="/articles/">Explore our India personal finance guides <span aria-hidden="true">↗</span></a></div>
+  <div class="articles-entry"><a id="articlesEntryLink" href="/articles/?region=india">Explore India Articles <span aria-hidden="true">↗</span></a></div>
 
   <div class="desktop-calculate-hint" role="note" aria-label="Calculator instructions">
     <span class="desktop-calculate-hint-icon" aria-hidden="true">i</span>
@@ -3475,6 +3475,7 @@ function setStartupTaxResidenceForCurrency(code){
     // One choice establishes the default currency across every calculator.
     // Each calculator keeps its own selector so the user can change it later.
     applySiteCurrency(code,true);
+    updateArticlesEntryForCurrency();
     setStartupTaxResidenceForCurrency(code);
     // Refresh the original SIP/SWP projections after the shared currency update.
     calculate();
@@ -3506,6 +3507,23 @@ function setStartupTaxResidenceForCurrency(code){
 }
 
 initializeLaunchIntro();
+
+// Keep the article-library shortcut aligned with the currently selected currency.
+function updateArticlesEntryForCurrency(){
+  const link=document.getElementById('articlesEntryLink');
+  const code=(document.getElementById('currencySelect')?.value||savedSiteCurrencyOnLoad||'USD').toUpperCase();
+  if(!link)return;
+  const region=code==='INR'?'india':code==='USD'?'us':code==='GBP'?'uk':'global';
+  const label=region==='india'?'Explore India Articles':region==='us'?'Explore US Articles':region==='uk'?'Explore UK Articles':'Explore Personal Finance';
+  link.href='/articles/?region='+region;
+  link.firstChild.textContent=label+' ';
+}
+updateArticlesEntryForCurrency();
+document.addEventListener('change',event=>{
+  if(event.target?.matches('#currencySelect,#swpCurrencySelect,#fireCurrencySelect,#emiCurrencySelect,#rentBuyCurrencySelect,#salaryCurrencySelect')){
+    updateArticlesEntryForCurrency();
+  }
+},true);
 
 
 // -----------------------------------------------------------------------------
@@ -4738,6 +4756,12 @@ function applySiteCurrency(code, resetAmounts = true){
   calculateEmi();
   calculateRentBuy();
   calculateSalary();
+}
+
+// Re-apply the saved site currency after all six calculator currency handlers exist.
+// This restores every selector and display on refresh, not just the SIP dropdown.
+if(savedSiteCurrencyOnLoad && !hasSharedPlanOnInitialLoad){
+  applySiteCurrency(savedSiteCurrencyOnLoad,false);
 }
 
 // Capture the change before individual tool listeners run, ensuring a selection
