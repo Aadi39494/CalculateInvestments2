@@ -3314,7 +3314,7 @@ function setActiveTool(tool, updateUrl = true){
   }
 }
 
-document.querySelectorAll('.tool-tab').forEach(button => {
+document.querySelectorAll('.tool-tab[data-tool]').forEach(button => {
   button.addEventListener('click', () => setActiveTool(button.dataset.tool, true));
 });
 window.addEventListener('popstate', () => {
