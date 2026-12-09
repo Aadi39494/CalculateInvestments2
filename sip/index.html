@@ -1295,13 +1295,15 @@
 @media(max-width:360px){.tool-switcher .tool-tab{font-size:12px!important}.tool-switcher .financial-freedom-nav{font-size:13px!important}}
 
 
-/* Keep Financial Freedom visible as a deliberate two-cell destination in the tool bar. */
-#toolSwitcher{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;grid-auto-flow:row!important;align-items:stretch!important;overflow:visible!important}
-#toolSwitcher .financial-freedom-nav{grid-column:span 2!important;grid-row:auto!important;display:flex!important;visibility:visible!important;opacity:1!important;min-width:0!important;min-height:68px!important;position:relative!important;z-index:2!important}
+/* Balanced 8-cell calculator navigation: six tools + one two-cell feature */
+#toolSwitcher{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;grid-auto-flow:row!important;align-items:stretch!important;gap:10px!important;overflow:visible!important}
+#toolSwitcher .tool-tab[data-tool]{font-size:clamp(14px,1.05vw,16px)!important;min-height:68px!important;padding:12px 10px!important;line-height:1.3!important}
+#toolSwitcher .financial-freedom-nav{grid-column:span 2!important;grid-row:auto!important;display:flex!important;align-items:center!important;justify-content:center!important;gap:10px!important;visibility:visible!important;opacity:1!important;min-width:0!important;min-height:68px!important;position:relative!important;z-index:2!important;text-decoration:none!important;color:#24211a!important;background:#f7f3e7!important;border:1px solid #dfcf9f!important;border-left:4px solid #c4a34c!important;border-radius:12px!important;box-shadow:inset 0 1px 0 #fff!important;font-weight:800!important;font-size:16px!important;letter-spacing:-.2px!important;transition:background .18s ease,border-color .18s ease,transform .18s ease!important}
+#toolSwitcher .financial-freedom-nav span{font-size:17px;transition:transform .18s ease}
+#toolSwitcher .financial-freedom-nav:hover{background:#f1ead6!important;border-color:#cbb777!important;color:#171717!important;transform:translateY(-1px);box-shadow:0 4px 12px rgba(82,65,24,.08)!important}
 #toolSwitcher .financial-freedom-nav:hover span{transform:translateX(3px)}
-#toolSwitcher .tool-tab[data-tool]{font-size:clamp(14px,1.2vw,16px)!important}
-@media(max-width:620px){#toolSwitcher .tool-tab[data-tool]{font-size:13px!important}#toolSwitcher .financial-freedom-nav{grid-column:span 2!important;min-height:62px!important;font-size:14px!important}}
-
+@media(max-width:760px){#toolSwitcher{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}#toolSwitcher .tool-tab[data-tool]{font-size:13px!important;min-height:62px!important;padding:9px 7px!important}#toolSwitcher .financial-freedom-nav{grid-column:span 2!important;min-height:62px!important;font-size:14px!important}}
+@media(max-width:360px){#toolSwitcher .tool-tab[data-tool]{font-size:12px!important}#toolSwitcher .financial-freedom-nav{font-size:13px!important}}
 </style>
 <style>
 .route-seo-content{max-width:1180px;margin:24px auto 0;padding:22px 24px;background:#fff;border:1px solid #e6ebf2;border-radius:18px;box-shadow:0 8px 28px rgba(15,23,42,.045)}
