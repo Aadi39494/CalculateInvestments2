@@ -1235,6 +1235,56 @@
 
 .site-copyright{max-width:1400px;margin:28px auto 0;padding:18px 20px 24px;text-align:center;color:#7a8799;font-size:12px;line-height:1.5;border-top:1px solid rgba(120,135,155,.16)}
   @media(max-width:620px){.site-copyright{margin-top:20px;padding:16px 14px 22px;font-size:11px}}
+/* Financial Freedom Score — standalone flagship feature */
+.financial-freedom-feature{margin:42px 0 46px;border-radius:28px;min-height:340px;padding:clamp(28px,5vw,58px);display:flex;align-items:center;justify-content:space-between;gap:28px;background:linear-gradient(118deg,#f4df9a,#d9b64f 58%,#c79e32);color:#111;position:relative;overflow:hidden;box-shadow:0 18px 48px rgba(94,68,9,.13)}.financial-freedom-feature .ff-content{max-width:680px;position:relative;z-index:1}.financial-freedom-feature .ff-eyebrow{font-size:11px;letter-spacing:2px;text-transform:uppercase;font-weight:800;margin:0 0 15px}.financial-freedom-feature h2{font-size:clamp(30px,4.5vw,48px);line-height:1.08;letter-spacing:-1.8px;font-weight:850;margin:0 0 15px;color:#111}.financial-freedom-feature p{font-size:15px;line-height:1.65;max-width:590px;margin:0 0 23px;color:#292313}.financial-freedom-feature a{display:inline-flex;gap:12px;background:#111;color:#f4df9a;text-decoration:none;font-weight:800;padding:15px 21px;border-radius:13px;transition:transform .18s}.financial-freedom-feature a:hover{transform:translateY(-3px)}.financial-freedom-feature .ff-mark{width:150px;height:150px;border:1px solid #0004;border-radius:50%;display:grid;place-items:center;font-size:54px;font-weight:800;flex:none;position:relative;z-index:1}@media(max-width:650px){.financial-freedom-feature{margin:26px 0 32px;min-height:0;border-radius:22px;padding:28px 23px}.financial-freedom-feature .ff-mark{display:none}.financial-freedom-feature h2{font-size:32px;letter-spacing:-1.2px}.financial-freedom-feature p{font-size:14px}}
+
+/* Compact top placement: keep the feature visible without dominating the calculator */
+.financial-freedom-feature{min-height:0;margin:0 0 22px;padding:20px 26px;border-radius:20px;gap:20px;box-shadow:0 8px 24px rgba(94,68,9,.09)}
+.financial-freedom-feature .ff-content{max-width:780px;display:grid;grid-template-columns:1fr auto;align-items:center;column-gap:24px;row-gap:5px}
+.financial-freedom-feature .ff-eyebrow{grid-column:1/-1;margin:0;font-size:9px;letter-spacing:1.6px}
+.financial-freedom-feature h2{font-size:clamp(20px,2.4vw,27px);letter-spacing:-.8px;margin:0;line-height:1.15}
+.financial-freedom-feature p{font-size:12px;line-height:1.45;margin:0;max-width:520px}
+.financial-freedom-feature a{padding:11px 15px;border-radius:10px;font-size:12px;white-space:nowrap;grid-column:2;grid-row:2/4}
+.financial-freedom-feature .ff-mark{width:64px;height:64px;font-size:28px}
+@media(max-width:650px){.financial-freedom-feature{margin:0 0 16px;padding:17px 17px;border-radius:16px;gap:10px}.financial-freedom-feature .ff-content{display:flex;flex-direction:column;align-items:flex-start;gap:7px}.financial-freedom-feature .ff-eyebrow{font-size:8px;margin:0}.financial-freedom-feature h2{font-size:21px;letter-spacing:-.65px;line-height:1.16}.financial-freedom-feature p{font-size:11px;line-height:1.45;margin:0}.financial-freedom-feature a{font-size:11px;padding:9px 12px;margin-top:3px}.financial-freedom-feature .ff-mark{display:none}}
+
+/* Ensure the Financial Freedom feature is visible at the very top of the page */
+.financial-freedom-feature{display:flex!important;visibility:visible!important;opacity:1!important;position:relative!important;min-height:0!important;margin:0 0 20px!important;padding:18px 24px!important;z-index:2!important}
+.financial-freedom-feature .ff-content{display:flex!important;flex-direction:row!important;align-items:center!important;gap:14px 22px!important;max-width:none!important;flex:1!important;flex-wrap:wrap!important}
+.financial-freedom-feature .ff-eyebrow{flex-basis:100%;margin:0!important;font-size:9px!important}
+.financial-freedom-feature h2{font-size:clamp(19px,2.2vw,25px)!important;line-height:1.15!important;letter-spacing:-.7px!important;margin:0!important}
+.financial-freedom-feature p{font-size:12px!important;line-height:1.45!important;margin:0!important;max-width:450px!important}
+.financial-freedom-feature a{font-size:12px!important;padding:10px 14px!important;margin:0!important;white-space:nowrap!important}
+.financial-freedom-feature .ff-mark{width:58px!important;height:58px!important;font-size:26px!important}
+@media(max-width:650px){.financial-freedom-feature{padding:16px 17px!important;margin-bottom:15px!important}.financial-freedom-feature .ff-content{flex-direction:column!important;align-items:flex-start!important;gap:7px!important}.financial-freedom-feature h2{font-size:20px!important}.financial-freedom-feature p{font-size:11px!important}.financial-freedom-feature .ff-mark{display:none!important}}
+/* Compact top placement: keep the feature visible without dominating the calculator */
+.financial-freedom-feature{min-height:0;margin:0 0 22px;padding:20px 26px;border-radius:20px;gap:20px;box-shadow:0 8px 24px rgba(94,68,9,.09)}
+.financial-freedom-feature .ff-content{max-width:780px;display:grid;grid-template-columns:1fr auto;align-items:center;column-gap:24px;row-gap:5px}
+.financial-freedom-feature .ff-eyebrow{grid-column:1/-1;margin:0;font-size:9px;letter-spacing:1.6px}
+.financial-freedom-feature h2{font-size:clamp(20px,2.4vw,27px);letter-spacing:-.8px;margin:0;line-height:1.15}
+.financial-freedom-feature p{font-size:12px;line-height:1.45;margin:0;max-width:520px}
+.financial-freedom-feature a{padding:11px 15px;border-radius:10px;font-size:12px;white-space:nowrap;grid-column:2;grid-row:2/4}
+.financial-freedom-feature .ff-mark{width:64px;height:64px;font-size:28px}
+@media(max-width:650px){.financial-freedom-feature{margin:0 0 16px;padding:17px 17px;border-radius:16px;gap:10px}.financial-freedom-feature .ff-content{display:flex;flex-direction:column;align-items:flex-start;gap:7px}.financial-freedom-feature .ff-eyebrow{font-size:8px;margin:0}.financial-freedom-feature h2{font-size:21px;letter-spacing:-.65px;line-height:1.16}.financial-freedom-feature p{font-size:11px;line-height:1.45;margin:0}.financial-freedom-feature a{font-size:11px;padding:9px 12px;margin-top:3px}.financial-freedom-feature .ff-mark{display:none}}
+
+/* Ensure the Financial Freedom feature is visible at the very top of the page */
+.financial-freedom-feature{display:flex!important;visibility:visible!important;opacity:1!important;position:relative!important;min-height:0!important;margin:0 0 20px!important;padding:18px 24px!important;z-index:2!important}
+.financial-freedom-feature .ff-content{display:flex!important;flex-direction:row!important;align-items:center!important;gap:14px 22px!important;max-width:none!important;flex:1!important;flex-wrap:wrap!important}
+.financial-freedom-feature .ff-eyebrow{flex-basis:100%;margin:0!important;font-size:9px!important}
+.financial-freedom-feature h2{font-size:clamp(19px,2.2vw,25px)!important;line-height:1.15!important;letter-spacing:-.7px!important;margin:0!important}
+.financial-freedom-feature p{font-size:12px!important;line-height:1.45!important;margin:0!important;max-width:450px!important}
+.financial-freedom-feature a{font-size:12px!important;padding:10px 14px!important;margin:0!important;white-space:nowrap!important}
+.financial-freedom-feature .ff-mark{width:58px!important;height:58px!important;font-size:26px!important}
+@media(max-width:650px){.financial-freedom-feature{padding:16px 17px!important;margin-bottom:15px!important}.financial-freedom-feature .ff-content{flex-direction:column!important;align-items:flex-start!important;gap:7px!important}.financial-freedom-feature h2{font-size:20px!important}.financial-freedom-feature p{font-size:11px!important}.financial-freedom-feature .ff-mark{display:none!important}}
+/* Ensure the Financial Freedom feature is visible at the very top of the page */
+.financial-freedom-feature{display:flex!important;visibility:visible!important;opacity:1!important;position:relative!important;min-height:0!important;margin:0 0 20px!important;padding:18px 24px!important;z-index:2!important}
+.financial-freedom-feature .ff-content{display:flex!important;flex-direction:row!important;align-items:center!important;gap:14px 22px!important;max-width:none!important;flex:1!important;flex-wrap:wrap!important}
+.financial-freedom-feature .ff-eyebrow{flex-basis:100%;margin:0!important;font-size:9px!important}
+.financial-freedom-feature h2{font-size:clamp(19px,2.2vw,25px)!important;line-height:1.15!important;letter-spacing:-.7px!important;margin:0!important}
+.financial-freedom-feature p{font-size:12px!important;line-height:1.45!important;margin:0!important;max-width:450px!important}
+.financial-freedom-feature a{font-size:12px!important;padding:10px 14px!important;margin:0!important;white-space:nowrap!important}
+.financial-freedom-feature .ff-mark{width:58px!important;height:58px!important;font-size:26px!important}
+@media(max-width:650px){.financial-freedom-feature{padding:16px 17px!important;margin-bottom:15px!important}.financial-freedom-feature .ff-content{flex-direction:column!important;align-items:flex-start!important;gap:7px!important}.financial-freedom-feature h2{font-size:20px!important}.financial-freedom-feature p{font-size:11px!important}.financial-freedom-feature .ff-mark{display:none!important}}
 </style>
 <style>
 .route-seo-content{max-width:1180px;margin:24px auto 0;padding:22px 24px;background:#fff;border:1px solid #e6ebf2;border-radius:18px;box-shadow:0 8px 28px rgba(15,23,42,.045)}
@@ -1290,6 +1340,7 @@
   </div>
 </div>
 <div class="wrap">
+  <section class="financial-freedom-feature" aria-labelledby="financial-freedom-title"><div class="ff-content"><p class="ff-eyebrow">A new way to understand your money</p><h2 id="financial-freedom-title">Discover your Financial Freedom Score.</h2><p>Understand your financial foundations, see how prepared you are for the future, and get practical next steps toward financial independence.</p><a href="/financial-freedom/">Discover your score <span aria-hidden="true">→</span></a></div><div class="ff-mark" aria-hidden="true">∞</div></section>
   <header>
     <div class="eyebrow">ALL IN ONE</div>
     <h1>Free Investment, Salary &amp; Financial Planning Calculators</h1>
