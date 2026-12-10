@@ -1509,59 +1509,25 @@
 .route-seo-faqs p{margin:0;color:#64748b;font-size:12px;line-height:1.65}
 @media(max-width:720px){.route-seo-content{margin:18px 10px 0;padding:17px 15px}.route-seo-faqs{grid-template-columns:1fr;gap:9px}}
 
-/* Currency chooser polish: restrained motion, isolated to the opening currency screen. */
-html.currency-onboarding-active .launch-intro.is-chooser::before{
-  content:"";
-  position:absolute;
-  inset:-28%;
-  z-index:0;
-  pointer-events:none;
-  background:
-    radial-gradient(ellipse at 18% 22%,rgba(105,158,245,.19) 0%,rgba(105,158,245,0) 43%),
-    radial-gradient(ellipse at 82% 76%,rgba(93,190,166,.14) 0%,rgba(93,190,166,0) 42%),
-    radial-gradient(ellipse at 78% 12%,rgba(174,194,239,.15) 0%,rgba(174,194,239,0) 38%);
-  transform:translate3d(-1.5%,0,0) scale(1.02);
-  animation:currencyChooserAmbient 24s ease-in-out infinite alternate;
+/* Currency chooser polish: subtle entrance and tactile feedback, using the existing ambient backdrop. */
+.launch-intro.is-chooser .onboarding-card-v3{
+  animation:currencyChooserCardSettle .7s cubic-bezier(.2,.75,.25,1) both;
 }
-html.currency-onboarding-active .launch-intro.is-chooser .onboarding-card-v3{
-  position:relative;
-  z-index:1;
-  animation:currencyChooserCardIn .55s cubic-bezier(.2,.75,.25,1) both;
-}
-@keyframes currencyChooserAmbient{
-  0%{transform:translate3d(-1.5%,0,0) scale(1.02)}
-  50%{transform:translate3d(1.5%,-1%,0) scale(1.055)}
-  100%{transform:translate3d(-.5%,1.2%,0) scale(1.035)}
-}
-@keyframes currencyChooserCardIn{
-  from{opacity:0;transform:translate3d(0,7px,0)}
-  to{opacity:1;transform:translate3d(0,0,0)}
+@keyframes currencyChooserCardSettle{
+  from{opacity:.82;transform:translate3d(0,9px,0) scale(.992)}
+  to{opacity:1;transform:translate3d(0,0,0) scale(1)}
 }
 @media(hover:hover) and (pointer:fine){
-  .onboarding-card-v3 .currency-choice-button:hover{
-    transform:translateY(-1px);
-    box-shadow:0 7px 16px rgba(40,83,145,.075);
+  .launch-intro.is-chooser .currency-choice-button:hover{
+    transform:translateY(-2px);
+    box-shadow:0 11px 23px rgba(42,91,159,.12);
   }
 }
-.onboarding-card-v3 .currency-choice-button:active{
-  transform:scale(.99);
-}
-@media(max-width:760px){
-  html.currency-onboarding-active .launch-intro.is-chooser::before{
-    animation-duration:30s;
-    opacity:.8;
-  }
-}
+.launch-intro.is-chooser .currency-choice-button:active{transform:scale(.985)}
 @media(prefers-reduced-motion:reduce){
-  html.currency-onboarding-active .launch-intro.is-chooser::before,
-  html.currency-onboarding-active .launch-intro.is-chooser .onboarding-card-v3{
-    animation:none!important;
-  }
-  .onboarding-card-v3 .currency-choice-button{
-    transition:none!important;
-  }
+  .launch-intro.is-chooser .onboarding-card-v3{animation:none!important}
+  .launch-intro.is-chooser .currency-choice-button{transition:none!important}
 }
-
 </style>
 
 <script>
@@ -1597,14 +1563,14 @@ html.currency-onboarding-active .launch-intro.is-chooser .onboarding-card-v3{
         <p>Select your preferred currency to get started.</p>
       </div>
       <div class="currency-choice-grid" role="group" aria-label="Choose your currency">
-        <button type="button" class="currency-choice-button" data-currency="INR"><span class="currency-flag" aria-hidden="true"><img src="https://flagcdn.com/w40/in.png" alt="" width="25" height="19" loading="eager" decoding="async"></span><span class="currency-v2-symbol">₹</span><span class="currency-copy"><strong>INR <small>Indian Rupee</small></strong></span></button>
-        <button type="button" class="currency-choice-button" data-currency="USD"><span class="currency-flag" aria-hidden="true"><img src="https://flagcdn.com/w40/us.png" alt="" width="25" height="19" loading="eager" decoding="async"></span><span class="currency-v2-symbol">$</span><span class="currency-copy"><strong>USD <small>US Dollar</small></strong></span></button>
-        <button type="button" class="currency-choice-button" data-currency="EUR"><span class="currency-flag" aria-hidden="true"><img src="https://flagcdn.com/w40/eu.png" alt="" width="25" height="19" loading="eager" decoding="async"></span><span class="currency-v2-symbol">€</span><span class="currency-copy"><strong>EUR <small>Euro</small></strong></span></button>
-        <button type="button" class="currency-choice-button" data-currency="RUB"><span class="currency-flag" aria-hidden="true"><img src="https://flagcdn.com/w40/ru.png" alt="" width="25" height="19" loading="eager" decoding="async"></span><span class="currency-v2-symbol">₽</span><span class="currency-copy"><strong>RUB <small>Russian Ruble</small></strong></span></button>
-        <button type="button" class="currency-choice-button" data-currency="JPY"><span class="currency-flag" aria-hidden="true"><img src="https://flagcdn.com/w40/jp.png" alt="" width="25" height="19" loading="eager" decoding="async"></span><span class="currency-v2-symbol">¥</span><span class="currency-copy"><strong>JPY <small>Japanese Yen</small></strong></span></button>
-        <button type="button" class="currency-choice-button" data-currency="GBP"><span class="currency-flag" aria-hidden="true"><img src="https://flagcdn.com/w40/gb.png" alt="" width="25" height="19" loading="eager" decoding="async"></span><span class="currency-v2-symbol">£</span><span class="currency-copy"><strong>GBP <small>British Pound</small></strong></span></button>
-        <button type="button" class="currency-choice-button" data-currency="CAD"><span class="currency-flag" aria-hidden="true"><img src="https://flagcdn.com/w40/ca.png" alt="" width="25" height="19" loading="eager" decoding="async"></span><span class="currency-v2-symbol">C$</span><span class="currency-copy"><strong>CAD <small>Canadian Dollar</small></strong></span></button>
-        <button type="button" class="currency-choice-button" data-currency="AUD"><span class="currency-flag" aria-hidden="true"><img src="https://flagcdn.com/w40/au.png" alt="" width="25" height="19" loading="eager" decoding="async"></span><span class="currency-v2-symbol">A$</span><span class="currency-copy"><strong>AUD <small>Australian Dollar</small></strong></span></button>
+        <button type="button" class="currency-choice-button" data-currency="INR"><span class="currency-flag" aria-hidden="true"><img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2225%22%20height%3D%2219%22%20viewBox%3D%220%200%2025%2019%22%3E%3Cpath%20fill%3D%22%23FF9933%22%20d%3D%22M0%200h25v6.34H0z%22%2F%3E%3Cpath%20fill%3D%22%23fff%22%20d%3D%22M0%206.33h25v6.34H0z%22%2F%3E%3Cpath%20fill%3D%22%23138808%22%20d%3D%22M0%2012.67h25V19H0z%22%2F%3E%3Ccircle%20cx%3D%2212.5%22%20cy%3D%229.5%22%20r%3D%222.35%22%20fill%3D%22none%22%20stroke%3D%22%23000080%22%20stroke-width%3D%22.65%22%2F%3E%3Ccircle%20cx%3D%2212.5%22%20cy%3D%229.5%22%20r%3D%22.55%22%20fill%3D%22%23000080%22%2F%3E%3C%2Fsvg%3E" alt="" width="25" height="19" loading="eager" decoding="async"></span><span class="currency-v2-symbol">₹</span><span class="currency-copy"><strong>INR <small>Indian Rupee</small></strong></span></button>
+        <button type="button" class="currency-choice-button" data-currency="USD"><span class="currency-flag" aria-hidden="true"><img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2225%22%20height%3D%2219%22%20viewBox%3D%220%200%2025%2019%22%3E%3Cpath%20fill%3D%22%23fff%22%20d%3D%22M0%200h25v19H0z%22%2F%3E%3Cpath%20fill%3D%22%23b22234%22%20d%3D%22M0%200h25v1.46H0zm0%202.92h25v1.46H0zm0%202.92h25v1.46H0zm0%202.92h25v1.46H0zm0%202.92h25v1.46H0zm0%202.92h25v1.46H0zm0%202.92h25V19H0z%22%2F%3E%3Cpath%20fill%3D%22%233c3b6e%22%20d%3D%22M0%200h11v10.2H0z%22%2F%3E%3Cg%20fill%3D%22%23fff%22%3E%3Ccircle%20cx%3D%222%22%20cy%3D%221.5%22%20r%3D%22.45%22%2F%3E%3Ccircle%20cx%3D%225%22%20cy%3D%221.5%22%20r%3D%22.45%22%2F%3E%3Ccircle%20cx%3D%228%22%20cy%3D%221.5%22%20r%3D%22.45%22%2F%3E%3Ccircle%20cx%3D%223.5%22%20cy%3D%223.5%22%20r%3D%22.45%22%2F%3E%3Ccircle%20cx%3D%226.5%22%20cy%3D%223.5%22%20r%3D%22.45%22%2F%3E%3Ccircle%20cx%3D%229.5%22%20cy%3D%223.5%22%20r%3D%22.45%22%2F%3E%3Ccircle%20cx%3D%222%22%20cy%3D%225.5%22%20r%3D%22.45%22%2F%3E%3Ccircle%20cx%3D%225%22%20cy%3D%225.5%22%20r%3D%22.45%22%2F%3E%3Ccircle%20cx%3D%228%22%20cy%3D%225.5%22%20r%3D%22.45%22%2F%3E%3Ccircle%20cx%3D%223.5%22%20cy%3D%227.5%22%20r%3D%22.45%22%2F%3E%3Ccircle%20cx%3D%226.5%22%20cy%3D%227.5%22%20r%3D%22.45%22%2F%3E%3Ccircle%20cx%3D%229.5%22%20cy%3D%227.5%22%20r%3D%22.45%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E" alt="" width="25" height="19" loading="eager" decoding="async"></span><span class="currency-v2-symbol">$</span><span class="currency-copy"><strong>USD <small>US Dollar</small></strong></span></button>
+        <button type="button" class="currency-choice-button" data-currency="EUR"><span class="currency-flag" aria-hidden="true"><img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2225%22%20height%3D%2219%22%20viewBox%3D%220%200%2025%2019%22%3E%3Cpath%20fill%3D%22%23003399%22%20d%3D%22M0%200h25v19H0z%22%2F%3E%3Cg%20fill%3D%22%23ffcc00%22%3E%3Ccircle%20cx%3D%2212.5%22%20cy%3D%223.1%22%20r%3D%22.8%22%2F%3E%3Ccircle%20cx%3D%2215.7%22%20cy%3D%224%22%20r%3D%22.8%22%2F%3E%3Ccircle%20cx%3D%2217.5%22%20cy%3D%226.7%22%20r%3D%22.8%22%2F%3E%3Ccircle%20cx%3D%2217.5%22%20cy%3D%229.5%22%20r%3D%22.8%22%2F%3E%3Ccircle%20cx%3D%2215.7%22%20cy%3D%2212.3%22%20r%3D%22.8%22%2F%3E%3Ccircle%20cx%3D%2212.5%22%20cy%3D%2213.2%22%20r%3D%22.8%22%2F%3E%3Ccircle%20cx%3D%229.3%22%20cy%3D%2212.3%22%20r%3D%22.8%22%2F%3E%3Ccircle%20cx%3D%227.5%22%20cy%3D%229.5%22%20r%3D%22.8%22%2F%3E%3Ccircle%20cx%3D%227.5%22%20cy%3D%226.7%22%20r%3D%22.8%22%2F%3E%3Ccircle%20cx%3D%229.3%22%20cy%3D%224%22%20r%3D%22.8%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E" alt="" width="25" height="19" loading="eager" decoding="async"></span><span class="currency-v2-symbol">€</span><span class="currency-copy"><strong>EUR <small>Euro</small></strong></span></button>
+        <button type="button" class="currency-choice-button" data-currency="RUB"><span class="currency-flag" aria-hidden="true"><img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2225%22%20height%3D%2219%22%20viewBox%3D%220%200%2025%2019%22%3E%3Cpath%20fill%3D%22%23fff%22%20d%3D%22M0%200h25v19H0z%22%2F%3E%3Cpath%20fill%3D%22%230039a6%22%20d%3D%22M0%206.33h25v6.34H0z%22%2F%3E%3Cpath%20fill%3D%22%23d52b1e%22%20d%3D%22M0%2012.67h25V19H0z%22%2F%3E%3C%2Fsvg%3E" alt="" width="25" height="19" loading="eager" decoding="async"></span><span class="currency-v2-symbol">₽</span><span class="currency-copy"><strong>RUB <small>Russian Ruble</small></strong></span></button>
+        <button type="button" class="currency-choice-button" data-currency="JPY"><span class="currency-flag" aria-hidden="true"><img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2225%22%20height%3D%2219%22%20viewBox%3D%220%200%2025%2019%22%3E%3Cpath%20fill%3D%22%23fff%22%20d%3D%22M0%200h25v19H0z%22%2F%3E%3Ccircle%20cx%3D%2212.5%22%20cy%3D%229.5%22%20r%3D%224.3%22%20fill%3D%22%23bc002d%22%2F%3E%3C%2Fsvg%3E" alt="" width="25" height="19" loading="eager" decoding="async"></span><span class="currency-v2-symbol">¥</span><span class="currency-copy"><strong>JPY <small>Japanese Yen</small></strong></span></button>
+        <button type="button" class="currency-choice-button" data-currency="GBP"><span class="currency-flag" aria-hidden="true"><img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2225%22%20height%3D%2219%22%20viewBox%3D%220%200%2025%2019%22%3E%3Cpath%20fill%3D%22%23012169%22%20d%3D%22M0%200h25v19H0z%22%2F%3E%3Cpath%20stroke%3D%22%23fff%22%20stroke-width%3D%224.2%22%20d%3D%22m0%200%2025%2019M25%200%200%2019%22%2F%3E%3Cpath%20stroke%3D%22%23c8102e%22%20stroke-width%3D%221.5%22%20d%3D%22m0%200%2025%2019M25%200%200%2019%22%2F%3E%3Cpath%20fill%3D%22%23fff%22%20d%3D%22M10%200h5v19h-5zM0%207h25v5H0z%22%2F%3E%3Cpath%20fill%3D%22%23c8102e%22%20d%3D%22M11%200h3v19h-3zM0%208h25v3H0z%22%2F%3E%3C%2Fsvg%3E" alt="" width="25" height="19" loading="eager" decoding="async"></span><span class="currency-v2-symbol">£</span><span class="currency-copy"><strong>GBP <small>British Pound</small></strong></span></button>
+        <button type="button" class="currency-choice-button" data-currency="CAD"><span class="currency-flag" aria-hidden="true"><img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2225%22%20height%3D%2219%22%20viewBox%3D%220%200%2025%2019%22%3E%3Cpath%20fill%3D%22%23d80621%22%20d%3D%22M0%200h6v19H0zM19%200h6v19h-6z%22%2F%3E%3Cpath%20fill%3D%22%23fff%22%20d%3D%22M6%200h13v19H6z%22%2F%3E%3Cpath%20fill%3D%22%23d80621%22%20d%3D%22m12.5%203%201.25%203.2%202-.8-.8%203%202.1%201.1-3.1%201.4.6%204.1-2.05-1.35L10.45%2015l.6-4.1-3.1-1.4%202.1-1.1-.8-3%202%20.8z%22%2F%3E%3C%2Fsvg%3E" alt="" width="25" height="19" loading="eager" decoding="async"></span><span class="currency-v2-symbol">C$</span><span class="currency-copy"><strong>CAD <small>Canadian Dollar</small></strong></span></button>
+        <button type="button" class="currency-choice-button" data-currency="AUD"><span class="currency-flag" aria-hidden="true"><img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2225%22%20height%3D%2219%22%20viewBox%3D%220%200%2025%2019%22%3E%3Cpath%20fill%3D%22%23012169%22%20d%3D%22M0%200h25v19H0z%22%2F%3E%3Cpath%20fill%3D%22%23fff%22%20d%3D%22M0%200h11v8H0z%22%2F%3E%3Cpath%20stroke%3D%22%23c8102e%22%20stroke-width%3D%221.4%22%20d%3D%22M0%200%2011%208M11%200%200%208%22%2F%3E%3Cpath%20stroke%3D%22%23fff%22%20stroke-width%3D%222.6%22%20d%3D%22M5.5%200v8M0%204h11%22%2F%3E%3Cpath%20stroke%3D%22%23c8102e%22%20stroke-width%3D%221.1%22%20d%3D%22M5.5%200v8M0%204h11%22%2F%3E%3Cg%20fill%3D%22%23fff%22%3E%3Cpath%20d%3D%22m17%204%20.6%201.4%201.5.1-1.15%201%20.35%201.5L17%207.2l-1.3.8.35-1.5-1.15-1%201.5-.1zM21%2012l.45%201%201.1.1-.85.7.25%201.1-.95-.6-.95.6.25-1.1-.85-.7%201.1-.1zM15%2014l.35.8.9.1-.7.6.2.9-.75-.5-.75.5.2-.9-.7-.6.9-.1z%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E" alt="" width="25" height="19" loading="eager" decoding="async"></span><span class="currency-v2-symbol">A$</span><span class="currency-copy"><strong>AUD <small>Australian Dollar</small></strong></span></button>
       </div>
     </section>
     
