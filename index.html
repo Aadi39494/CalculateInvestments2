@@ -87,7 +87,7 @@
     color:var(--text);
   }
   .wrap{max-width:1180px;margin:0 auto;padding:32px 18px 56px}
-  .articles-entry{display:flex;justify-content:center;margin:18px 0 24px}.articles-entry a{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:15px 30px;border:1px solid rgba(96,145,220,.28);border-radius:18px;background:linear-gradient(120deg,#fff 0%,#eef5ff 55%,#f4fbff 100%);color:#1749a5;font-size:16px;font-weight:850;letter-spacing:.01em;text-decoration:none;box-shadow:0 10px 28px rgba(37,99,235,.10),inset 0 1px 0 rgba(255,255,255,.95);transition:transform .18s,box-shadow .18s,border-color .18s}.articles-entry a:hover{transform:translateY(-3px);border-color:rgba(37,99,235,.42);box-shadow:0 16px 34px rgba(37,99,235,.16),inset 0 1px 0 rgba(255,255,255,.95)}@media(max-width:600px){.articles-entry{margin:16px 0 22px}.articles-entry a{width:100%;min-height:56px;font-size:15px}}
+  .articles-entry{display:flex;justify-content:center;width:100%;margin:20px auto 28px;padding:0 2px;position:relative;z-index:0}.articles-entry a{display:flex;align-items:center;justify-content:center;width:min(100%,584px);min-height:76px;padding:18px 24px;border:1px solid rgba(96,145,220,.34);border-radius:20px;background:linear-gradient(120deg,#fff 0%,#eef5ff 55%,#f4fbff 100%);color:#1749a5;font-size:20px;font-weight:900;letter-spacing:.01em;text-align:center;text-decoration:none;box-shadow:0 12px 30px rgba(37,99,235,.12),inset 0 1px 0 rgba(255,255,255,.98);transition:transform .18s,box-shadow .18s,border-color .18s;box-sizing:border-box}.articles-entry a:hover{transform:translateY(-2px);border-color:rgba(37,99,235,.42);box-shadow:0 16px 34px rgba(37,99,235,.16),inset 0 1px 0 rgba(255,255,255,.98)}@media(max-width:600px){.articles-entry{margin:16px auto 22px;padding:0}.articles-entry a{width:100%;min-height:68px;padding:16px 18px;font-size:18px;border-radius:18px}}
   header{text-align:center;margin-bottom:28px}
   .section-heading-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px;flex-wrap:wrap}
   .section-heading-row .section-title{margin:0}
@@ -1951,7 +1951,7 @@
     <button class="tool-tab" id="salaryToolTab" type="button" role="tab" aria-selected="false" aria-controls="salaryToolView" data-tool="salary">In-Hand Salary</button>
     <a class="tool-tab financial-freedom-nav" href="/financial-freedom/" aria-label="Open Financial Freedom Score">Financial Freedom Score</a>
   </nav>
-  <div class="articles-entry"><a id="articlesEntryLink" href="/articles/?region=india">Explore the Learning Library</a></div>
+  <div class="articles-entry"><a id="articlesEntryLink" href="/articles/">Explore Finance Articles</a></div>
 
   <div class="desktop-calculate-hint" role="note" aria-label="Calculator instructions">
     <span class="desktop-calculate-hint-icon" aria-hidden="true">i</span>
@@ -4167,15 +4167,10 @@ initializeLaunchIntro();
 
 // Keep the article-library shortcut aligned with the currently selected currency.
 function updateArticlesEntryForCurrency(){
-  const links=[document.getElementById('articlesEntryLink')].filter(Boolean);
-  const code=(document.getElementById('currencySelect')?.value||savedSiteCurrencyOnLoad||'USD').toUpperCase();
-  if(!links.length)return;
-  const region=code==='INR'?'india':code==='USD'?'us':code==='GBP'?'uk':'global';
-  const label=region==='india'?'Explore India Articles':region==='us'?'Explore US Articles':region==='uk'?'Explore UK Articles':'Explore Personal Finance';
-  links.forEach(link=>{
-    link.href='/articles/?region='+region;
-    link.firstChild.textContent=label+' ';
-  });
+  const link=document.getElementById('articlesEntryLink');
+  if(!link)return;
+  link.href='/articles/';
+  link.textContent='Explore Finance Articles';
 }
 updateArticlesEntryForCurrency();
 
