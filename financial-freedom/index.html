@@ -126,6 +126,7 @@ function save(){
    ["income","expenses","cash","debt","debtPay","investments","houseValue","contribution","dependents","targetAge","desired","protection"].forEach(k=>delete a[k]);
    qs=commonQuestions.concat(branch);
   }
+  if(key==="debt"&&a.work){qs=commonQuestions.concat(questionSets[a.work]);if(Number(v)===0)qs=qs.filter(q=>q[2]!=="debtPay");}
  }
  showError("");return true;
 }
