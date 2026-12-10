@@ -7,51 +7,132 @@
 <script>
 const groups=["Popular & calculator countries","Europe","Additional major countries"],raw=[["India|IN|INR","United States|US|USD","United Kingdom|GB|GBP","Canada|CA|CAD","Australia|AU|AUD","Japan|JP|JPY","Singapore|SG|SGD","Germany|DE|EUR","France|FR|EUR","Ireland|IE|EUR","Netherlands|NL|EUR","Spain|ES|EUR","Russia|RU|RUB","Other country / territory|OTHER|"],["Albania|AL|ALL","Andorra|AD|EUR","Austria|AT|EUR","Belarus|BY|BYN","Belgium|BE|EUR","Bosnia and Herzegovina|BA|BAM","Bulgaria|BG|BGN","Croatia|HR|EUR","Cyprus|CY|EUR","Czechia|CZ|CZK","Denmark|DK|DKK","Estonia|EE|EUR","Finland|FI|EUR","Greece|GR|EUR","Hungary|HU|HUF","Iceland|IS|ISK","Italy|IT|EUR","Kosovo|XK|EUR","Latvia|LV|EUR","Liechtenstein|LI|CHF","Lithuania|LT|EUR","Luxembourg|LU|EUR","Malta|MT|EUR","Moldova|MD|MDL","Monaco|MC|EUR","Montenegro|ME|EUR","North Macedonia|MK|MKD","Norway|NO|NOK","Poland|PL|PLN","Portugal|PT|EUR","Romania|RO|RON","San Marino|SM|EUR","Serbia|RS|RSD","Slovakia|SK|EUR","Slovenia|SI|EUR","Sweden|SE|SEK","Switzerland|CH|CHF","Ukraine|UA|UAH","Vatican City|VA|EUR"],["Argentina|AR|ARS","Bangladesh|BD|BDT","Brazil|BR|BRL","Chile|CL|CLP","China|CN|CNY","Egypt|EG|EGP","Indonesia|ID|IDR","Malaysia|MY|MYR","Mexico|MX|MXN","New Zealand|NZ|NZD","Nigeria|NG|NGN","Pakistan|PK|PKR","Philippines|PH|PHP","Saudi Arabia|SA|SAR","South Africa|ZA|ZAR","South Korea|KR|KRW","Taiwan|TW|TWD","Thailand|TH|THB","Türkiye|TR|TRY","United Arab Emirates|AE|AED","Vietnam|VN|VND"]];
 const countries=raw.map(g=>g.map(s=>s.split("|")));
-let qs=[["Where do you currently live?","Your country sets the currency display. This version does not assume unverified local tax or pension rules.","country"],["How old are you?","Your age helps put your progress and target timeline into context.","age"],["Which best describes your work situation?","Choose your main current income situation.","work"],["What is your monthly take-home income?","Use the amount you receive after regular payroll deductions.","income"],["How much do you spend each month?","Include housing, food, transport, utilities, and regular family costs.","expenses"],["How much do you have in accessible savings?","Include cash and savings you can access quickly. Exclude investments.","cash"],["How much outstanding debt do you have?","Include loans, credit cards, education debt, and other balances.","debt"],["How much do you pay toward debt each month?","Add required monthly loan and credit repayments. Enter zero if debt-free.","debtPay"],["What is the current value of your investments?","Include funds, shares, bonds, and other invested assets. Exclude emergency cash.","investments"],["If you own a home, what is its current value?","Enter an approximate market value for the home you own. Enter zero if you do not own a home.","houseValue"],["How much do you invest or save for the future each month?","Include regular investments and long-term savings, not debt repayments.","contribution"],["How many people financially depend on you?","Count children, relatives, or others whose essential costs you support.","dependents"],["At what age would you like work to become optional?","This is your personal financial-independence target, not the official retirement age.","targetAge"],["How much would you want to spend monthly after financial independence?","Estimate the lifestyle you would want to fund, in today's money.","desired"],["How well protected are you against unexpected events?","Consider health coverage, income or life protection where relevant, and a backup plan.","protection"]];
-const options={work:["Employed full-time","Employed part-time","Self-employed / business owner","Freelancer / contractor","Not currently working","Student","Retired"],protection:["Well covered with a backup plan","Some protection, but important gaps remain","Very limited protection","Not sure"]};
+const commonQuestions=[
+["Where do you currently live?","Your country sets the currency display. This assessment does not assume unverified local tax or pension rules.","country"],
+["How old are you?","Your age helps put your current position and future plans into context.","age"],
+["Which best describes your current situation?","Your answer determines the questions that follow, so the assessment reflects your circumstances.","work"]
+];
+const questionSets={
+"Student":[
+["How much money comes in during a typical month?","Include part-time work, paid placements, scholarships, family support or an allowance.","income"],
+["How much do you spend in a typical month?","Include study costs, transport, food, subscriptions and personal expenses.","expenses"],
+["How much money have you set aside that you can access quickly?","Count bank savings and cash. Leave investments out.","cash"],
+["Do you currently owe money? How much in total?","Include education loans, credit cards and any other borrowing. Enter zero if you owe nothing.","debt"],
+["How much do you pay toward borrowing each month?","Include required loan and credit repayments. Enter zero if you have none.","debtPay"],
+["What is the current value of investments in your name?","Include funds, shares, bonds and other investments. Do not include cash savings.","investments"],
+["Do you own a home or a share of one? What is your share worth?","Use an approximate current market value of the part you own. Enter zero if you do not own property.","houseValue"],
+["How much can you realistically save or invest each month?","Use an amount you can maintain alongside your studies and essential costs.","contribution"],
+["Does anyone rely on you financially?","Count people whose essential expenses you regularly help pay.","dependents"],
+["At what age would you like to become financially independent?","Choose a realistic personal goal, not a required retirement age.","targetAge"],
+["How much would you want to spend each month once independent?","Estimate your future lifestyle in today's money.","desired"],
+["How prepared are you for an unexpected expense?","Consider accessible savings, health cover and people or services you could turn to.","protection"]
+],
+"Retired":[
+["How much regular income reaches you each month?","Include pension payments, annuities, Social Security or other dependable income.","income"],
+["How much does your household spend each month?","Include housing, food, utilities, healthcare, transport and family support.","expenses"],
+["How much do you have in accessible savings?","Count bank deposits and cash you can reach without selling investments.","cash"],
+["How much debt do you still owe?","Include mortgage balances, personal loans, credit cards and other borrowing.","debt"],
+["How much do you pay toward debt each month?","Include required repayments. Enter zero if you have no outstanding repayments.","debtPay"],
+["What is the current value of your investments?","Include retirement accounts, funds, shares and bonds. Exclude cash already counted above.","investments"],
+["If you own a home, what is its current market value?","Enter the value of your ownership share. Enter zero if you do not own a home.","houseValue"],
+["How much are you still able to save each month?","Include any amount you regularly set aside after household costs.","contribution"],
+["Does anyone depend on your financial support?","Count family members or others whose essential costs you help cover.","dependents"],
+["Up to what age would you like your financial plan to provide for you?","Choose a planning age so your savings and income can be assessed over a suitable horizon.","targetAge"],
+["How much would you like to spend each month?","Estimate the amount needed for the lifestyle you want, in today's money.","desired"],
+["How prepared are you for unexpected or rising care costs?","Consider health coverage, long-term care plans, emergency savings and family support.","protection"]
+],
+"Employed":[
+["What is your monthly take-home income?","Use the amount that reaches you after regular payroll deductions.","income"],
+["How much do you spend each month?","Include housing, food, transport, utilities and regular family costs.","expenses"],
+["How much do you have in accessible savings?","Include cash and savings you can reach quickly. Exclude investments.","cash"],
+["How much outstanding debt do you have?","Include mortgages, loans, credit cards and other balances.","debt"],
+["How much do you pay toward debt each month?","Add required monthly loan and credit repayments. Enter zero if debt-free.","debtPay"],
+["What is the current value of your investments?","Include funds, shares, bonds and retirement investments. Exclude emergency cash.","investments"],
+["If you own a home, what is its current market value?","Enter the value of your ownership share. Enter zero if you do not own a home.","houseValue"],
+["How much do you save or invest each month?","Include regular long-term savings and investments, not debt repayments.","contribution"],
+["How many people financially depend on you?","Count people whose essential costs you regularly support.","dependents"],
+["At what age would you like work to become optional?","This is your personal financial-independence target.","targetAge"],
+["How much would you want to spend monthly after financial independence?","Estimate the lifestyle you would want to fund, in today's money.","desired"],
+["How well protected are you against unexpected events?","Consider health, income and family protection, plus an emergency plan.","protection"]
+],
+"Self-employed / business owner":[
+["How much do you personally take home in a typical month?","Use a realistic average after business costs and taxes, rather than total business revenue.","income"],
+["How much do you spend personally each month?","Include household bills, transport, food and regular family costs. Keep business expenses separate.","expenses"],
+["How much personal cash savings can you access quickly?","Do not include business cash needed for payroll, stock or operating costs.","cash"],
+["How much personal debt do you owe?","Include personal loans, credit cards and any business borrowing you are personally responsible for.","debt"],
+["How much do you repay toward debt each month?","Include required repayments on personal and personally guaranteed borrowing.","debtPay"],
+["What is the current value of your personal investments?","Include funds, shares, bonds and retirement investments. Exclude business operating assets.","investments"],
+["If you own a home, what is your ownership share worth?","Enter an approximate market value for your share. Enter zero if you do not own a home.","houseValue"],
+["How much do you set aside personally each month?","Include regular savings and long-term investments after business and household needs.","contribution"],
+["How many people depend on your income?","Count family members or others whose essential costs you support.","dependents"],
+["At what age would you like the business to become optional?","Choose the age when you would like personal financial independence, whether or not you keep working.","targetAge"],
+["How much would you want to spend each month if you stepped back?","Estimate the lifestyle you want to fund, in today's money.","desired"],
+["How prepared are you for a disruption to your income?","Consider emergency reserves, insurance and a plan for slower business periods.","protection"]
+],
+"Freelancer / contractor":[
+["What is your average monthly income after work expenses?","Use a realistic average across busy and quiet months, not your best month.","income"],
+["How much do you spend personally each month?","Include housing, food, transport, bills and regular family costs.","expenses"],
+["How much accessible personal savings do you have?","Consider the buffer you can use when client work slows. Exclude money owed by clients.","cash"],
+["How much debt do you currently owe?","Include personal loans, credit cards and any borrowing you are responsible for.","debt"],
+["How much do you repay toward debt each month?","Enter the total required monthly repayments, or zero if debt-free.","debtPay"],
+["What is the current value of your investments?","Include funds, shares, bonds and retirement investments. Exclude cash savings.","investments"],
+["If you own a home, what is your ownership share worth?","Enter an approximate current market value. Enter zero if you do not own a home.","houseValue"],
+["How much do you save or invest in an average month?","Use a sustainable average that accounts for irregular income.","contribution"],
+["How many people depend on your income?","Count anyone whose essential costs you regularly support.","dependents"],
+["At what age would you like work to become optional?","Choose your own financial-independence target.","targetAge"],
+["How much would you want to spend each month after that?","Estimate your preferred lifestyle in today's money.","desired"],
+["How prepared are you for gaps between contracts?","Consider emergency savings, insurance and a plan for periods without paid work.","protection"]
+],
+"Not currently working":[
+["What reliable money comes into your household each month?","Include benefits, support, rental income, partner contributions or other regular sources.","income"],
+["How much do you spend each month?","Include housing, food, utilities, transport, healthcare and essential family costs.","expenses"],
+["How much accessible savings do you have?","Count cash and bank savings you can use without selling investments.","cash"],
+["How much debt do you currently owe?","Include loans, credit cards, mortgages and other balances.","debt"],
+["How much do you repay toward debt each month?","Enter required repayments, or zero if you have none.","debtPay"],
+["What is the current value of your investments?","Include funds, shares, bonds and retirement assets. Exclude cash counted above.","investments"],
+["If you own a home, what is your ownership share worth?","Enter an approximate market value. Enter zero if you do not own a home.","houseValue"],
+["How much can you set aside in a typical month?","Enter zero if you are not currently able to save.","contribution"],
+["Does anyone depend on your financial support?","Count people whose essential expenses you help cover.","dependents"],
+["At what age would you like to be financially independent?","Choose a personal target that fits your plans.","targetAge"],
+["How much would you need to spend each month to live comfortably?","Estimate the lifestyle you want to fund, in today's money.","desired"],
+["How prepared are you for an unexpected change in circumstances?","Consider emergency savings, relevant insurance and support you can rely on.","protection"]
+]
+};
+let qs=commonQuestions;const options={work:["Employed full-time","Employed part-time","Self-employed / business owner","Freelancer / contractor","Not currently working","Student","Retired"],protection:["Well covered with a backup plan","Some protection, but important gaps remain","Very limited protection","Not sure"]};
 const symbols={INR:"₹",USD:"$",GBP:"£",CAD:"CA$",AUD:"A$",JPY:"¥",SGD:"S$",EUR:"€",RUB:"₽",CHF:"CHF ",CNY:"¥",BRL:"R$",KRW:"₩",MXN:"MX$",IDR:"Rp ",SAR:"SAR ",ZAR:"R",AED:"AED ",NZD:"NZ$",THB:"฿",MYR:"RM",TWD:"NT$",ARS:"AR$",NGN:"₦",EGP:"E£",PHP:"₱",VND:"₫",PKR:"Rs ",BDT:"৳",CLP:"CLP ",ALL:"L",BYN:"Br",BAM:"KM",BGN:"лв",CZK:"Kč",DKK:"kr",ISK:"kr",HUF:"Ft",MDL:"L",MKD:"ден",NOK:"kr",PLN:"zł",RON:"lei",RSD:"дин",SEK:"kr",TRY:"₺",UAH:"₴"};
 const a={};let n=0,cur="",sym="";const flat=countries.flat();
 const money=x=>sym+Math.round(x||0).toLocaleString("en-US");
-function draw(){const q=qs[n];document.getElementById("kicker").textContent=n===0?"FIRST, YOUR LOCATION":"QUESTION "+(n+1)+" OF 15";document.getElementById("title").textContent=q[0];document.getElementById("hint").textContent=q[1];document.getElementById("progtext").textContent="Question "+(n+1)+" of 15";document.getElementById("prog").style.width=((n+1)/15*100)+"%";document.getElementById("steps").innerHTML=qs.map((x,i)=>'<span class="'+(i===n?"on":"")+'">'+(i+1)+'</span>').join("");document.getElementById("back").disabled=n===0;document.getElementById("next").textContent=n===14?"Calculate my score →":"Continue →";const f=document.getElementById("field");f.innerHTML="";
+function draw(){const q=qs[n];document.getElementById("kicker").textContent=n===0?"FIRST, YOUR LOCATION":"QUESTION "+(n+1)+" OF 15";document.getElementById("title").textContent=q[0];document.getElementById("hint").textContent=q[1];document.getElementById("progtext").textContent="Question "+(n+1)+" of "+qs.length;document.getElementById("prog").style.width=((n+1)/qs.length*100)+"%";document.getElementById("steps").innerHTML=qs.map((x,i)=>'<span class="'+(i===n?"on":"")+'">'+(i+1)+'</span>').join("");document.getElementById("back").disabled=n===0;document.getElementById("next").textContent=n===qs.length-1?"Calculate my score →":"Continue →";const f=document.getElementById("field");f.innerHTML="";
 if(n===0){let s=document.createElement("select");s.id="ans";s.innerHTML='<option value="">Select your country</option>'+countries.map((g,i)=>'<optgroup label="'+groups[i]+'">'+g.map(c=>'<option value="'+c[1]+'">'+c[0]+'</option>').join("")+'</optgroup>').join("");s.value=a.country||"";s.onchange=()=>{let c=flat.find(x=>x[1]===s.value);if(c){a.country=c[1];a.countryName=c[0];a.currency=c[2];cur=c[2];sym=symbols[cur]||cur+" ";}};f.append(s);let sm=document.createElement("small");sm.textContent="Select your country to set the currency for all amount fields.";f.append(sm);}
 else{let label=document.createElement("label");const amountKeys=["income","expenses","cash","debt","debtPay","investments","houseValue","contribution","desired"];const isAmount=amountKeys.includes(q[2]);label.textContent=options[q[2]]?"Choose one option":q[2]==="age"?"Your age (years)":q[2]==="targetAge"?"Target age (years)":q[2]==="dependents"?"Number of dependants":isAmount?"Amount in "+(cur||"your selected currency"):"Enter your answer";f.append(label);let el;if(options[q[2]]){el=document.createElement("select");el.innerHTML='<option value="">Choose an answer</option>'+options[q[2]].map(x=>'<option>'+x+'</option>').join("");}else{el=document.createElement("input");el.type="number";el.min=0;el.step="any";el.inputMode="decimal";el.placeholder=isAmount?"Enter amount in "+(cur||"selected currency"):"Enter a number";if(["age","targetAge"].includes(q[2])){el.max=100;el.min=16;el.step=1;el.placeholder=q[2]==="age"?"e.g. 35":"e.g. 55";}if(q[2]==="dependents"){el.max=30;el.min=0;el.step=1;el.placeholder="e.g. 2";}}el.id="ans";el.value=a[q[2]]??"";f.append(el);let sm=document.createElement("small");sm.textContent=isAmount?"All amounts should use the currency selected in question 1.":q[2]==="age"||q[2]==="targetAge"?"Enter a whole number of years.":q[2]==="dependents"?"Enter a whole number.":"Please enter your answer.";f.append(sm);}}
 function showError(message){const e=document.getElementById("validation");e.textContent=message;e.style.display=message?"block":"none";}
-function save(){let v=document.getElementById("ans").value,key=qs[n][2];if(!v){showError("Please answer this question to continue.");return false;}if(n===0){let c=flat.find(x=>x[1]===v);if(!c)return false;a.country=c[1];a.countryName=c[0];a.currency=c[2];cur=c[2];sym=symbols[cur]||cur+" ";}else{if(!options[key]&&(!Number.isFinite(Number(v))||Number(v)<0)){showError("Enter a valid number greater than or equal to zero.");return false;}if(key==="age"&&(Number(v)<16||Number(v)>100)){showError("Please enter an age between 16 and 100.");return false;}if(key==="targetAge"&&(Number(v)<18||Number(v)>100)){showError("Please enter a target age between 18 and 100.");return false;}if(key==="dependents"&&(!Number.isInteger(Number(v))||Number(v)>30)){showError("Enter a whole number from 0 to 30.");return false;}a[key]=options[key]?v:Number(v);
-if(key==="work"){
- const student=a.work==="Student",retired=a.work==="Retired";
- const wording=student?{
- income:["What money comes in each month?","Include part-time earnings, allowance, scholarship support or other regular income."],
- expenses:["How much do you spend each month?","Include transport, food, study costs, subscriptions and regular personal expenses."],
- cash:["How much have you set aside in savings?","Count money you can access quickly. Leave investments out."],
- debt:["How much do you currently owe?","Include education loans, credit cards and any other borrowing."],
- debtPay:["How much do you repay toward debt each month?","Enter zero if you have no repayments."],
- investments:["What is the current value of your investments?","Include funds, shares and other invested assets. Exclude cash savings."],
- houseValue:["Does your household own a home, and what is it worth?","If you personally own a home or share ownership, enter the approximate value of your share. Otherwise enter zero."],
- contribution:["How much do you save or invest each month?","Include regular savings and investments, not loan repayments."],
- dependents:["Does anyone rely on you financially?","Count people whose essential costs you regularly help cover."],
- targetAge:["At what age would you like to be financially independent?","Think of the age when work could become optional for you."],
- desired:["How much would you want to spend each month in the future?","Estimate the lifestyle you would like to afford, in today's money."],
- protection:["How prepared are you for an unexpected expense?","Think about emergency savings, health cover and support you could rely on."]
- }:retired?{
- income:["How much regular income do you receive each month?","Include pension, annuity, Social Security or other reliable income."],
- expenses:["How much does your household spend each month?","Include everyday bills, housing, healthcare and support for family."],
- cash:["How much do you have in accessible savings?","Include bank savings and cash you can reach without selling investments."],
- debt:["How much outstanding debt do you still have?","Include mortgage, personal loans, credit cards and other balances."],
- debtPay:["How much do you pay toward debt each month?","Enter zero if you are debt-free."],
- investments:["What is the current value of your investments?","Include funds, shares, bonds and retirement investments. Do not count cash twice."],
- houseValue:["If you own a home, what is its current value?","Use an approximate market value. Enter zero if you do not own a home."],
- contribution:["How much do you still save or invest each month?","Include any regular amount set aside from your income."],
- dependents:["How many people depend on you financially?","Count family members or others whose essential costs you support."],
- targetAge:["Up to what age would you like your financial plan to provide for you?","Choose a planning age that gives you a comfortable long-term horizon."],
- desired:["How much would you like to spend each month?","Estimate the monthly amount needed for the lifestyle you want, in today's money."],
- protection:["How well are you protected against unexpected costs?","Consider health coverage, long-term care needs and an emergency reserve."]
- }:{};
- if(student||retired){qs=qs.map(q=>wording[q[2]]?[wording[q[2]][0],wording[q[2]][1],q[2]]:q);}
-}}showError("");return true;}
+function save(){
+ const field=document.getElementById("ans"),v=field?field.value:"",key=qs[n][2];
+ if(v===""){showError("Please answer this question to continue.");return false;}
+ if(n===0){const country=flat.find(x=>x[1]===v);if(!country){showError("Please select your country.");return false;}a.country=country[1];a.countryName=country[0];a.currency=country[2];cur=country[2];sym=symbols[cur]||cur+" ";}
+ else{
+  if(options[key]){a[key]=v;}
+  else{
+   const num=Number(v);
+   if(!Number.isFinite(num)||num<0){showError("Enter a valid number greater than or equal to zero.");return false;}
+   if(key==="age"&&(num<16||num>100)){showError("Please enter an age between 16 and 100.");return false;}
+   if(key==="targetAge"&&(num<Math.max(18,Number(a.age)||18)||num>110)){showError("Choose a planning age that is at least your current age and no more than 110.");return false;}
+   if(key==="dependents"&&(!Number.isInteger(num)||num>30)){showError("Enter a whole number from 0 to 30.");return false;}
+   a[key]=num;
+  }
+  if(key==="work"){
+   const branch=questionSets[a.work];
+   if(!branch){showError("Please choose the option that best describes your situation.");return false;}
+   ["income","expenses","cash","debt","debtPay","investments","houseValue","contribution","dependents","targetAge","desired","protection"].forEach(k=>delete a[k]);
+   qs=commonQuestions.concat(branch);
+  }
+ }
+ showError("");return true;
+}
 function result(){let income=a.income||0,expenses=a.expenses||0,cash=a.cash||0,debt=a.debt||0,pay=a.debtPay||0,invest=a.investments||0,home=a.houseValue||0,save=a.contribution||0,desired=a.desired||expenses;let m=expenses?cash/expenses:0,rate=income?save/income*100:0,dr=income?pay/income*100:(pay?100:0),assets=cash+invest+home,targetYears=Math.max(1,(a.targetAge||65)-(a.age||35)),requiredAssets=desired*12*25;
 let parts=[["Emergency savings",Math.min(20,m/6*20),20],["Debt management",Math.max(0,15-Math.max(0,dr-10)*.35-(debt?Math.min(5,debt/Math.max(income*12,1)*5):0)),15],["Saving & investing",Math.min(20,rate/25*20),20],["Progress toward target",Math.min(35,assets/Math.max(requiredAssets,1)*35),35],["Financial protection",({"Well covered with a backup plan":10,"Some protection, but important gaps remain":6,"Very limited protection":2,"Not sure":4})[a.protection],10]];
 let score=Math.round(parts.reduce((t,p)=>t+p[1],0));document.getElementById("score").textContent=score;document.getElementById("ring").style.setProperty("--deg",score*3.6+"deg");document.getElementById("rating").textContent=score>=80?"Strong financial foundations":score>=60?"Good progress underway":score>=40?"Building your foundations":"A useful place to begin";document.getElementById("summary").textContent="Your answers suggest a score of "+score+"/100. This is a personal snapshot, not a ranking against people in "+(a.countryName||"your country")+". Your target is about "+targetYears+" years away.";
 document.getElementById("surplus").textContent=money(income-expenses-pay);document.getElementById("months").textContent=m.toFixed(1)+" months";document.getElementById("rate").textContent=rate.toFixed(1)+"%";document.getElementById("debtRatio").textContent=dr.toFixed(1)+"%";document.getElementById("bars").innerHTML=parts.map(p=>'<div class="barrow"><div class="barlabel"><span>'+p[0]+'</span><span>'+Math.round(p[1])+'/'+p[2]+'</span></div><div class="bar"><i style="width:'+p[1]/p[2]*100+'%"></i></div></div>').join("");
-let tips=[];if(m<3)tips.push("Build accessible emergency savings toward three to six months of essential expenses.");if(dr>20)tips.push("Your debt repayments use "+dr.toFixed(1)+"% of take-home income. Prioritise high-cost balances and set a manageable repayment plan.");if(rate<15)tips.push("Work toward a sustainable increase in your regular saving and investing rate.");if(income-expenses-pay<=0)tips.push("Review spending and income opportunities to create a reliable monthly surplus.");if(parts[3][1]<12)tips.push("Your target age is "+a.targetAge+". Estimate the assets needed to fund your desired spending and revisit the timeline as your savings grow.");if(parts[5][1]<7)tips.push("Review relevant health, income, and family protection gaps.");if(!tips.length)tips.push("Keep your savings habit consistent, check that your investments match your time horizon, and review your plan at least once a year.");if(a.dependents>0)tips.push("Include your dependants' essential needs in emergency and protection planning.");document.getElementById("advice").innerHTML=tips.map(t=>"<li>"+t+"</li>").join("");document.getElementById("form").classList.add("hide");document.getElementById("result").style.display="block";document.getElementById("assessment").scrollIntoView({behavior:"smooth"});}
-document.getElementById("next").onclick=()=>{if(!save()){document.getElementById("ans").focus();return;}if(n<14){n++;draw();}else result();};document.getElementById("back").onclick=()=>{if(n>0){n--;draw();}};document.getElementById("review").onclick=()=>{n=0;document.getElementById("result").style.display="none";document.getElementById("form").classList.remove("hide");draw();};document.getElementById("restart").onclick=()=>{Object.keys(a).forEach(k=>delete a[k]);n=0;cur="";sym="";document.getElementById("result").style.display="none";document.getElementById("form").classList.remove("hide");draw();};draw();
+let tips=[];if(m<3)tips.push("Build accessible emergency savings toward three to six months of essential expenses.");if(dr>20)tips.push("Your debt repayments use "+dr.toFixed(1)+"% of take-home income. Prioritise high-cost balances and set a manageable repayment plan.");if(rate<15)tips.push("Work toward a sustainable increase in your regular saving and investing rate.");if(income-expenses-pay<=0)tips.push("Review spending and income opportunities to create a reliable monthly surplus.");if(parts[3][1]<12)tips.push("Your target age is "+a.targetAge+". Estimate the assets needed to fund your desired spending and revisit the timeline as your savings grow.");if(parts[4][1]<7)tips.push("Review relevant health, income, and family protection gaps.");if(!tips.length)tips.push("Keep your savings habit consistent, check that your investments match your time horizon, and review your plan at least once a year.");if(a.dependents>0)tips.push("Include your dependants' essential needs in emergency and protection planning.");document.getElementById("advice").innerHTML=tips.map(t=>"<li>"+t+"</li>").join("");document.getElementById("form").classList.add("hide");document.getElementById("result").style.display="block";document.getElementById("assessment").scrollIntoView({behavior:"smooth"});}
+document.getElementById("next").onclick=()=>{if(!save()){document.getElementById("ans").focus();return;}if(n<qs.length-1){n++;draw();}else result();};document.getElementById("back").onclick=()=>{if(n>0){n--;draw();}};document.getElementById("review").onclick=()=>{n=0;qs=commonQuestions;document.getElementById("result").style.display="none";document.getElementById("form").classList.remove("hide");draw();};document.getElementById("restart").onclick=()=>{Object.keys(a).forEach(k=>delete a[k]);n=0;qs=commonQuestions;cur="";sym="";document.getElementById("result").style.display="none";document.getElementById("form").classList.remove("hide");draw();};draw();
 </script></body></html>
