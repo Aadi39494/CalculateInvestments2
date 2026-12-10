@@ -1528,6 +1528,93 @@
   .launch-intro.is-chooser .onboarding-card-v3{animation:none!important}
   .launch-intro.is-chooser .currency-choice-button{transition:none!important}
 }
+
+/* Currency chooser: visible finance-inspired ambient motion. */
+.launch-intro.is-chooser{
+  isolation:isolate!important;
+  overflow:hidden!important;
+  background-color:#f3f7ff!important;
+  background-image:
+    radial-gradient(ellipse 42% 52% at 8% 14%,rgba(88,145,255,.42),transparent 76%),
+    radial-gradient(ellipse 38% 46% at 92% 84%,rgba(62,194,157,.34),transparent 75%),
+    radial-gradient(ellipse 34% 38% at 76% 8%,rgba(164,137,255,.28),transparent 76%),
+    radial-gradient(ellipse 35% 45% at 48% 100%,rgba(255,205,125,.20),transparent 78%),
+    linear-gradient(128deg,#eaf1ff 0%,#f9fbff 48%,#edf9f4 100%)!important;
+  background-size:145% 145%,145% 145%,150% 150%,140% 140%,100% 100%!important;
+  animation:currencyFinanceAtmosphere 17s ease-in-out infinite alternate!important;
+}
+.launch-intro.is-chooser::before{
+  content:""!important;
+  display:block!important;
+  position:absolute!important;
+  z-index:0!important;
+  pointer-events:none!important;
+  width:min(72vw,900px)!important;
+  height:min(72vw,900px)!important;
+  left:-18%!important;
+  top:-42%!important;
+  border:1px solid rgba(70,119,196,.22)!important;
+  border-radius:50%!important;
+  background:
+    radial-gradient(circle at 72% 66%,rgba(255,255,255,.72) 0 3px,transparent 4px),
+    radial-gradient(circle at 32% 28%,rgba(255,255,255,.7) 0 4px,transparent 5px),
+    radial-gradient(circle at 80% 30%,rgba(255,255,255,.65) 0 3px,transparent 4px)!important;
+  box-shadow:
+    0 0 0 28px rgba(75,128,207,.075),
+    0 0 0 62px rgba(75,128,207,.055),
+    0 0 0 104px rgba(75,128,207,.035),
+    0 0 90px rgba(69,132,214,.22)!important;
+  animation:currencyFinanceOrbit 19s ease-in-out infinite alternate!important;
+}
+.launch-intro.is-chooser::after{
+  content:""!important;
+  display:block!important;
+  position:absolute!important;
+  z-index:0!important;
+  inset:0!important;
+  pointer-events:none!important;
+  opacity:.58!important;
+  background-image:
+    linear-gradient(145deg,transparent 0 47%,rgba(46,130,112,.20) 47.15% 47.45%,transparent 47.6%),
+    linear-gradient(90deg,transparent 0 9%,rgba(67,132,207,.12) 9% 9.8%,transparent 9.8% 18%,rgba(67,132,207,.10) 18% 18.8%,transparent 18.8% 27%,rgba(67,132,207,.13) 27% 27.8%,transparent 27.8% 36%,rgba(67,132,207,.09) 36% 36.8%,transparent 36.8% 45%,rgba(67,132,207,.12) 45% 45.8%,transparent 45.8%),
+    radial-gradient(circle,rgba(255,255,255,.9) 0 1.2px,transparent 1.8px)!important;
+  background-size:100% 100%,100% 100%,38px 38px!important;
+  background-position:0 0,0 0,0 0!important;
+  mask-image:linear-gradient(115deg,rgba(0,0,0,.72),transparent 76%)!important;
+  animation:currencyFinanceMarketFlow 13s linear infinite alternate!important;
+}
+.launch-intro.is-chooser .currency-onboarding{
+  position:absolute!important;
+  z-index:2!important;
+}
+.launch-intro.is-chooser .onboarding-card-v3{
+  position:relative!important;
+  z-index:3!important;
+}
+@keyframes currencyFinanceAtmosphere{
+  0%{background-position:0% 0%,100% 100%,100% 0%,45% 100%,center}
+  50%{background-position:35% 25%,65% 75%,72% 35%,65% 70%,center}
+  100%{background-position:70% 45%,25% 35%,20% 80%,25% 15%,center}
+}
+@keyframes currencyFinanceOrbit{
+  from{transform:translate3d(-2%,0,0) rotate(-8deg) scale(.96)}
+  to{transform:translate3d(9%,7%,0) rotate(10deg) scale(1.08)}
+}
+@keyframes currencyFinanceMarketFlow{
+  from{background-position:0 0,0 0,0 0;transform:translate3d(-1.5%,0,0)}
+  to{background-position:0 0,28px -18px,38px 22px;transform:translate3d(1.5%,-1%,0)}
+}
+@media(max-width:760px){
+  .launch-intro.is-chooser{animation-duration:23s!important}
+  .launch-intro.is-chooser::before{width:115vw!important;height:115vw!important;left:-42%!important;top:-18%!important}
+  .launch-intro.is-chooser::after{opacity:.42!important}
+}
+@media(prefers-reduced-motion:reduce){
+  .launch-intro.is-chooser,
+  .launch-intro.is-chooser::before,
+  .launch-intro.is-chooser::after{animation:none!important}
+}
+
 </style>
 
 <script>
