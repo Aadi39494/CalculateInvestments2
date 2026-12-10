@@ -1244,46 +1244,6 @@
 #toolSwitcher .financial-freedom-nav:hover{background:linear-gradient(105deg,#fbeebc 0%,#f0d77f 52%,#e6c25f 100%)!important;border-color:#c99e31!important;color:#171307!important;transform:translateY(-1px);box-shadow:0 8px 20px rgba(157,119,28,.2),inset 0 1px 0 rgba(255,255,255,.72)!important}
 @media(max-width:760px){#toolSwitcher{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}#toolSwitcher .tool-tab[data-tool]{font-size:13px!important;min-height:62px!important;padding:9px 7px!important}#toolSwitcher .financial-freedom-nav{grid-column:span 2!important;min-height:62px!important;font-size:14px!important}}
 @media(max-width:360px){#toolSwitcher .tool-tab[data-tool]{font-size:12px!important}#toolSwitcher .financial-freedom-nav{font-size:13px!important}}
-/* Premium homepage opening — presentation only; calculator logic remains untouched */
-.wrap{max-width:1240px;padding-top:28px}
-.home-hero{position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,1.08fr) minmax(360px,.92fr);align-items:center;gap:clamp(28px,5vw,72px);min-height:330px;margin:0 0 28px;padding:clamp(28px,4.2vw,54px);overflow:hidden;text-align:left;border:1px solid #dfe7f2;border-radius:28px;background:radial-gradient(ellipse at 8% 0%,rgba(219,232,255,.9),transparent 42%),linear-gradient(120deg,#fff 0%,#f8fbff 58%,#eef4ff 100%);box-shadow:0 18px 48px rgba(35,59,99,.09),inset 0 1px 0 rgba(255,255,255,.95)}
-.home-hero:before{content:"";position:absolute;z-index:-1;width:420px;height:420px;left:-230px;bottom:-300px;border:1px solid rgba(68,112,190,.12);border-radius:50%;box-shadow:0 0 0 34px rgba(68,112,190,.025),0 0 0 70px rgba(68,112,190,.02)}
-.home-hero-copy{max-width:620px}
-.home-eyebrow{display:flex;align-items:center;gap:9px;margin:0 0 18px;color:#315caa;font-size:11px;font-weight:900;letter-spacing:2.1px}
-.home-eyebrow-dot,.home-live-dot{width:8px;height:8px;border-radius:50%;background:#3974d8;box-shadow:0 0 0 4px rgba(57,116,216,.12)}
-.home-hero h1{max-width:650px;margin:0 0 17px;color:#142033;font-size:clamp(38px,5.25vw,66px);line-height:.99;letter-spacing:-2.8px;font-weight:950}
-.home-hero h1 span{color:#3266bd}
-.home-hero p{max-width:540px;margin:0;color:#5b6b82;font-size:clamp(15px,1.4vw,17px);line-height:1.7}
-.home-hero-actions{display:flex;align-items:center;gap:19px;flex-wrap:wrap;margin-top:27px}
-.home-primary-action{display:inline-flex;align-items:center;gap:15px;min-height:49px;padding:0 20px;border-radius:13px;background:linear-gradient(135deg,#2864ca,#174ca8);color:#fff;text-decoration:none;font-size:14px;font-weight:850;box-shadow:0 8px 20px rgba(37,91,180,.22);transition:transform .18s ease,box-shadow .18s ease}
-.home-primary-action:hover{transform:translateY(-2px);box-shadow:0 12px 25px rgba(37,91,180,.28)}
-.home-primary-action span{font-size:18px;line-height:1}
-.home-trust-note{display:inline-flex;align-items:center;gap:7px;color:#687991;font-size:12px;font-weight:750}
-.home-trust-note span{color:#c49a36;font-size:15px}
-.home-hero-visual{position:relative;min-height:258px;padding:23px 23px 18px;overflow:hidden;border:1px solid rgba(255,255,255,.8);border-radius:22px;background:linear-gradient(145deg,#172943 0%,#203c65 58%,#2b5487 100%);box-shadow:0 18px 35px rgba(22,48,82,.19)}
-.home-hero-visual:after{content:"";position:absolute;right:-95px;top:-145px;width:300px;height:300px;border:1px solid rgba(255,255,255,.11);border-radius:50%;box-shadow:0 0 0 28px rgba(255,255,255,.035),0 0 0 58px rgba(255,255,255,.025)}
-.home-orbit{position:absolute;border:1px solid rgba(255,255,255,.09);border-radius:50%;pointer-events:none}
-.home-orbit-one{width:230px;height:230px;right:-80px;bottom:-145px}
-.home-orbit-two{width:160px;height:160px;right:-45px;bottom:-110px}
-.home-visual-topline,.home-visual-foot{position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;color:#b9cbe4;font-size:9px;font-weight:850;letter-spacing:1.5px}
-.home-live-dot{width:7px;height:7px;background:#76d6b0;box-shadow:0 0 0 4px rgba(118,214,176,.12)}
-.home-visual-title{position:relative;z-index:1;margin:19px 0 16px;color:#fff;font-size:clamp(22px,2.3vw,29px);font-weight:900;line-height:1.08;letter-spacing:-.8px}
-.home-visual-cards{position:relative;z-index:1;display:grid;grid-template-columns:1fr 1fr;gap:9px}
-.home-mini-card{display:flex;align-items:center;gap:10px;min-width:0;padding:11px 12px;border:1px solid rgba(255,255,255,.14);border-radius:12px;background:rgba(255,255,255,.09);backdrop-filter:blur(8px)}
-.home-mini-main{grid-column:span 2;background:rgba(255,255,255,.15)}
-.home-mini-icon{display:grid;place-items:center;flex:0 0 30px;width:30px;height:30px;border-radius:9px;background:rgba(122,174,255,.2);color:#b9d3ff;font-size:18px;font-weight:900}
-.home-mini-blue{background:rgba(103,171,255,.17);color:#a8d2ff}
-.home-mini-gold{background:rgba(231,193,104,.18);color:#f1d58e}
-.home-mini-card strong,.home-mini-card small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.home-mini-card strong{color:#fff;font-size:11px;font-weight:850}
-.home-mini-card small{margin-top:3px;color:#b9cbe4;font-size:9px;font-weight:650}
-.home-visual-foot{justify-content:flex-start;gap:9px;margin-top:15px;color:#9eb5d4;font-size:8px}
-.home-visual-foot i{width:3px;height:3px;border-radius:50%;background:#d5b76d}
-header:not(.home-hero){text-align:center}
-#toolSwitcher{scroll-margin-top:18px}
-@media(max-width:820px){.home-hero{grid-template-columns:1fr;gap:25px;min-height:0;padding:30px}.home-hero-copy{max-width:700px}.home-hero-visual{min-height:240px}.home-hero h1{font-size:clamp(38px,7.5vw,58px)}}
-@media(max-width:620px){.wrap{padding:14px 12px 36px}.home-hero{gap:21px;margin-bottom:20px;padding:25px 20px 20px;border-radius:21px}.home-eyebrow{margin-bottom:14px;font-size:9px;letter-spacing:1.6px}.home-hero h1{font-size:clamp(36px,10vw,47px);letter-spacing:-1.9px;line-height:1.02}.home-hero p{font-size:14px;line-height:1.6}.home-hero-actions{gap:12px;margin-top:20px}.home-primary-action{min-height:46px;padding:0 16px;font-size:13px}.home-trust-note{font-size:11px}.home-hero-visual{min-height:0;padding:18px 16px 15px;border-radius:17px}.home-visual-title{font-size:24px;margin:15px 0 13px}.home-mini-card{padding:10px;gap:8px}.home-mini-card strong{font-size:10px}.home-mini-card small{font-size:8px}.home-mini-icon{width:27px;height:27px;flex-basis:27px}.home-visual-foot{margin-top:12px}}
-@media(prefers-reduced-motion:reduce){.home-primary-action{transition:none}}
 </style>
 <style>
 .route-seo-content{max-width:1180px;margin:24px auto 0;padding:22px 24px;background:#fff;border:1px solid #e6ebf2;border-radius:18px;box-shadow:0 8px 28px rgba(15,23,42,.045)}
@@ -1341,28 +1301,10 @@ header:not(.home-hero){text-align:center}
 </div>
 <div class="wrap">
   
-  <header class="home-hero">
-    <div class="home-hero-copy">
-      <div class="home-eyebrow"><span class="home-eyebrow-dot"></span> YOUR MONEY. YOUR NEXT MOVE.</div>
-      <h1>Make smarter moves<br><span>with your money.</span></h1>
-      <p>Plan investments, explore retirement, compare big decisions and understand your take-home pay — all in one place.</p>
-      <div class="home-hero-actions">
-        <a class="home-primary-action" href="#toolSwitcher">Explore calculators <span aria-hidden="true">↓</span></a>
-        <span class="home-trust-note"><span aria-hidden="true">✦</span> Free tools. Clear answers.</span>
-      </div>
-    </div>
-    <div class="home-hero-visual" aria-hidden="true">
-      <div class="home-orbit home-orbit-one"></div>
-      <div class="home-orbit home-orbit-two"></div>
-      <div class="home-visual-topline"><span>YOUR FINANCIAL TOOLKIT</span><span class="home-live-dot"></span></div>
-      <div class="home-visual-title">A clearer view<br>of your finances.</div>
-      <div class="home-visual-cards">
-        <div class="home-mini-card home-mini-main"><span class="home-mini-icon">↗</span><span><strong>Invest with a plan</strong><small>SIP · Growth · Returns</small></span></div>
-        <div class="home-mini-card"><span class="home-mini-icon home-mini-blue">◎</span><span><strong>Plan your future</strong><small>FIRE · Retirement</small></span></div>
-        <div class="home-mini-card"><span class="home-mini-icon home-mini-gold">⌂</span><span><strong>Compare decisions</strong><small>Loans · Housing · Salary</small></span></div>
-      </div>
-      <div class="home-visual-foot"><span>PLAN</span><i></i><span>COMPARE</span><i></i><span>MOVE FORWARD</span></div>
-    </div>
+  <header>
+    <div class="eyebrow">ALL IN ONE</div>
+    <h1>Free Investment, Salary &amp; Financial Planning Calculators</h1>
+    <p>Plan with free SIP, SWP, FIRE, loan EMI, rent vs buy and in-hand salary calculators. Estimate investment growth, retirement targets, debt savings, housing trade-offs and monthly take-home pay.</p>
   </header>
 
   
