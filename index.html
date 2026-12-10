@@ -87,7 +87,7 @@
     color:var(--text);
   }
   .wrap{max-width:1180px;margin:0 auto;padding:32px 18px 56px}
-  .articles-entry{display:flex;justify-content:center;margin:12px 0 18px}.articles-entry a{display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border:1px solid #dbe5f4;border-radius:999px;background:rgba(255,255,255,.82);color:#1d4ed8;font-size:13px;font-weight:800;text-decoration:none;transition:transform .16s,box-shadow .16s}.articles-entry a:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(37,99,235,.10)}
+  .articles-entry{display:flex;justify-content:center;margin:18px 0 24px}.articles-entry a{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:15px 30px;border:1px solid rgba(96,145,220,.28);border-radius:18px;background:linear-gradient(120deg,#fff 0%,#eef5ff 55%,#f4fbff 100%);color:#1749a5;font-size:16px;font-weight:850;letter-spacing:.01em;text-decoration:none;box-shadow:0 10px 28px rgba(37,99,235,.10),inset 0 1px 0 rgba(255,255,255,.95);transition:transform .18s,box-shadow .18s,border-color .18s}.articles-entry a:hover{transform:translateY(-3px);border-color:rgba(37,99,235,.42);box-shadow:0 16px 34px rgba(37,99,235,.16),inset 0 1px 0 rgba(255,255,255,.95)}@media(max-width:600px){.articles-entry{margin:16px 0 22px}.articles-entry a{width:100%;min-height:56px;font-size:15px}}
   header{text-align:center;margin-bottom:28px}
   .section-heading-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px;flex-wrap:wrap}
   .section-heading-row .section-title{margin:0}
@@ -1951,7 +1951,7 @@
     <button class="tool-tab" id="salaryToolTab" type="button" role="tab" aria-selected="false" aria-controls="salaryToolView" data-tool="salary">In-Hand Salary</button>
     <a class="tool-tab financial-freedom-nav" href="/financial-freedom/" aria-label="Open Financial Freedom Score">Financial Freedom Score</a>
   </nav>
-  <div class="articles-entry"><a id="articlesEntryLink" href="/articles/?region=india">Explore India Articles <span aria-hidden="true">↗</span></a></div>
+  <div class="articles-entry"><a id="articlesEntryLink" href="/articles/?region=india">Explore the Learning Library</a></div>
 
   <div class="desktop-calculate-hint" role="note" aria-label="Calculator instructions">
     <span class="desktop-calculate-hint-icon" aria-hidden="true">i</span>
@@ -2377,9 +2377,9 @@
           <label for="fireSwr">Safe Withdrawal Rate (SWR) <span class="hint">% / year</span></label>
           <div class="suffix"><input id="fireSwr" type="number" inputmode="decimal" min="0.1" max="100" step="0.1" value="4"><span>%</span></div>
           <div class="fire-presets" role="group" aria-label="FIRE number presets">
-            <button class="fire-preset" type="button" data-fire-swr="5" aria-pressed="false">Lean FIRE · 20x</button>
-            <button class="fire-preset" type="button" data-fire-swr="4" aria-pressed="true">Standard FIRE · 25x</button>
-            <button class="fire-preset" type="button" data-fire-swr="3.03030303" aria-pressed="false">Fat FIRE · 33x</button>
+            <button class="fire-preset" type="button" data-fire-swr="5" aria-pressed="false">Lean FIRE  —  20x</button>
+            <button class="fire-preset" type="button" data-fire-swr="4" aria-pressed="true">Standard FIRE  —  25x</button>
+            <button class="fire-preset" type="button" data-fire-swr="3.03030303" aria-pressed="false">Fat FIRE  —  33x</button>
           </div>
         </div>
         <div class="new-option-card">
@@ -2414,7 +2414,7 @@
           <div class="stat"><div class="label">Required Monthly SIP</div><div class="value" id="fireRequiredSip">₹0</div></div>
         </div>
         <div class="chart-card new-table-card">
-          <div class="chart-head"><div class="chart-title">Year-by-year FIRE projection · through age 80</div></div>
+          <div class="chart-head"><div class="chart-title">Year-by-year FIRE projection  —  through age 80</div></div>
           <div class="new-table-wrap">
             <table>
               <thead><tr><th>Age</th><th>Year</th><th>Starting Corpus</th><th>Annual Contribution / Withdrawal</th><th>Returns Earned</th><th>Ending Corpus</th></tr></thead>
@@ -4917,7 +4917,7 @@ function salaryRenderBands(groups,code,activeLabels=[]){
       if(lower===0) range='Up to '+(Number.isFinite(upper)?newToolMoney(upper,code):'—');
       else range='Above '+newToolMoney(lower,code)+' to '+(Number.isFinite(upper)?newToolMoney(upper,code):'above');
       const active=typeof group.activeIncome==='number' && group.activeIncome<=upper && group.activeIncome>=lower;
-      rows.push('<tr'+(active?' class="salary-band-current"':'')+'><td>'+group.label+' · '+range+'</td><td>'+((band.rate*100).toFixed(2).replace(/\.00$/,'')+'%')+'</td><td>'+salaryEscapeHtml(group.schedule||'Income tax')+'</td></tr>');
+      rows.push('<tr'+(active?' class="salary-band-current"':'')+'><td>'+group.label+'  —  '+range+'</td><td>'+((band.rate*100).toFixed(2).replace(/\.00$/,'')+'%')+'</td><td>'+salaryEscapeHtml(group.schedule||'Income tax')+'</td></tr>');
       lower=upper;
     });
   });
@@ -5126,7 +5126,7 @@ function salaryBuildTaxLocal(country,gross,professionalTaxAnnual,oldDeductionsAn
   }
   if(country==='FR'){
     const parts=Math.max(1,Math.min(10,salaryInput('salaryFranceParts',1)));const socialRate=Math.max(0,Math.min(40,salaryInput('salaryFranceSocialRate',22)))/100;const social=gross*socialRate;const netTaxable=Math.max(0,gross-social);const professionalAllowance=netTaxable*.10;const taxable=Math.max(0,netTaxable-professionalAllowance);const perShare=taxable/parts;
-    const limits=[11600,29579,84577,181917,Infinity],rates=[0,.11,.30,.41,.45];const r=progressive(perShare,limits,rates);info.tax=r.tax*parts;info.payroll=social;info.payrollLabel='Estimated employee social contributions';info.taxableIncome=taxable;info.standardDeduction=professionalAllowance;info.bands=r.bands;info.marginalRate=r.marginalRate;info.bandGroups=[{label:'French income tax per household share',bands:r.bands,activeIncome:perShare,schedule:'2026 scale · per share'}];info.taxYear='2026 tax scale (income 2025)';info.summary='2026 progressive scale per family-quotient share, multiplied by '+parts+' share(s), after a simplified 10% employment-expense allowance. Employee social contributions are an editable estimate; family circumstances, caps and tax credits can change tax.';info.warnings.push('French payroll contributions and family-quotient effects are simplified. The 10% allowance has legal floors and ceilings that are not applied here.');return info;
+    const limits=[11600,29579,84577,181917,Infinity],rates=[0,.11,.30,.41,.45];const r=progressive(perShare,limits,rates);info.tax=r.tax*parts;info.payroll=social;info.payrollLabel='Estimated employee social contributions';info.taxableIncome=taxable;info.standardDeduction=professionalAllowance;info.bands=r.bands;info.marginalRate=r.marginalRate;info.bandGroups=[{label:'French income tax per household share',bands:r.bands,activeIncome:perShare,schedule:'2026 scale  —  per share'}];info.taxYear='2026 tax scale (income 2025)';info.summary='2026 progressive scale per family-quotient share, multiplied by '+parts+' share(s), after a simplified 10% employment-expense allowance. Employee social contributions are an editable estimate; family circumstances, caps and tax credits can change tax.';info.warnings.push('French payroll contributions and family-quotient effects are simplified. The 10% allowance has legal floors and ceilings that are not applied here.');return info;
   }
   if(country==='IE'){
     const status=document.getElementById('salaryIrelandStatus').value;const threshold=status==='married'?53000:44000;const r=progressive(gross,[threshold,Infinity],[.20,.40]);const credits=status==='married'?4000:4000;const incomeTax=Math.max(0,r.tax-credits);
@@ -5286,11 +5286,11 @@ function calculateSalary(){
     let lower=0;group.bands.forEach(band=>{
       const upper=band.upTo;let range=lower===0?'Up to '+(Number.isFinite(upper)?newToolMoney(upper,code):'—'):'Above '+newToolMoney(lower,code)+' to '+(Number.isFinite(upper)?newToolMoney(upper,code):'above');
       const active=typeof group.activeIncome==='number'&&group.activeIncome<=upper&&group.activeIncome>=lower;
-      bandRows.push('<tr'+(active?' class="salary-band-current"':'')+'><td>'+group.label+' · '+range+'</td><td>'+(band.rate*100).toFixed(2).replace(/\.00$/,'')+'%</td><td>'+group.schedule+'</td></tr>');lower=upper;
+      bandRows.push('<tr'+(active?' class="salary-band-current"':'')+'><td>'+group.label+'  —  '+range+'</td><td>'+(band.rate*100).toFixed(2).replace(/\.00$/,'')+'%</td><td>'+group.schedule+'</td></tr>');lower=upper;
     });
   });
   const bracketTarget=document.getElementById('salaryTaxBracketRows');if(bracketTarget)bracketTarget.innerHTML=bandRows.join('')||'<tr><td colspan="3">No tax due under the selected inputs.</td></tr>';
-  const appliedMeta=document.getElementById('salaryAppliedMeta');if(appliedMeta)appliedMeta.textContent=SALARY_COUNTRY_NAMES[country]+' · '+tax.taxYear+' · '+format.code;
+  const appliedMeta=document.getElementById('salaryAppliedMeta');if(appliedMeta)appliedMeta.textContent=SALARY_COUNTRY_NAMES[country]+'  —  '+tax.taxYear+'  —  '+format.code;
   const appliedSummary=document.getElementById('salaryAppliedSummary');if(appliedSummary)appliedSummary.textContent=tax.summary;
   const marginal=document.getElementById('salaryMarginalRate');if(marginal)marginal.textContent='Marginal: '+(tax.marginalRate*100).toFixed(2).replace(/\.00$/,'')+'%';
   const effective=document.getElementById('salaryEffectiveRate');if(effective)effective.textContent='Effective income tax: '+(grossCashAnnual>0?annualIncomeTax/grossCashAnnual*100:0).toFixed(2)+'%';
