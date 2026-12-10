@@ -1473,9 +1473,20 @@
   align-items:center!important;
   justify-content:center!important;
   margin-right:2px!important;
-  font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif!important;
-  font-size:19px!important;
-  line-height:1!important;
+    line-height:1!important;
+}
+.currency-choice-button .currency-flag img{
+  display:block;
+  width:25px;
+  height:19px;
+  max-width:100%;
+  object-fit:contain;
+  border-radius:2px;
+}
+@media(max-width:480px){
+  .currency-choice-button .currency-flag img{width:22px;height:17px}
+}
+.currency-choice-button .currency-flag{
   opacity:1!important;
   visibility:visible!important;
   filter:none!important;
@@ -1532,14 +1543,14 @@
         <p>Select your preferred currency to get started.</p>
       </div>
       <div class="currency-choice-grid" role="group" aria-label="Choose your currency">
-        <button type="button" class="currency-choice-button" data-currency="INR"><span class="currency-flag" aria-hidden="true">🇮🇳</span><span class="currency-v2-symbol">₹</span><span class="currency-copy"><strong>INR <small>Indian Rupee</small></strong></span></button>
-        <button type="button" class="currency-choice-button" data-currency="USD"><span class="currency-flag" aria-hidden="true">🇺🇸</span><span class="currency-v2-symbol">$</span><span class="currency-copy"><strong>USD <small>US Dollar</small></strong></span></button>
-        <button type="button" class="currency-choice-button" data-currency="EUR"><span class="currency-flag" aria-hidden="true">🇪🇺</span><span class="currency-v2-symbol">€</span><span class="currency-copy"><strong>EUR <small>Euro</small></strong></span></button>
-        <button type="button" class="currency-choice-button" data-currency="RUB"><span class="currency-flag" aria-hidden="true">🇷🇺</span><span class="currency-v2-symbol">₽</span><span class="currency-copy"><strong>RUB <small>Russian Ruble</small></strong></span></button>
-        <button type="button" class="currency-choice-button" data-currency="JPY"><span class="currency-flag" aria-hidden="true">🇯🇵</span><span class="currency-v2-symbol">¥</span><span class="currency-copy"><strong>JPY <small>Japanese Yen</small></strong></span></button>
-        <button type="button" class="currency-choice-button" data-currency="GBP"><span class="currency-flag" aria-hidden="true">🇬🇧</span><span class="currency-v2-symbol">£</span><span class="currency-copy"><strong>GBP <small>British Pound</small></strong></span></button>
-        <button type="button" class="currency-choice-button" data-currency="CAD"><span class="currency-flag" aria-hidden="true">🇨🇦</span><span class="currency-v2-symbol">C$</span><span class="currency-copy"><strong>CAD <small>Canadian Dollar</small></strong></span></button>
-        <button type="button" class="currency-choice-button" data-currency="AUD"><span class="currency-flag" aria-hidden="true">🇦🇺</span><span class="currency-v2-symbol">A$</span><span class="currency-copy"><strong>AUD <small>Australian Dollar</small></strong></span></button>
+        <button type="button" class="currency-choice-button" data-currency="INR"><span class="currency-flag" aria-hidden="true"><img src="https://flagcdn.com/w40/in.png" alt="" width="25" height="19" loading="eager" decoding="async"></span><span class="currency-v2-symbol">₹</span><span class="currency-copy"><strong>INR <small>Indian Rupee</small></strong></span></button>
+        <button type="button" class="currency-choice-button" data-currency="USD"><span class="currency-flag" aria-hidden="true"><img src="https://flagcdn.com/w40/us.png" alt="" width="25" height="19" loading="eager" decoding="async"></span><span class="currency-v2-symbol">$</span><span class="currency-copy"><strong>USD <small>US Dollar</small></strong></span></button>
+        <button type="button" class="currency-choice-button" data-currency="EUR"><span class="currency-flag" aria-hidden="true"><img src="https://flagcdn.com/w40/eu.png" alt="" width="25" height="19" loading="eager" decoding="async"></span><span class="currency-v2-symbol">€</span><span class="currency-copy"><strong>EUR <small>Euro</small></strong></span></button>
+        <button type="button" class="currency-choice-button" data-currency="RUB"><span class="currency-flag" aria-hidden="true"><img src="https://flagcdn.com/w40/ru.png" alt="" width="25" height="19" loading="eager" decoding="async"></span><span class="currency-v2-symbol">₽</span><span class="currency-copy"><strong>RUB <small>Russian Ruble</small></strong></span></button>
+        <button type="button" class="currency-choice-button" data-currency="JPY"><span class="currency-flag" aria-hidden="true"><img src="https://flagcdn.com/w40/jp.png" alt="" width="25" height="19" loading="eager" decoding="async"></span><span class="currency-v2-symbol">¥</span><span class="currency-copy"><strong>JPY <small>Japanese Yen</small></strong></span></button>
+        <button type="button" class="currency-choice-button" data-currency="GBP"><span class="currency-flag" aria-hidden="true"><img src="https://flagcdn.com/w40/gb.png" alt="" width="25" height="19" loading="eager" decoding="async"></span><span class="currency-v2-symbol">£</span><span class="currency-copy"><strong>GBP <small>British Pound</small></strong></span></button>
+        <button type="button" class="currency-choice-button" data-currency="CAD"><span class="currency-flag" aria-hidden="true"><img src="https://flagcdn.com/w40/ca.png" alt="" width="25" height="19" loading="eager" decoding="async"></span><span class="currency-v2-symbol">C$</span><span class="currency-copy"><strong>CAD <small>Canadian Dollar</small></strong></span></button>
+        <button type="button" class="currency-choice-button" data-currency="AUD"><span class="currency-flag" aria-hidden="true"><img src="https://flagcdn.com/w40/au.png" alt="" width="25" height="19" loading="eager" decoding="async"></span><span class="currency-v2-symbol">A$</span><span class="currency-copy"><strong>AUD <small>Australian Dollar</small></strong></span></button>
       </div>
     </section>
     
