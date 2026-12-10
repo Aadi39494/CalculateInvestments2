@@ -1881,6 +1881,26 @@
   }
 }
 
+
+/* Floating currency and banknote accents around the chooser */
+.launch-intro.is-chooser .currency-orbit-layer{position:absolute;inset:0;z-index:1;overflow:hidden;pointer-events:none}
+.launch-intro.is-chooser .currency-orbit{position:absolute;display:flex;align-items:center;gap:5px;padding:8px 12px;border:1px solid rgba(255,255,255,.62);border-radius:999px;background:linear-gradient(135deg,rgba(255,255,255,.76),rgba(225,238,255,.42));box-shadow:0 8px 28px rgba(65,104,160,.13),inset 0 1px 0 rgba(255,255,255,.85);color:rgba(45,78,125,.82);font:600 19px/1 system-ui,sans-serif;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);animation:currencyOrbitFloat 9s ease-in-out infinite alternate;will-change:transform}
+.launch-intro.is-chooser .currency-orbit small{font-size:9px;letter-spacing:.08em;opacity:.78}
+.orbit-inr{left:7%;top:22%;animation-delay:-1s!important}.orbit-usd{left:17%;bottom:18%;animation-delay:-4s!important}.orbit-eur{left:35%;top:10%;animation-delay:-2.5s!important}.orbit-rub{right:7%;top:18%;animation-delay:-5s!important}.orbit-jpy{right:16%;bottom:15%;animation-delay:-3s!important}.orbit-gbp{left:5%;top:55%;animation-delay:-6s!important}.orbit-cad{right:6%;top:58%;animation-delay:-2s!important}.orbit-aud{right:34%;bottom:8%;animation-delay:-7s!important}
+.launch-intro.is-chooser .floating-cash{position:absolute;width:92px;height:auto;fill:rgba(110,178,151,.12);stroke:rgba(56,133,121,.42);stroke-width:2;filter:drop-shadow(0 8px 12px rgba(42,104,105,.12));animation:cashFloat 11s ease-in-out infinite alternate;will-change:transform}
+.launch-intro.is-chooser .cash-one{left:22%;top:68%;transform:rotate(-13deg)}
+.launch-intro.is-chooser .cash-two{right:20%;top:12%;width:76px;animation-delay:-5s;transform:rotate(12deg)}
+@keyframes currencyOrbitFloat{0%{translate:0 0;rotate:-4deg}50%{translate:9px -13px;rotate:3deg}100%{translate:-7px 9px;rotate:-2deg}}
+@keyframes cashFloat{0%{translate:0 0;rotate:-10deg}50%{translate:12px -15px;rotate:5deg}100%{translate:-8px 10px;rotate:12deg}}
+@media(max-width:760px){
+ .launch-intro.is-chooser .currency-orbit{padding:5px 7px;gap:3px;font-size:13px;box-shadow:0 4px 14px rgba(65,104,160,.1);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);animation-duration:12s}
+ .launch-intro.is-chooser .currency-orbit small{font-size:7px}
+ .orbit-inr{left:2%;top:15%}.orbit-usd{left:3%;bottom:12%}.orbit-eur{left:36%;top:7%}.orbit-rub{right:2%;top:15%}.orbit-jpy{right:3%;bottom:11%}.orbit-gbp{left:1%;top:52%}.orbit-cad{right:1%;top:52%}.orbit-aud{right:33%;bottom:5%}
+ .launch-intro.is-chooser .floating-cash{width:54px;opacity:.68}
+ .launch-intro.is-chooser .cash-one{left:5%;top:72%}.launch-intro.is-chooser .cash-two{right:5%;top:7%;width:46px}
+}
+@media(prefers-reduced-motion:reduce){.launch-intro.is-chooser .currency-orbit,.launch-intro.is-chooser .floating-cash{animation:none!important}}
+
 </style>
 
 <script>
@@ -1926,6 +1946,19 @@
       </g>
       <g class="finance-sparkles"><circle cx="365" cy="380" r="4"/><circle cx="750" cy="210" r="5"/><circle cx="920" cy="565" r="4"/><circle cx="1190" cy="440" r="5"/><circle cx="210" cy="250" r="4"/></g>
     </svg>
+
+    <div class="currency-orbit-layer" aria-hidden="true">
+      <span class="currency-orbit orbit-inr">₹ <small>INR</small></span>
+      <span class="currency-orbit orbit-usd">$ <small>USD</small></span>
+      <span class="currency-orbit orbit-eur">€ <small>EUR</small></span>
+      <span class="currency-orbit orbit-rub">₽ <small>RUB</small></span>
+      <span class="currency-orbit orbit-jpy">¥ <small>JPY</small></span>
+      <span class="currency-orbit orbit-gbp">£ <small>GBP</small></span>
+      <span class="currency-orbit orbit-cad">C$ <small>CAD</small></span>
+      <span class="currency-orbit orbit-aud">A$ <small>AUD</small></span>
+      <svg class="floating-cash cash-one" viewBox="0 0 120 66"><rect x="2" y="2" width="116" height="62" rx="9"/><rect x="9" y="9" width="102" height="48" rx="6"/><circle cx="60" cy="33" r="17"/><path d="M54 24h12M54 33h12M54 42h12"/></svg>
+      <svg class="floating-cash cash-two" viewBox="0 0 120 66"><rect x="2" y="2" width="116" height="62" rx="9"/><rect x="9" y="9" width="102" height="48" rx="6"/><circle cx="60" cy="33" r="17"/><path d="M54 24h12M54 33h12M54 42h12"/></svg>
+    </div>
   </div>
 
     <section class="onboarding-card onboarding-card-v2 onboarding-card-v3" aria-labelledby="onboardingTitle">
