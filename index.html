@@ -1463,6 +1463,30 @@
   .launch-intro.is-chooser::after{opacity:.13;background-size:30px 30px,100% 100%}
   .launch-intro.is-chooser .currency-choice-button:hover{transform:none}
 }
+
+/* Currency flags: always visible, compact and aligned in each choice tile. */
+.currency-choice-button .currency-flag{
+  display:inline-flex!important;
+  flex:0 0 25px!important;
+  width:25px!important;
+  height:25px!important;
+  align-items:center!important;
+  justify-content:center!important;
+  margin-right:2px!important;
+  font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif!important;
+  font-size:19px!important;
+  line-height:1!important;
+  opacity:1!important;
+  visibility:visible!important;
+  filter:none!important;
+  transform:none!important;
+}
+.currency-choice-button .currency-v2-symbol{
+  flex:0 0 40px!important;
+}
+@media(max-width:480px){
+  .currency-choice-button .currency-flag{flex-basis:22px!important;width:22px!important;height:22px!important;font-size:17px!important}
+}
 </style>
 <style>
 .route-seo-content{max-width:1180px;margin:24px auto 0;padding:22px 24px;background:#fff;border:1px solid #e6ebf2;border-radius:18px;box-shadow:0 8px 28px rgba(15,23,42,.045)}
@@ -1508,14 +1532,14 @@
         <p>Select your preferred currency to get started.</p>
       </div>
       <div class="currency-choice-grid" role="group" aria-label="Choose your currency">
-        <button type="button" class="currency-choice-button" data-currency="INR"><span class="currency-v2-symbol">₹</span><span class="currency-copy"><strong>INR <small>Indian Rupee</small></strong></span></button>
-        <button type="button" class="currency-choice-button" data-currency="USD"><span class="currency-v2-symbol">$</span><span class="currency-copy"><strong>USD <small>US Dollar</small></strong></span></button>
-        <button type="button" class="currency-choice-button" data-currency="EUR"><span class="currency-v2-symbol">€</span><span class="currency-copy"><strong>EUR <small>Euro</small></strong></span></button>
-        <button type="button" class="currency-choice-button" data-currency="RUB"><span class="currency-v2-symbol">₽</span><span class="currency-copy"><strong>RUB <small>Russian Ruble</small></strong></span></button>
-        <button type="button" class="currency-choice-button" data-currency="JPY"><span class="currency-v2-symbol">¥</span><span class="currency-copy"><strong>JPY <small>Japanese Yen</small></strong></span></button>
-        <button type="button" class="currency-choice-button" data-currency="GBP"><span class="currency-v2-symbol">£</span><span class="currency-copy"><strong>GBP <small>British Pound</small></strong></span></button>
-        <button type="button" class="currency-choice-button" data-currency="CAD"><span class="currency-v2-symbol">C$</span><span class="currency-copy"><strong>CAD <small>Canadian Dollar</small></strong></span></button>
-        <button type="button" class="currency-choice-button" data-currency="AUD"><span class="currency-v2-symbol">A$</span><span class="currency-copy"><strong>AUD <small>Australian Dollar</small></strong></span></button>
+        <button type="button" class="currency-choice-button" data-currency="INR"><span class="currency-flag" aria-hidden="true">🇮🇳</span><span class="currency-v2-symbol">₹</span><span class="currency-copy"><strong>INR <small>Indian Rupee</small></strong></span></button>
+        <button type="button" class="currency-choice-button" data-currency="USD"><span class="currency-flag" aria-hidden="true">🇺🇸</span><span class="currency-v2-symbol">$</span><span class="currency-copy"><strong>USD <small>US Dollar</small></strong></span></button>
+        <button type="button" class="currency-choice-button" data-currency="EUR"><span class="currency-flag" aria-hidden="true">🇪🇺</span><span class="currency-v2-symbol">€</span><span class="currency-copy"><strong>EUR <small>Euro</small></strong></span></button>
+        <button type="button" class="currency-choice-button" data-currency="RUB"><span class="currency-flag" aria-hidden="true">🇷🇺</span><span class="currency-v2-symbol">₽</span><span class="currency-copy"><strong>RUB <small>Russian Ruble</small></strong></span></button>
+        <button type="button" class="currency-choice-button" data-currency="JPY"><span class="currency-flag" aria-hidden="true">🇯🇵</span><span class="currency-v2-symbol">¥</span><span class="currency-copy"><strong>JPY <small>Japanese Yen</small></strong></span></button>
+        <button type="button" class="currency-choice-button" data-currency="GBP"><span class="currency-flag" aria-hidden="true">🇬🇧</span><span class="currency-v2-symbol">£</span><span class="currency-copy"><strong>GBP <small>British Pound</small></strong></span></button>
+        <button type="button" class="currency-choice-button" data-currency="CAD"><span class="currency-flag" aria-hidden="true">🇨🇦</span><span class="currency-v2-symbol">C$</span><span class="currency-copy"><strong>CAD <small>Canadian Dollar</small></strong></span></button>
+        <button type="button" class="currency-choice-button" data-currency="AUD"><span class="currency-flag" aria-hidden="true">🇦🇺</span><span class="currency-v2-symbol">A$</span><span class="currency-copy"><strong>AUD <small>Australian Dollar</small></strong></span></button>
       </div>
     </section>
     
