@@ -1522,6 +1522,51 @@
   .launch-intro.is-chooser .currency-finance-motion::after{animation:none!important}
 }
 
+
+/* Mobile refinement: use the real finance illustration, not decorative CSS streaks. */
+@media(max-width:760px){
+  .launch-intro.is-chooser .currency-finance-motion::before,
+  .launch-intro.is-chooser .currency-finance-motion::after{
+    content:none!important;
+    display:none!important;
+    animation:none!important;
+  }
+  .launch-intro.is-chooser .currency-finance-motion{
+    inset:0!important;
+    opacity:1!important;
+    overflow:hidden!important;
+  }
+  .launch-intro.is-chooser .finance-motion-svg{
+    position:absolute!important;
+    inset:0!important;
+    left:0!important;
+    top:0!important;
+    width:100%!important;
+    height:100%!important;
+    opacity:.92!important;
+    preserveAspectRatio:none;
+  }
+  .launch-intro.is-chooser .finance-bars{
+    opacity:1!important;
+    animation-duration:3.8s!important;
+  }
+  .launch-intro.is-chooser .finance-chart-line{
+    stroke-width:7!important;
+    stroke-dasharray:18 14!important;
+    animation-duration:6.5s!important;
+  }
+  .launch-intro.is-chooser .finance-chart-glow{
+    opacity:.24!important;
+    stroke-width:30!important;
+  }
+  .launch-intro.is-chooser .finance-coins{
+    opacity:.9!important;
+  }
+  .launch-intro.is-chooser .finance-sparkles{
+    opacity:1!important;
+  }
+}
+
 </style>
 
 <script>
