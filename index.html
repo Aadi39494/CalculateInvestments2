@@ -1742,6 +1742,49 @@
   .launch-intro.is-chooser .currency-finance-motion::after{animation:none!important}
 }
 
+
+/* Mobile visibility fix: keep the original desktop scene untouched.
+   Put the full-screen SVG behind two stronger, animated mobile framing layers. */
+@media(max-width:760px){
+  .launch-intro.is-chooser .currency-finance-motion{
+    isolation:isolate!important;
+    opacity:1!important;
+  }
+  .launch-intro.is-chooser .finance-motion-svg{
+    z-index:0!important;
+    opacity:.72!important;
+  }
+  .launch-intro.is-chooser .currency-finance-motion::before,
+  .launch-intro.is-chooser .currency-finance-motion::after{
+    z-index:1!important;
+    display:block!important;
+    height:clamp(132px,23vh,190px)!important;
+    opacity:1!important;
+    background-size:100% 100%,100% 100%,100% 100%,100% 100%!important;
+    filter:drop-shadow(0 3px 10px rgba(75,130,195,.12));
+  }
+  .launch-intro.is-chooser .currency-finance-motion::before{
+    background-image:
+      radial-gradient(circle at 16% 38%,rgba(255,255,255,1) 0 2.5px,transparent 5px),
+      radial-gradient(circle at 76% 26%,rgba(92,145,230,.9) 0 4px,transparent 9px),
+      linear-gradient(112deg,transparent 0 8%,rgba(49,139,160,.62) 8.5% 9.5%,transparent 10% 27%,rgba(73,125,218,.62) 27.5% 28.5%,transparent 29% 57%,rgba(73,125,218,.46) 57.5% 58.5%,transparent 59%),
+      repeating-linear-gradient(90deg,transparent 0 7%,rgba(77,139,211,.36) 7.5% 10%,transparent 10.5% 17%);
+    animation:mobileFinanceTopDrift 5.5s ease-in-out infinite alternate!important;
+  }
+  .launch-intro.is-chooser .currency-finance-motion::after{
+    background-image:
+      radial-gradient(circle at 22% 60%,rgba(255,255,255,1) 0 2.5px,transparent 5px),
+      radial-gradient(circle at 83% 35%,rgba(70,145,213,.9) 0 4px,transparent 9px),
+      linear-gradient(155deg,transparent 0 12%,rgba(45,145,153,.62) 12.5% 13.5%,transparent 14% 39%,rgba(111,112,208,.62) 39.5% 40.5%,transparent 41% 70%,rgba(45,145,153,.46) 70.5% 71.5%,transparent 72%),
+      repeating-linear-gradient(90deg,transparent 0 6%,rgba(73,145,193,.4) 6.5% 9.5%,transparent 10% 16%);
+    animation:mobileFinanceBottomDrift 6.5s ease-in-out infinite alternate!important;
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  .launch-intro.is-chooser .currency-finance-motion::before,
+  .launch-intro.is-chooser .currency-finance-motion::after{animation:none!important}
+}
+
 </style>
 
 <script>
