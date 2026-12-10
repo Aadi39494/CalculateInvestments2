@@ -1244,6 +1244,39 @@
 #toolSwitcher .financial-freedom-nav:hover{background:linear-gradient(105deg,#fbeebc 0%,#f0d77f 52%,#e6c25f 100%)!important;border-color:#c99e31!important;color:#171307!important;transform:translateY(-1px);box-shadow:0 8px 20px rgba(157,119,28,.2),inset 0 1px 0 rgba(255,255,255,.72)!important}
 @media(max-width:760px){#toolSwitcher{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}#toolSwitcher .tool-tab[data-tool]{font-size:13px!important;min-height:62px!important;padding:9px 7px!important}#toolSwitcher .financial-freedom-nav{grid-column:span 2!important;min-height:62px!important;font-size:14px!important}}
 @media(max-width:360px){#toolSwitcher .tool-tab[data-tool]{font-size:12px!important}#toolSwitcher .financial-freedom-nav{font-size:13px!important}}
+/* Currency welcome screen refresh — visual-only styling */
+.currency-onboarding{padding:clamp(16px,3vw,38px);background:radial-gradient(ellipse at 12% 12%,rgba(196,216,255,.52),transparent 38%),radial-gradient(ellipse at 92% 88%,rgba(207,232,224,.48),transparent 36%),linear-gradient(135deg,#edf3ff 0%,#f8fafc 52%,#edf7f4 100%)}
+.onboarding-card{width:min(1040px,100%);max-height:calc(100dvh - 48px);padding:clamp(22px,3.2vw,38px);border:1px solid rgba(255,255,255,.9);border-radius:30px;background:rgba(255,255,255,.94);box-shadow:0 28px 90px rgba(26,47,82,.15),0 4px 14px rgba(26,47,82,.045),inset 0 1px 0 #fff;backdrop-filter:blur(26px);-webkit-backdrop-filter:blur(26px);text-align:left}
+.onboarding-brand-row{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-bottom:20px;border-bottom:1px solid #edf1f6}
+.onboarding-logo{width:min(190px,40vw);max-height:64px;object-position:left center;margin:0}
+.onboarding-brand-note{display:inline-flex;align-items:center;gap:8px;color:#75849a;font-size:9px;font-weight:900;letter-spacing:1.6px}
+.onboarding-brand-note span{width:7px;height:7px;border-radius:50%;background:#2eaa7a;box-shadow:0 0 0 4px rgba(46,170,122,.12)}
+.onboarding-layout{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:clamp(24px,4vw,54px);align-items:center;padding:clamp(24px,3.5vw,42px) 4px 4px}
+.onboarding-intro{max-width:370px}
+.onboarding-eyebrow{margin:0 0 15px;color:#3267bd;font-size:10px;font-weight:950;letter-spacing:1.8px}
+.onboarding-card h2{margin:0;color:#142033;font-size:clamp(34px,4.4vw,52px);font-weight:950;line-height:1.02;letter-spacing:-2.2px}
+.onboarding-card h2 span{color:#3267bd}
+.onboarding-subtitle{max-width:340px;margin:17px 0 0;color:#66758b;font-size:14px;line-height:1.7}
+.onboarding-promise{display:inline-flex;align-items:center;gap:8px;margin-top:25px;color:#43536a;font-size:11px;font-weight:850}
+.onboarding-promise span{display:grid;place-items:center;width:21px;height:21px;border-radius:50%;background:#e9f7f0;color:#17875c;font-size:12px}
+.onboarding-options{min-width:0;padding:20px;border:1px solid #e7edf5;border-radius:22px;background:linear-gradient(150deg,#fbfcff 0%,#f5f8fd 100%);box-shadow:0 8px 24px rgba(30,55,90,.045)}
+.onboarding-options-heading{display:flex;align-items:center;gap:10px;margin-bottom:15px;color:#1d2b40}
+.onboarding-options-heading span{display:grid;place-items:center;width:27px;height:27px;border-radius:8px;background:#e7efff;color:#3267bd;font-size:10px;font-weight:950}
+.onboarding-options-heading strong{font-size:14px;font-weight:900}
+.currency-choice-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.currency-choice-button{min-height:62px;gap:10px;padding:10px 12px;border:1px solid #dfe6f0;border-radius:13px;background:#fff;color:#1c2a3f;box-shadow:0 2px 7px rgba(20,40,70,.035);font-size:13px;font-weight:700}
+.currency-flag{flex:0 0 auto;font-size:21px;line-height:1}
+.currency-copy{display:flex;flex:1;min-width:0;flex-direction:column;gap:2px}
+.currency-copy strong{color:#1b2b43;font-size:13px;font-weight:950;letter-spacing:.3px}
+.currency-copy small{color:#77859a;font-size:10px;font-weight:650}
+.currency-arrow{color:#9aa9bc;font-size:20px;line-height:1;transition:transform .18s ease,color .18s ease}
+.currency-choice-button:hover{transform:translateY(-2px);border-color:#a9c2ed;background:#fff;box-shadow:0 8px 18px rgba(37,99,235,.09)}
+.currency-choice-button:hover .currency-arrow{transform:translateX(3px);color:#3267bd}
+.currency-choice-button.is-selected{transform:translateY(-1px);border-color:#3267bd;background:#f1f6ff;box-shadow:0 0 0 2px rgba(50,103,189,.12),0 8px 18px rgba(37,99,235,.09)}
+.onboarding-footnote{margin:13px 2px 0;color:#8a96a8;font-size:10px;line-height:1.5}
+@media(max-width:700px){.currency-onboarding{padding:12px}.onboarding-card{max-height:calc(100dvh - 24px);padding:20px 17px;border-radius:22px}.onboarding-brand-row{padding-bottom:14px}.onboarding-logo{width:min(155px,42vw);max-height:52px}.onboarding-brand-note{font-size:8px;letter-spacing:1px}.onboarding-layout{grid-template-columns:1fr;gap:20px;padding:20px 0 0}.onboarding-intro{max-width:none}.onboarding-eyebrow{margin-bottom:9px}.onboarding-card h2{font-size:clamp(34px,9vw,43px);letter-spacing:-1.6px}.onboarding-subtitle{max-width:480px;margin-top:10px;font-size:13px;line-height:1.55}.onboarding-promise{margin-top:12px}.onboarding-options{padding:14px;border-radius:17px}.currency-choice-grid{gap:8px}.currency-choice-button{min-height:55px;padding:8px 9px}.currency-copy small{font-size:9px}.onboarding-footnote{font-size:9px}}
+@media(max-width:390px){.onboarding-card{padding:17px 13px}.onboarding-brand-note{max-width:120px;text-align:right;line-height:1.4}.onboarding-options{padding:11px}.currency-choice-button{gap:7px;padding:8px 7px}.currency-flag{font-size:18px}.currency-copy strong{font-size:12px}.currency-copy small{font-size:8px}}
+@media(prefers-reduced-motion:reduce){.currency-choice-button,.currency-arrow{transition:none}}
 </style>
 <style>
 .route-seo-content{max-width:1180px;margin:24px auto 0;padding:22px 24px;background:#fff;border:1px solid #e6ebf2;border-radius:18px;box-shadow:0 8px 28px rgba(15,23,42,.045)}
@@ -1281,19 +1314,31 @@
   </div>
   <div class="currency-onboarding" id="currencyOnboarding">
     <section class="onboarding-card" aria-labelledby="onboardingTitle">
-      <img class="onboarding-logo" id="onboardingLogo" alt="Calculate Investments logo">
-      <div class="onboarding-eyebrow">ALL IN ONE</div>
-      <h2 id="onboardingTitle">Welcome to Calculate Investments</h2>
-      <p class="onboarding-subtitle">Select your currency to customize your financial workspace.</p>
-      <div class="currency-choice-grid" role="group" aria-label="Choose your currency">
-        <button type="button" class="currency-choice-button" data-currency="INR">🇮🇳 INR (Indian Rupee)</button>
-        <button type="button" class="currency-choice-button" data-currency="USD">🇺🇸 USD (US Dollar)</button>
-        <button type="button" class="currency-choice-button" data-currency="EUR">🇪🇺 EUR (Euro)</button>
-        <button type="button" class="currency-choice-button" data-currency="RUB">🇷🇺 RUB (Russian Ruble)</button>
-        <button type="button" class="currency-choice-button" data-currency="JPY">🇯🇵 JPY (Japanese Yen)</button>
-        <button type="button" class="currency-choice-button" data-currency="GBP">🇬🇧 GBP (British Pound)</button>
-        <button type="button" class="currency-choice-button" data-currency="CAD">🇨🇦 CAD (Canadian Dollar)</button>
-        <button type="button" class="currency-choice-button" data-currency="AUD">🇦🇺 AUD (Australian Dollar)</button>
+      <div class="onboarding-brand-row">
+        <img class="onboarding-logo" id="onboardingLogo" alt="Calculate Investments logo">
+        <span class="onboarding-brand-note"><span></span> PERSONAL FINANCE, MADE CLEAR</span>
+      </div>
+      <div class="onboarding-layout">
+        <div class="onboarding-intro">
+          <div class="onboarding-eyebrow">WELCOME TO YOUR WORKSPACE</div>
+          <h2 id="onboardingTitle">Your money.<br><span>Your currency.</span></h2>
+          <p class="onboarding-subtitle">Choose the currency you want to use across your calculators. You can change it anytime.</p>
+          <div class="onboarding-promise"><span>✓</span> One choice. Every calculator.</div>
+        </div>
+        <div class="onboarding-options">
+          <div class="onboarding-options-heading"><span>01</span><strong>Choose your currency</strong></div>
+          <div class="currency-choice-grid" role="group" aria-label="Choose your currency">
+            <button type="button" class="currency-choice-button" data-currency="INR"><span class="currency-flag">🇮🇳</span><span class="currency-copy"><strong>INR</strong><small>Indian Rupee</small></span><span class="currency-arrow">›</span></button>
+            <button type="button" class="currency-choice-button" data-currency="USD"><span class="currency-flag">🇺🇸</span><span class="currency-copy"><strong>USD</strong><small>US Dollar</small></span><span class="currency-arrow">›</span></button>
+            <button type="button" class="currency-choice-button" data-currency="EUR"><span class="currency-flag">🇪🇺</span><span class="currency-copy"><strong>EUR</strong><small>Euro</small></span><span class="currency-arrow">›</span></button>
+            <button type="button" class="currency-choice-button" data-currency="RUB"><span class="currency-flag">🇷🇺</span><span class="currency-copy"><strong>RUB</strong><small>Russian Ruble</small></span><span class="currency-arrow">›</span></button>
+            <button type="button" class="currency-choice-button" data-currency="JPY"><span class="currency-flag">🇯🇵</span><span class="currency-copy"><strong>JPY</strong><small>Japanese Yen</small></span><span class="currency-arrow">›</span></button>
+            <button type="button" class="currency-choice-button" data-currency="GBP"><span class="currency-flag">🇬🇧</span><span class="currency-copy"><strong>GBP</strong><small>British Pound</small></span><span class="currency-arrow">›</span></button>
+            <button type="button" class="currency-choice-button" data-currency="CAD"><span class="currency-flag">🇨🇦</span><span class="currency-copy"><strong>CAD</strong><small>Canadian Dollar</small></span><span class="currency-arrow">›</span></button>
+            <button type="button" class="currency-choice-button" data-currency="AUD"><span class="currency-flag">🇦🇺</span><span class="currency-copy"><strong>AUD</strong><small>Australian Dollar</small></span><span class="currency-arrow">›</span></button>
+          </div>
+          <p class="onboarding-footnote">Your selection sets the display currency throughout your workspace.</p>
+        </div>
       </div>
     </section>
     
