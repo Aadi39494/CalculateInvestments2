@@ -1508,6 +1508,60 @@
 .route-seo-faqs h3{margin:0 0 7px;font-size:13px;line-height:1.45}
 .route-seo-faqs p{margin:0;color:#64748b;font-size:12px;line-height:1.65}
 @media(max-width:720px){.route-seo-content{margin:18px 10px 0;padding:17px 15px}.route-seo-faqs{grid-template-columns:1fr;gap:9px}}
+
+/* Currency chooser polish: restrained motion, isolated to the opening currency screen. */
+html.currency-onboarding-active .launch-intro.is-chooser::before{
+  content:"";
+  position:absolute;
+  inset:-28%;
+  z-index:0;
+  pointer-events:none;
+  background:
+    radial-gradient(ellipse at 18% 22%,rgba(105,158,245,.19) 0%,rgba(105,158,245,0) 43%),
+    radial-gradient(ellipse at 82% 76%,rgba(93,190,166,.14) 0%,rgba(93,190,166,0) 42%),
+    radial-gradient(ellipse at 78% 12%,rgba(174,194,239,.15) 0%,rgba(174,194,239,0) 38%);
+  transform:translate3d(-1.5%,0,0) scale(1.02);
+  animation:currencyChooserAmbient 24s ease-in-out infinite alternate;
+}
+html.currency-onboarding-active .launch-intro.is-chooser .onboarding-card-v3{
+  position:relative;
+  z-index:1;
+  animation:currencyChooserCardIn .55s cubic-bezier(.2,.75,.25,1) both;
+}
+@keyframes currencyChooserAmbient{
+  0%{transform:translate3d(-1.5%,0,0) scale(1.02)}
+  50%{transform:translate3d(1.5%,-1%,0) scale(1.055)}
+  100%{transform:translate3d(-.5%,1.2%,0) scale(1.035)}
+}
+@keyframes currencyChooserCardIn{
+  from{opacity:0;transform:translate3d(0,7px,0)}
+  to{opacity:1;transform:translate3d(0,0,0)}
+}
+@media(hover:hover) and (pointer:fine){
+  .onboarding-card-v3 .currency-choice-button:hover{
+    transform:translateY(-1px);
+    box-shadow:0 7px 16px rgba(40,83,145,.075);
+  }
+}
+.onboarding-card-v3 .currency-choice-button:active{
+  transform:scale(.99);
+}
+@media(max-width:760px){
+  html.currency-onboarding-active .launch-intro.is-chooser::before{
+    animation-duration:30s;
+    opacity:.8;
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  html.currency-onboarding-active .launch-intro.is-chooser::before,
+  html.currency-onboarding-active .launch-intro.is-chooser .onboarding-card-v3{
+    animation:none!important;
+  }
+  .onboarding-card-v3 .currency-choice-button{
+    transition:none!important;
+  }
+}
+
 </style>
 
 <script>
