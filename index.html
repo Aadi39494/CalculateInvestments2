@@ -2459,21 +2459,8 @@ html.currency-onboarding-active body{overflow:hidden}
 </style>
 
 <script>
-(function(){
-  const params = new URLSearchParams(window.location.search);
-  const validTools = ['sip','swp','fire','emi','rentbuy','salary'];
-  const queryTool = (params.get('tool') || '').toLowerCase();
-  let rememberedTool = '';
-  try { rememberedTool = (sessionStorage.getItem('calculateInvestments.activeTool') || '').toLowerCase(); } catch (error) {}
-  const hasSharedPlan = ['mode','amt','extra','step','return','inf','duration','time','unit','currency','tax','taxEnabled'].some(key => params.has(key));
-  const hasExplicitTool = validTools.includes(queryTool);
-  const hasRememberedTool = validTools.includes(rememberedTool);
-  // A direct URL or the last tool selected in this browser tab should reopen that
-  // calculator immediately, without showing the first-visit currency chooser again.
-  if (!hasSharedPlan && !hasExplicitTool && !hasRememberedTool) {
-    document.documentElement.classList.add('currency-onboarding-active');
-  }
-})();
+// Startup onboarding and cinematic loading overlays are intentionally disabled.
+// The calculator opens directly; currency remains changeable in the calculator controls.
 </script>
 </head>
 <body>
@@ -4600,183 +4587,22 @@ calculateSwp();
 
 function initializeLaunchIntro(){
   const overlay = document.getElementById('launchIntro');
-  const logoStage = overlay?.querySelector('.launch-logo-stage');
-  const logo = overlay?.querySelector('.launch-logo');
   const dashboard = document.querySelector('.wrap');
-  const onboarding = document.getElementById('currencyOnboarding');
-  const onboardingLogo = document.getElementById('onboardingLogo');
   const root = document.documentElement;
-  const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  // Show the currency chooser whenever the site is opened normally, including
-  // returning visits and page refreshes. The saved currency remains selected as
-  // the starting value; choosing another currency updates the saved preference.
-  // Shared-plan URLs restore their state immediately and bypass the chooser.
-  const shouldShow = !hasSharedPlanOnInitialLoad;
 
-  // Shared-plan URLs restore their state immediately and bypass both onboarding stages.
-  if (!overlay || !shouldShow) {
-    if (overlay) overlay.remove();
-    root.classList.remove('launch-intro-active','currency-onboarding-active');
-    return;
-  }
-
-  if (onboardingLogo) onboardingLogo.src = "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22620%22%20height%3D%22150%22%20viewBox%3D%220%200%20620%20150%22%3E%0A%3Cg%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%0A%3Ccircle%20cx%3D%2272%22%20cy%3D%2273%22%20r%3D%2255%22%20stroke%3D%22%2308264d%22%20stroke-width%3D%228%22%2F%3E%0A%3Cpath%20d%3D%22M34%2091h18V73H34zm25%200h18V55H59zm25%200h18V35H84z%22%20fill%3D%22%23239b35%22%20stroke%3D%22none%22%2F%3E%0A%3Cpath%20d%3D%22M39%2056%2066%2037%2088%2042%20122%208%22%20stroke%3D%22%23159a35%22%20stroke-width%3D%229%22%2F%3E%0A%3Cpath%20d%3D%22M105%208h17v17%22%20stroke%3D%22%23159a35%22%20stroke-width%3D%229%22%2F%3E%0A%3Crect%20x%3D%2223%22%20y%3D%2288%22%20width%3D%2247%22%20height%3D%2255%22%20rx%3D%227%22%20fill%3D%22%2309284f%22%20stroke%3D%22%2309284f%22%20stroke-width%3D%223%22%2F%3E%0A%3Crect%20x%3D%2231%22%20y%3D%2296%22%20width%3D%2231%22%20height%3D%2210%22%20rx%3D%222%22%20fill%3D%22%23fff%22%20stroke%3D%22none%22%2F%3E%0A%3Cg%20fill%3D%22%23fff%22%20stroke%3D%22none%22%3E%3Crect%20x%3D%2232%22%20y%3D%22113%22%20width%3D%227%22%20height%3D%226%22%20rx%3D%221%22%2F%3E%3Crect%20x%3D%2244%22%20y%3D%22113%22%20width%3D%227%22%20height%3D%226%22%20rx%3D%221%22%2F%3E%3Crect%20x%3D%2256%22%20y%3D%22113%22%20width%3D%226%22%20height%3D%226%22%20rx%3D%221%22%2F%3E%3Crect%20x%3D%2232%22%20y%3D%22124%22%20width%3D%227%22%20height%3D%226%22%20rx%3D%221%22%2F%3E%3Crect%20x%3D%2244%22%20y%3D%22124%22%20width%3D%227%22%20height%3D%226%22%20rx%3D%221%22%2F%3E%3Crect%20x%3D%2256%22%20y%3D%22124%22%20width%3D%226%22%20height%3D%226%22%20rx%3D%221%22%2F%3E%3C%2Fg%3E%0A%3C%2Fg%3E%0A%3Ctext%20x%3D%22145%22%20y%3D%2268%22%20font-family%3D%22Arial%2CHelvetica%2Csans-serif%22%20font-size%3D%2257%22%20font-weight%3D%22700%22%20fill%3D%22%2308264d%22%3ECalculate%3C%2Ftext%3E%0A%3Ctext%20x%3D%22145%22%20y%3D%22127%22%20font-family%3D%22Arial%2CHelvetica%2Csans-serif%22%20font-size%3D%2257%22%20font-weight%3D%22700%22%20fill%3D%22%23239b35%22%3EInvestments%3C%2Ftext%3E%0A%3C%2Fsvg%3E";
-  overlay.setAttribute('aria-hidden','true');
-  document.body.classList.add('launch-intro-open');
+  // Do not block the calculator behind the old currency chooser or logo loading screen.
+  if (overlay) overlay.remove();
+  root.classList.remove('launch-intro-active','currency-onboarding-active');
+  document.body.classList.remove('launch-intro-open');
   if (dashboard) {
-    dashboard.inert = true;
-    dashboard.setAttribute('aria-hidden','true');
-    dashboard.classList.add('launch-dashboard-hidden');
+    dashboard.classList.remove(
+      'launch-dashboard-hidden',
+      'launch-dashboard-entering',
+      'launch-dashboard-entered'
+    );
+    dashboard.inert = false;
+    dashboard.removeAttribute('aria-hidden');
   }
-
-  // First-time visitors are not assigned an Indian currency by location.
-  // The chooser requires an explicit choice; USD is only a neutral pre-choice
-  // rendering value so hidden calculators never disagree before selection.
-  const currencySelect = document.getElementById('currencySelect');
-  if (!hasSharedPlanOnInitialLoad && !savedSiteCurrencyOnLoad && currencySelect) {
-    ['currencySelect','swpCurrencySelect','fireCurrencySelect','emiCurrencySelect','rentBuyCurrencySelect','salaryCurrencySelect']
-      .forEach(id=>{const select=document.getElementById(id);if(select)select.value='USD';});
-    setDefaultStartingInvestment();
-    setSwpCurrencyDefaults();
-    refreshInputPresentation();
-  }
-
-  function revealDashboardImmediately(){
-    if (overlay.isConnected) overlay.remove();
-    root.classList.remove('launch-intro-active','currency-onboarding-active');
-    document.body.classList.remove('launch-intro-open');
-    if (dashboard) {
-      dashboard.classList.remove('launch-dashboard-hidden','launch-dashboard-entering');
-      dashboard.classList.add('launch-dashboard-entered');
-      dashboard.inert = false;
-      dashboard.removeAttribute('aria-hidden');
-      window.setTimeout(() => dashboard.classList.remove('launch-dashboard-entered'), 750);
-    }
-
-    // Finalize the selected calculator only after onboarding has finished and the
-    // dashboard is visible. Earlier startup calculations can run while the
-    // dashboard is inert/hidden and before the chosen currency has settled.
-    // Re-reading the live inputs here prevents a stale first-load SIP projection.
-    window.requestAnimationFrame(() => {
-      window.requestAnimationFrame(() => {
-        const calculateVisibleTool = {
-          sip: calculate,
-          swp: calculateSwp,
-          fire: calculateFire,
-          emi: calculateEmi,
-          rentbuy: calculateRentBuy,
-          salary: calculateSalary
-        }[activeTool];
-        if (typeof calculateVisibleTool === 'function') calculateVisibleTool();
-        setResponsivePageState();
-      });
-    });
-  }
-
-  function showCurrencyChooser(){
-    overlay.setAttribute('aria-hidden','false');
-    overlay.classList.remove('is-exiting','is-replaying');
-    overlay.classList.add('is-chooser');
-    if (onboarding) onboarding.hidden = false;
-    root.classList.remove('launch-intro-active');
-    root.classList.add('currency-onboarding-active');
-    if (dashboard) {
-      dashboard.classList.remove('launch-dashboard-entering');
-      dashboard.classList.add('launch-dashboard-hidden');
-      dashboard.inert = true;
-      dashboard.setAttribute('aria-hidden','true');
-    }
-    // Re-enable the choices if the user revisits this phase in the same page session.
-    onboarding?.querySelectorAll('.currency-choice-button').forEach(button => {
-      button.disabled = false;
-      button.classList.remove('is-selected','is-dismissed');
-    });
-    // Keep every currency choice visually neutral until the user actively selects one.
-  }
-
-  function runLogoGateToDashboard(){
-    // The dashboard remains inert during the shortened 1.2-second logo sequence.
-    overlay.setAttribute('aria-hidden','true');
-    root.classList.remove('currency-onboarding-active');
-    root.classList.add('launch-intro-active');
-    overlay.classList.remove('is-chooser','is-exiting');
-    overlay.classList.add('is-replaying');
-    if (onboarding) onboarding.hidden = true;
-
-    // Restart the same embedded logo reveal cleanly rather than reusing a finished animation.
-    if (logo) {
-      logo.style.animation = 'none';
-      void logo.offsetWidth;
-      logo.style.animation = '';
-    }
-
-    window.setTimeout(() => {
-      if (!overlay.isConnected) return;
-      overlay.classList.add('is-exiting');
-      if (dashboard) dashboard.classList.add('launch-dashboard-entering');
-    }, 864);
-
-    window.setTimeout(() => {
-      revealDashboardImmediately();
-    }, 1200);
-  }
-
-function setStartupTaxResidenceForCurrency(code){
-  // Currency provides a sensible starting suggestion only; users can change
-  // their tax residence independently at any time.
-  const countryByCurrency={INR:'IN',USD:'US',GBP:'UK',CAD:'CA',AUD:'AU',JPY:'JP',RUB:'RU',EUR:'DE'};
-  const country=countryByCurrency[code]||'';
-  if(!country)return;
-  salaryStartupResidenceOverride=country;
-  saveSalaryCountry(country);
-  const select=document.getElementById('salaryCountrySelect');
-  if(select&&Array.from(select.options).some(option=>option.value===country)){
-    resetSalaryDefaultsForCountry(country);
-  }else if(salaryWorldDataReady){
-    // If the chosen currency has no supported country schedule, retain an
-    // explicit manual estimate rather than silently applying another country.
-    resetSalaryDefaultsForCountry('OTHER');
-  }
-}
-
-  function onCurrencyChosen(event){
-    const button = event.currentTarget;
-    const code = (button.dataset.currency || '').toUpperCase();
-    if (!Object.prototype.hasOwnProperty.call(CURRENCIES, code)) return;
-    if (onboarding?.querySelector('.currency-choice-button:disabled')) return;
-
-    // One choice establishes the default currency across every calculator.
-    // Each calculator keeps its own selector so the user can change it later.
-    applySiteCurrency(code,true);
-    updateArticlesEntryForCurrency();
-    setStartupTaxResidenceForCurrency(code);
-    // Refresh the original SIP/SWP projections after the shared currency update.
-    calculate();
-    calculateSwp();
-
-    const buttons = Array.from(onboarding.querySelectorAll('.currency-choice-button'));
-    buttons.forEach(choice => {
-      choice.disabled = true;
-      if (choice === button) choice.classList.add('is-selected');
-      else choice.classList.add('is-dismissed');
-    });
-
-    if (prefersReducedMotion) {
-      revealDashboardImmediately();
-      return;
-    }
-
-    // Let the choice lock settle for 96ms, then replay the shortened black logo gate.
-    window.setTimeout(runLogoGateToDashboard, 96);
-  }
-
-  onboarding?.querySelectorAll('.currency-choice-button').forEach(button => {
-    button.addEventListener('click', onCurrencyChosen);
-  });
-
-  // The initial logo animation is intentionally skipped. The chooser is the first
-  // screen users see; selecting a currency still plays the full logo gate before entry.
-  showCurrencyChooser();
 }
 
 initializeLaunchIntro();
