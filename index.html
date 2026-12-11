@@ -2325,6 +2325,56 @@ html.currency-onboarding-active body{overflow:hidden}
   .launch-intro.is-chooser .onboarding-card-v3{padding-top:82px!important}
 }
 
+
+/* Brand mark: larger, clearer, and visually dissolved into the chooser scene.
+   No frame, card, outline, or border is used around the logo. */
+.launch-intro.is-chooser .launch-logo-stage{
+  width:min(340px,68vw)!important;
+  max-width:340px!important;
+  max-height:none!important;
+  padding:0!important;
+  border:0!important;
+  outline:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+  filter:none!important;
+}
+.launch-intro.is-chooser .launch-logo-stage::before{
+  inset:-42px -68px!important;
+  background:radial-gradient(ellipse,rgba(118,174,218,.22) 0%,rgba(118,174,218,.09) 38%,rgba(118,174,218,.025) 62%,transparent 76%)!important;
+  filter:blur(24px)!important;
+}
+.launch-intro.is-chooser .launch-logo-stage .launch-logo{
+  width:100%!important;
+  max-height:108px!important;
+  padding:0!important;
+  margin:0!important;
+  border:0!important;
+  outline:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+  mix-blend-mode:multiply!important;
+  filter:contrast(1.2) saturate(1.16) drop-shadow(0 7px 18px rgba(32,72,108,.13))!important;
+}
+@keyframes chooserLogoBreath{
+  to{filter:contrast(1.24) saturate(1.2) drop-shadow(0 10px 24px rgba(32,72,108,.2))}
+}
+@media(max-width:760px){
+  .launch-intro.is-chooser .launch-logo-stage{
+    width:min(265px,72vw)!important;
+    max-width:265px!important;
+  }
+  .launch-intro.is-chooser .launch-logo-stage .launch-logo{max-height:82px!important}
+}
+@media(max-height:650px){
+  .launch-intro.is-chooser .launch-logo-stage{
+    width:min(230px,62vw)!important;
+  }
+  .launch-intro.is-chooser .launch-logo-stage .launch-logo{max-height:72px!important}
+}
+
 </style>
 
 <script>
