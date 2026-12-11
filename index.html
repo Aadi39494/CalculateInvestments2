@@ -2000,6 +2000,105 @@
  }
  .launch-intro.is-chooser .onboarding-card-v3 .onboarding-logo{background:#fff}
 }
+
+/* Final currency chooser treatment: every element belongs to the same ambient scene.
+   No white panel, white logo tile, or white currency-card surfaces. */
+.launch-intro.is-chooser{
+  background-color:#dcecff!important;
+  background-image:
+    radial-gradient(ellipse 54% 58% at 12% 14%,rgba(91,151,245,.46),transparent 74%),
+    radial-gradient(ellipse 48% 54% at 88% 82%,rgba(57,190,153,.40),transparent 72%),
+    radial-gradient(ellipse 38% 42% at 76% 8%,rgba(160,133,244,.32),transparent 75%),
+    radial-gradient(ellipse 40% 48% at 48% 100%,rgba(255,190,105,.25),transparent 76%),
+    linear-gradient(128deg,#cfe1fb 0%,#dcecf8 48%,#cdeee3 100%)!important;
+}
+.launch-intro.is-chooser .currency-onboarding{
+  background:transparent!important;
+  -webkit-backdrop-filter:none!important;
+  backdrop-filter:none!important;
+}
+.launch-intro.is-chooser .onboarding-card-v3{
+  background:transparent!important;
+  border:0!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+  -webkit-backdrop-filter:none!important;
+  backdrop-filter:none!important;
+  padding:clamp(20px,3vw,38px) clamp(14px,3vw,34px)!important;
+}
+.launch-intro.is-chooser .onboarding-card-v3::before,
+.launch-intro.is-chooser .onboarding-card-v3::after{display:none!important}
+.launch-intro.is-chooser .onboarding-v3-logo{
+  margin-bottom:clamp(12px,2vw,20px)!important;
+}
+.launch-intro.is-chooser .onboarding-card-v3 .onboarding-logo{
+  display:block;
+  width:min(205px,44vw)!important;
+  max-height:76px!important;
+  object-fit:contain;
+  background:transparent!important;
+  border:0!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+  mix-blend-mode:multiply;
+  filter:contrast(1.04) saturate(1.05);
+}
+.launch-intro.is-chooser .onboarding-card-v3 h2{
+  color:#102b49!important;
+  text-shadow:0 1px 12px rgba(255,255,255,.30);
+}
+.launch-intro.is-chooser .onboarding-card-v3 h2 span{color:#155ba6!important}
+.launch-intro.is-chooser .onboarding-v3-heading p{
+  color:#355675!important;
+  text-shadow:0 1px 9px rgba(255,255,255,.34);
+}
+.launch-intro.is-chooser .onboarding-card-v3 .currency-choice-grid{
+  gap:clamp(8px,1vw,12px)!important;
+}
+.launch-intro.is-chooser .onboarding-card-v3 .currency-choice-button{
+  min-height:74px;
+  background:rgba(218,237,255,.24)!important;
+  border:1px solid rgba(255,255,255,.42)!important;
+  border-radius:15px!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.24),0 8px 24px rgba(38,79,125,.075)!important;
+  -webkit-backdrop-filter:blur(5px) saturate(1.15)!important;
+  backdrop-filter:blur(5px) saturate(1.15)!important;
+  color:#163454!important;
+}
+.launch-intro.is-chooser .onboarding-card-v3 .currency-v2-symbol{
+  background:rgba(72,125,190,.13)!important;
+  color:#1b5793!important;
+  border:1px solid rgba(255,255,255,.24);
+}
+.launch-intro.is-chooser .onboarding-card-v3 .currency-copy strong{color:#153451!important}
+.launch-intro.is-chooser .onboarding-card-v3 .currency-copy strong small{color:#45617c!important}
+.launch-intro.is-chooser .onboarding-card-v3 .currency-choice-button:hover{
+  background:rgba(235,246,255,.38)!important;
+  border-color:rgba(255,255,255,.68)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.34),0 12px 27px rgba(38,79,125,.13)!important;
+}
+.launch-intro.is-chooser .onboarding-card-v3 .currency-choice-button.is-selected{
+  background:rgba(91,151,220,.28)!important;
+  border-color:rgba(255,255,255,.82)!important;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.24),0 0 0 2px rgba(34,95,163,.18)!important;
+}
+.launch-intro.is-chooser .onboarding-card-v3 .currency-choice-button.is-selected .currency-v2-symbol{
+  background:rgba(54,112,179,.22)!important;
+  color:#123f70!important;
+}
+.launch-intro.is-chooser .currency-finance-motion{opacity:.9!important}
+.launch-intro.is-chooser .finance-coins{fill:rgba(255,255,255,.10)!important}
+@media(max-width:760px){
+  .launch-intro.is-chooser .onboarding-card-v3{padding:15px 8px!important}
+  .launch-intro.is-chooser .onboarding-card-v3 .onboarding-logo{width:min(160px,42vw)!important;max-height:58px!important}
+  .launch-intro.is-chooser .onboarding-card-v3 .currency-choice-button{min-height:60px}
+}
+@media(max-width:380px){
+  .launch-intro.is-chooser .onboarding-card-v3 .currency-choice-button{min-height:54px}
+}
+@media(prefers-reduced-motion:reduce){
+  .launch-intro.is-chooser{animation:none!important}
+}
 </style>
 
 <script>
