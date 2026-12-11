@@ -3140,6 +3140,119 @@ html.currency-onboarding-active body{overflow:hidden}
  }
 }
 
+
+/* V5 — replace the awkward mobile cross with a premium orbital finance sculpture.
+   All selectors are restricted to the currency chooser. */
+@media(max-width:680px){
+ #launchIntro.launch-intro.is-chooser .onboarding-card-v3::before,
+ #launchIntro.launch-intro.is-chooser .onboarding-card-v3::after{
+   content:none!important;display:none!important;
+ }
+ #launchIntro.launch-intro.is-chooser .currency-finance-motion{
+   position:absolute!important;inset:0!important;z-index:0!important;
+   display:block!important;overflow:hidden!important;opacity:1!important;
+   background:
+    radial-gradient(ellipse at 50% 16%,rgba(108,154,245,.15),transparent 38%),
+    radial-gradient(ellipse at 100% 58%,rgba(96,207,183,.12),transparent 37%),
+    radial-gradient(ellipse at 0% 82%,rgba(164,139,246,.12),transparent 34%);
+ }
+ #launchIntro.launch-intro.is-chooser .finance-motion-svg,
+ #launchIntro.launch-intro.is-chooser .currency-orbit-layer{
+   display:none!important;
+ }
+ #launchIntro.launch-intro.is-chooser .currency-finance-motion::before{
+   content:"";position:absolute;left:50%;top:5.5%;
+   width:min(70vw,280px);aspect-ratio:1;
+   transform:translateX(-50%);
+   border-radius:50%;
+   background:
+    radial-gradient(circle at 28% 22%,rgba(255,255,255,.98) 0 1.5%,rgba(255,255,255,.72) 4%,transparent 17%),
+    radial-gradient(circle at 34% 29%,#f8fcff 0%,#c9e5ff 13%,#8db9ee 29%,#6488d0 46%,#4d5ba9 61%,#333b79 73%,#1c2855 84%,#111b3b 100%);
+   box-shadow:
+    inset -24px -28px 42px rgba(8,18,56,.35),
+    inset 12px 12px 25px rgba(255,255,255,.65),
+    0 24px 58px rgba(49,86,158,.22),
+    0 0 85px rgba(93,150,235,.19);
+   animation:ciMobileCoreFloat 9s ease-in-out infinite alternate;
+ }
+ #launchIntro.launch-intro.is-chooser .currency-finance-motion::after{
+   content:"";position:absolute;left:50%;top:calc(5.5% + min(35vw,140px));
+   width:min(91vw,370px);height:min(27vw,108px);
+   transform:translate(-50%,-50%) rotate(-18deg);
+   border-radius:50%;
+   border:2px solid transparent;
+   background:
+    linear-gradient(110deg,rgba(255,255,255,.1),rgba(255,255,255,.1)) padding-box,
+    conic-gradient(from 15deg,rgba(91,132,255,0),rgba(91,132,255,.95),rgba(84,216,202,.9),rgba(198,231,119,.9),rgba(255,255,255,.8),rgba(91,132,255,0)) border-box;
+   box-shadow:0 0 18px rgba(84,153,220,.2);
+   -webkit-mask:linear-gradient(#000,#000) padding-box,linear-gradient(#000,#000);
+   mask:linear-gradient(#000,#000) padding-box,linear-gradient(#000,#000);
+   animation:ciMobileOrbit 18s linear infinite;
+ }
+ #launchIntro.launch-intro.is-chooser .onboarding-v3-logo{
+   position:relative!important;z-index:4!important;
+   margin-top:clamp(112px,34vw,142px)!important;
+   margin-bottom:8px!important;
+ }
+ #launchIntro.launch-intro.is-chooser .onboarding-v3-logo::before{
+   content:"";position:absolute;z-index:-1;left:50%;top:50%;
+   width:min(84vw,340px);height:86px;transform:translate(-50%,-50%);
+   border-radius:50%;
+   background:radial-gradient(ellipse,rgba(255,255,255,.78),rgba(255,255,255,.18) 54%,transparent 74%);
+   filter:blur(10px);
+ }
+ #launchIntro.launch-intro.is-chooser .onboarding-v3-logo::after{
+   content:"PLAN WITH CLARITY  •  GROW WITH INTENTION"!important;
+   bottom:-7px!important;font-size:7px!important;letter-spacing:.16em!important;
+ }
+ #launchIntro.launch-intro.is-chooser .onboarding-card-v3 .onboarding-logo{
+   width:min(252px,68vw)!important;max-height:82px!important;
+   filter:drop-shadow(0 9px 15px rgba(29,57,101,.16))!important;
+   animation:ciLogoShowcase 7s ease-in-out infinite!important;
+ }
+ #launchIntro.launch-intro.is-chooser .onboarding-v3-heading{
+   position:relative!important;z-index:3!important;
+   padding-top:15px!important;margin-bottom:16px!important;
+ }
+ #launchIntro.launch-intro.is-chooser .onboarding-v3-heading::before{
+   content:"YOUR FINANCIAL WORLD, IN MOTION"!important;
+   justify-content:center!important;font-size:8px!important;letter-spacing:.17em!important;
+ }
+ #launchIntro.launch-intro.is-chooser .onboarding-card-v3 h2{
+   text-shadow:0 3px 24px rgba(255,255,255,.92)!important;
+ }
+ #launchIntro.launch-intro.is-chooser .currency-choice-grid{
+   position:relative!important;z-index:5!important;
+ }
+ #launchIntro.launch-intro.is-chooser .currency-choice-button{
+   background:rgba(255,255,255,.76)!important;
+   box-shadow:0 10px 28px rgba(39,65,105,.075),inset 0 1px 0 rgba(255,255,255,.98)!important;
+   -webkit-backdrop-filter:blur(18px) saturate(1.35)!important;
+   backdrop-filter:blur(18px) saturate(1.35)!important;
+ }
+ #launchIntro.launch-intro.is-chooser .currency-choice-button::before{
+   background:linear-gradient(125deg,rgba(255,255,255,.95),rgba(231,241,255,.48))!important;
+ }
+ #launchIntro.launch-intro.is-chooser .currency-v2-symbol{
+   box-shadow:0 7px 16px rgba(47,88,150,.12),inset 0 1px 0 #fff!important;
+ }
+}
+@keyframes ciMobileCoreFloat{
+ from{transform:translate(-50%,0) rotate(-5deg) scale(.97);filter:hue-rotate(-4deg)}
+ to{transform:translate(-50%,-10px) rotate(5deg) scale(1.035);filter:hue-rotate(8deg)}
+}
+@keyframes ciMobileOrbit{
+ from{transform:translate(-50%,-50%) rotate(-18deg)}
+ to{transform:translate(-50%,-50%) rotate(342deg)}
+}
+@media(prefers-reduced-motion:reduce){
+ #launchIntro.launch-intro.is-chooser .currency-finance-motion::before,
+ #launchIntro.launch-intro.is-chooser .currency-finance-motion::after,
+ #launchIntro.launch-intro.is-chooser .onboarding-card-v3 .onboarding-logo{
+   animation:none!important
+ }
+}
+
 </style>
 </head>
 <body>
