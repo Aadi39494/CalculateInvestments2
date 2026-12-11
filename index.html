@@ -2397,6 +2397,65 @@ html.currency-onboarding-active body{overflow:hidden}
   .launch-intro.is-chooser{animation:none!important}
 }
 
+
+/* CINEMATIC AURORA SCENE — replace the old finance-chart wallpaper entirely. */
+.launch-intro.is-chooser{
+  isolation:isolate!important;overflow:hidden!important;
+  background:
+    radial-gradient(ellipse at 50% 46%,rgba(255,255,255,.98) 0%,rgba(250,251,255,.93) 24%,rgba(244,246,255,.62) 46%,transparent 68%),
+    linear-gradient(128deg,#e8edff 0%,#f7edff 24%,#e5f4ff 49%,#fceef0 73%,#e7f5f2 100%)!important;
+  background-size:100% 100%!important;
+  animation:none!important;
+}
+.launch-intro.is-chooser .currency-finance-motion{display:none!important}
+.launch-intro.is-chooser::before{
+  content:""!important;display:block!important;position:absolute!important;
+  inset:-24%!important;z-index:0!important;pointer-events:none!important;
+  width:auto!important;height:auto!important;left:auto!important;top:auto!important;
+  border:0!important;border-radius:0!important;box-shadow:none!important;
+  background:
+    radial-gradient(ellipse 34% 42% at 12% 22%,rgba(101,125,255,.46) 0%,rgba(101,125,255,.16) 38%,transparent 72%),
+    radial-gradient(ellipse 31% 39% at 84% 18%,rgba(190,116,255,.38) 0%,rgba(190,116,255,.13) 43%,transparent 72%),
+    radial-gradient(ellipse 36% 35% at 78% 86%,rgba(66,202,190,.34) 0%,rgba(66,202,190,.11) 42%,transparent 72%),
+    radial-gradient(ellipse 29% 34% at 18% 84%,rgba(255,166,177,.34) 0%,rgba(255,166,177,.10) 44%,transparent 72%),
+    radial-gradient(ellipse 24% 28% at 53% 8%,rgba(255,255,255,.95) 0%,transparent 74%)!important;
+  filter:blur(34px) saturate(1.2)!important;
+  opacity:1!important;
+  animation:chooserAuroraDrift 22s ease-in-out infinite alternate!important;
+}
+.launch-intro.is-chooser::after{
+  content:""!important;display:block!important;position:absolute!important;
+  inset:0!important;z-index:0!important;pointer-events:none!important;
+  opacity:.25!important;filter:none!important;mask-image:none!important;
+  background:
+    radial-gradient(circle at 50% 50%,rgba(255,255,255,.95) 0 .7px,transparent 1.2px),
+    linear-gradient(115deg,transparent 0%,rgba(255,255,255,.32) 48%,transparent 70%)!important;
+  background-size:7px 7px,100% 100%!important;
+  animation:chooserLightSweep 16s ease-in-out infinite alternate!important;
+}
+.launch-intro.is-chooser .currency-onboarding{
+  position:absolute!important;z-index:2!important;
+}
+.launch-intro.is-chooser .onboarding-card-v3{
+  position:relative!important;z-index:3!important;
+}
+@keyframes chooserAuroraDrift{
+  0%{transform:translate3d(-2%,-1%,0) rotate(-4deg) scale(1)}
+  50%{transform:translate3d(2%,2%,0) rotate(2deg) scale(1.08)}
+  100%{transform:translate3d(4%,-2%,0) rotate(6deg) scale(1.03)}
+}
+@keyframes chooserLightSweep{
+  0%{background-position:0 0,-30% 50%;opacity:.14}
+  100%{background-position:20px 12px,130% 50%;opacity:.32}
+}
+@media(max-width:760px){
+  .launch-intro.is-chooser::before{inset:-34%!important;filter:blur(28px) saturate(1.18)!important}
+  .launch-intro.is-chooser::after{opacity:.16!important}
+}
+@media(prefers-reduced-motion:reduce){
+  .launch-intro.is-chooser::before,.launch-intro.is-chooser::after{animation:none!important}
+}
+
 </style>
 
 <script>
