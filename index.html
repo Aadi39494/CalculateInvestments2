@@ -2243,6 +2243,88 @@ html.currency-onboarding-active body{overflow:hidden}
   .launch-intro.is-chooser,.launch-intro.is-chooser .onboarding-card-v3,
   .launch-intro.is-chooser .onboarding-logo{animation:none!important}
 }
+
+/* Final polish: keep the actual brand mark visible in the animated chooser. */
+.launch-intro.is-chooser .launch-logo-stage{
+  display:grid!important;position:absolute!important;z-index:5!important;
+  top:clamp(18px,4.5vh,48px)!important;left:50%!important;
+  width:min(248px,54vw)!important;max-height:92px!important;
+  transform:translateX(-50%)!important;place-items:center!important;
+  background:transparent!important;border:0!important;border-radius:0!important;
+  box-shadow:none!important;pointer-events:none!important;
+  animation:chooserLogoArrive .9s cubic-bezier(.16,1,.3,1) both!important;
+}
+.launch-intro.is-chooser .launch-logo-stage::before{
+  content:""!important;display:block!important;position:absolute!important;
+  inset:-28px -46px!important;border-radius:50%!important;
+  background:radial-gradient(ellipse,rgba(118,174,218,.16),rgba(118,174,218,.055) 42%,transparent 72%)!important;
+  filter:blur(16px)!important;opacity:1!important;z-index:-1!important;
+  animation:chooserLogoAura 6s ease-in-out infinite alternate!important;
+}
+.launch-intro.is-chooser .launch-logo-stage .launch-logo{
+  display:block!important;width:100%!important;height:auto!important;
+  max-height:82px!important;object-fit:contain!important;
+  opacity:1!important;transform:none!important;
+  border:0!important;border-radius:0!important;
+  background:transparent!important;box-shadow:none!important;
+  mix-blend-mode:multiply!important;
+  filter:contrast(1.08) saturate(1.1) drop-shadow(0 5px 14px rgba(42,91,137,.12))!important;
+  animation:chooserLogoBreath 5.5s ease-in-out infinite alternate!important;
+}
+.launch-intro.is-chooser .onboarding-v3-logo{display:none!important}
+@keyframes chooserLogoArrive{
+  from{opacity:0;translate:0 -12px}
+  to{opacity:1;translate:0 0}
+}
+@keyframes chooserLogoAura{to{opacity:.65;transform:scale(1.12)}}
+@keyframes chooserLogoBreath{
+  to{filter:contrast(1.1) saturate(1.14) drop-shadow(0 8px 20px rgba(42,91,137,.2))}
+}
+.launch-intro.is-chooser .onboarding-card-v3{
+  padding-top:clamp(112px,16vh,150px)!important;
+}
+.launch-intro.is-chooser .onboarding-card-v3 h2{
+  letter-spacing:-.045em!important;font-weight:760!important;
+  text-shadow:0 2px 22px rgba(255,255,255,.78)!important;
+}
+.launch-intro.is-chooser .onboarding-v3-heading p{
+  letter-spacing:.012em!important;
+}
+.launch-intro.is-chooser .onboarding-card-v3 .currency-choice-button{
+  position:relative!important;overflow:hidden!important;
+  border-color:rgba(111,157,199,.22)!important;
+  background:linear-gradient(135deg,rgba(255,255,255,.32),rgba(220,238,255,.14))!important;
+  box-shadow:0 10px 28px rgba(34,78,124,.075),inset 0 1px 0 rgba(255,255,255,.46)!important;
+}
+.launch-intro.is-chooser .onboarding-card-v3 .currency-choice-button::before{
+  content:""!important;position:absolute!important;inset:0!important;pointer-events:none!important;
+  background:linear-gradient(110deg,transparent 20%,rgba(255,255,255,.26) 48%,transparent 72%)!important;
+  transform:translateX(-120%)!important;transition:transform .7s cubic-bezier(.2,.7,.2,1)!important;
+}
+.launch-intro.is-chooser .onboarding-card-v3 .currency-choice-button:hover::before,
+.launch-intro.is-chooser .onboarding-card-v3 .currency-choice-button:focus-visible::before{
+  transform:translateX(120%)!important;
+}
+.launch-intro.is-chooser .onboarding-card-v3 .currency-v2-symbol{
+  box-shadow:0 5px 14px rgba(52,101,151,.12),inset 0 1px 0 rgba(255,255,255,.45)!important;
+  transition:transform .25s ease,box-shadow .25s ease!important;
+}
+.launch-intro.is-chooser .onboarding-card-v3 .currency-choice-button:hover .currency-v2-symbol{
+  transform:rotate(-7deg) scale(1.08)!important;
+  box-shadow:0 8px 18px rgba(52,101,151,.18)!important;
+}
+@media(max-width:760px){
+  .launch-intro.is-chooser .launch-logo-stage{
+    top:clamp(12px,2.5vh,24px)!important;width:min(190px,50vw)!important;
+  }
+  .launch-intro.is-chooser .launch-logo-stage .launch-logo{max-height:62px!important}
+  .launch-intro.is-chooser .onboarding-card-v3{padding-top:clamp(92px,14vh,116px)!important}
+}
+@media(max-height:650px){
+  .launch-intro.is-chooser .launch-logo-stage{top:8px!important;width:min(155px,38vw)!important}
+  .launch-intro.is-chooser .onboarding-card-v3{padding-top:82px!important}
+}
+
 </style>
 
 <script>
