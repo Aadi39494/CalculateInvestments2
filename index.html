@@ -1877,7 +1877,7 @@
 .launch-intro.is-chooser .finance-coins>g{cursor:grab}
 .launch-intro.is-chooser .currency-orbit-layer .currency-orbit.is-dragging,
 .launch-intro.is-chooser .currency-orbit-layer .floating-cash.is-dragging,
-.launch-intro.is-chooser .finance-coins>g.is-dragging{cursor:grabbing;z-index:5;filter:drop-shadow(0 14px 20px rgba(37,76,130,.2))}
+.launch-intro.is-chooser .finance-coins>g.is-dragging{cursor:grabbing;z-index:5;animation:none!important;filter:drop-shadow(0 14px 20px rgba(37,76,130,.2))}
 @media(max-width:760px){
  .launch-intro.is-chooser .onboarding-card-v3{background:linear-gradient(135deg,rgba(255,255,255,.86),rgba(247,251,255,.82));-webkit-backdrop-filter:blur(20px) saturate(1.2);backdrop-filter:blur(20px) saturate(1.2)}
 }
@@ -5537,13 +5537,12 @@ document.addEventListener('click', function(event){
     });
     item.addEventListener('pointermove',function(event){
       if(pointerId===null||event.pointerId!==pointerId) return;
-      const dx=event.clientX-startX,dy=event.clientY-startY;
       const rect=item.getBoundingClientRect();
       const margin=8;
-      const minX=margin-rect.left,maxX=window.innerWidth-margin-rect.right;
-      const minY=margin-rect.top,maxY=window.innerHeight-margin-rect.bottom;
-      const x=Math.max(baseX+minX,Math.min(baseX+maxX,baseX+dx));
-      const y=Math.max(baseY+minY,Math.min(baseY+maxY,baseY+dy));
+      const dx=event.clientX-startX,dy=event.clientY-startY;
+      const moveX=Math.max(margin-rect.left,Math.min(window.innerWidth-margin-rect.right,dx));
+      const moveY=Math.max(margin-rect.top,Math.min(window.innerHeight-margin-rect.bottom,dy));
+      const x=baseX+moveX,y=baseY+moveY;
       item.dataset.dragX=String(x);item.dataset.dragY=String(y);
       item.style.translate=x+'px '+y+'px';
     });
