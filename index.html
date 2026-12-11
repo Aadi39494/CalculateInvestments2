@@ -1592,6 +1592,99 @@
   .launch-intro.is-chooser .currency-orbit-layer .floating-cash{animation:none!important}
 }
 
+
+/* Small looping finance vignette in the chooser's unused lower-right space only. */
+#launchIntro.launch-intro.is-chooser .mini-finance-loop{
+  position:absolute;z-index:1;right:23.5%;bottom:5.2%;
+  width:238px;height:128px;display:block;pointer-events:none;
+  opacity:.9;isolation:isolate;
+}
+#launchIntro.launch-intro.is-chooser .mini-loop-aura{
+  position:absolute;inset:13% 8% 5%;border-radius:50%;
+  background:radial-gradient(ellipse,rgba(105,177,194,.19),rgba(117,157,220,.09) 48%,transparent 73%);
+  filter:blur(9px);animation:miniAuraPulse 5s ease-in-out infinite alternate;
+}
+#launchIntro.launch-intro.is-chooser .mini-loop-orbit{
+  position:absolute;left:27%;top:13%;width:47%;height:70%;border-radius:50%;
+  border:1px solid rgba(74,133,185,.25);transform:rotate(-27deg);
+  box-shadow:0 0 18px rgba(98,158,199,.12),inset 0 0 12px rgba(255,255,255,.28);
+  animation:miniOrbitSpin 17s linear infinite;
+}
+#launchIntro.launch-intro.is-chooser .mini-loop-orbit::before,
+#launchIntro.launch-intro.is-chooser .mini-loop-orbit::after{
+  content:"";position:absolute;width:8px;height:8px;border-radius:50%;
+  background:#8bd4c4;box-shadow:0 0 13px rgba(91,197,177,.8);
+}
+#launchIntro.launch-intro.is-chooser .mini-loop-orbit::before{left:12%;top:18%}
+#launchIntro.launch-intro.is-chooser .mini-loop-orbit::after{right:9%;bottom:17%;background:#a6b9ff;box-shadow:0 0 13px rgba(116,145,255,.75)}
+#launchIntro.launch-intro.is-chooser .mini-loop-ring{
+  position:absolute;left:7%;top:22%;width:64px;height:64px;border-radius:50%;
+  display:grid;place-items:center;
+  background:conic-gradient(from 20deg,#70c8b0 0 27%,rgba(98,139,205,.2) 27% 43%,#6e91e8 43% 70%,rgba(98,139,205,.16) 70% 100%);
+  box-shadow:0 10px 24px rgba(64,110,163,.12),0 0 22px rgba(93,168,187,.13);
+  animation:miniRingTurn 12s linear infinite;
+}
+#launchIntro.launch-intro.is-chooser .mini-loop-ring::before{
+  content:"";position:absolute;inset:7px;border-radius:50%;background:rgba(247,251,255,.96);
+  box-shadow:inset 0 2px 7px rgba(54,91,135,.09);
+}
+#launchIntro.launch-intro.is-chooser .mini-loop-ring span{
+  position:relative;color:#258d76;font-size:25px;font-weight:900;
+  animation:miniArrowLift 2.8s ease-in-out infinite;
+}
+#launchIntro.launch-intro.is-chooser .mini-loop-bars{
+  position:absolute;right:4%;bottom:13%;height:72px;width:116px;
+  display:flex;align-items:flex-end;justify-content:space-between;gap:6px;
+  padding:0 4px;
+}
+#launchIntro.launch-intro.is-chooser .mini-loop-bars i{
+  display:block;flex:1;height:38%;border-radius:7px 7px 3px 3px;
+  background:linear-gradient(180deg,rgba(100,147,226,.68),rgba(87,184,165,.23));
+  box-shadow:0 0 12px rgba(91,150,197,.12);
+  transform-origin:bottom;animation:miniBarDance 2.4s ease-in-out infinite alternate;
+}
+#launchIntro.launch-intro.is-chooser .mini-loop-bars i:nth-child(2){height:58%;animation-delay:-.4s}
+#launchIntro.launch-intro.is-chooser .mini-loop-bars i:nth-child(3){height:46%;animation-delay:-.8s}
+#launchIntro.launch-intro.is-chooser .mini-loop-bars i:nth-child(4){height:76%;animation-delay:-1.2s}
+#launchIntro.launch-intro.is-chooser .mini-loop-bars i:nth-child(5){height:62%;animation-delay:-1.6s}
+#launchIntro.launch-intro.is-chooser .mini-loop-bars i:nth-child(6){height:88%;animation-delay:-2s}
+#launchIntro.launch-intro.is-chooser .mini-loop-bars i:nth-child(7){height:72%;animation-delay:-.6s}
+#launchIntro.launch-intro.is-chooser .mini-loop-coin{
+  position:absolute;z-index:2;width:28px;height:28px;border-radius:50%;
+  display:grid;place-items:center;color:#315d91;font-size:13px;font-weight:900;
+  background:radial-gradient(circle at 32% 25%,#fff 0%,#e9f2ff 58%,#c9dcef 100%);
+  box-shadow:0 6px 14px rgba(42,78,126,.16),inset 0 1px 2px #fff;
+  animation:miniCoinHover 3.6s ease-in-out infinite alternate;
+}
+#launchIntro.launch-intro.is-chooser .mini-loop-coin.coin-one{left:40%;top:1%}
+#launchIntro.launch-intro.is-chooser .mini-loop-coin.coin-two{left:70%;top:26%;animation-delay:-1.2s}
+#launchIntro.launch-intro.is-chooser .mini-loop-coin.coin-three{left:35%;bottom:0;animation-delay:-2.1s}
+#launchIntro.launch-intro.is-chooser .mini-loop-stack{
+  position:absolute;right:13%;top:2%;width:34px;height:24px;transform:rotate(-13deg);
+}
+#launchIntro.launch-intro.is-chooser .mini-loop-stack i{
+  position:absolute;left:0;width:34px;height:10px;border-radius:50%;
+  border:1px solid rgba(169,139,67,.42);
+  background:linear-gradient(90deg,#d7bd78,#fff0bd 48%,#c5a65d);
+  box-shadow:0 3px 5px rgba(105,91,52,.12);
+}
+#launchIntro.launch-intro.is-chooser .mini-loop-stack i:nth-child(1){top:0}
+#launchIntro.launch-intro.is-chooser .mini-loop-stack i:nth-child(2){top:6px;animation:miniStackBob 2.1s ease-in-out infinite alternate}
+#launchIntro.launch-intro.is-chooser .mini-loop-stack i:nth-child(3){top:12px;animation:miniStackBob 2.1s ease-in-out -.8s infinite alternate}
+@keyframes miniAuraPulse{from{opacity:.55;transform:scale(.92)}to{opacity:1;transform:scale(1.08)}}
+@keyframes miniOrbitSpin{to{transform:rotate(333deg)}}
+@keyframes miniRingTurn{to{transform:rotate(360deg)}}
+@keyframes miniArrowLift{0%,100%{transform:translateY(2px)}50%{transform:translateY(-3px)}}
+@keyframes miniBarDance{from{transform:scaleY(.72);filter:saturate(.8)}to{transform:scaleY(1.08);filter:saturate(1.25)}}
+@keyframes miniCoinHover{from{transform:translate3d(0,5px,0) rotate(-9deg)}to{transform:translate3d(0,-7px,0) rotate(9deg)}}
+@keyframes miniStackBob{from{transform:translateY(0)}to{transform:translateY(-3px)}}
+@media(max-width:760px){
+  #launchIntro.launch-intro.is-chooser .mini-finance-loop{display:none!important}
+}
+@media(prefers-reduced-motion:reduce){
+  #launchIntro.launch-intro.is-chooser .mini-finance-loop,
+  #launchIntro.launch-intro.is-chooser .mini-finance-loop *{animation:none!important}
+}
 </style>
 <style>
 .route-seo-content{max-width:1180px;margin:24px auto 0;padding:22px 24px;background:#fff;border:1px solid #e6ebf2;border-radius:18px;box-shadow:0 8px 28px rgba(15,23,42,.045)}
@@ -3638,6 +3731,16 @@ html.currency-onboarding-active body{overflow:hidden}
       <span class="currency-orbit orbit-aud">A$ <small>AUD</small></span>
       <svg class="floating-cash cash-one" viewBox="0 0 120 66"><rect x="2" y="2" width="116" height="62" rx="9"/><rect x="9" y="9" width="102" height="48" rx="6"/><circle cx="60" cy="33" r="17"/><path d="M54 24h12M54 33h12M54 42h12"/></svg>
       <svg class="floating-cash cash-two" viewBox="0 0 120 66"><rect x="2" y="2" width="116" height="62" rx="9"/><rect x="9" y="9" width="102" height="48" rx="6"/><circle cx="60" cy="33" r="17"/><path d="M54 24h12M54 33h12M54 42h12"/></svg>
+    </div>
+    <div class="mini-finance-loop" aria-hidden="true">
+      <div class="mini-loop-aura"></div>
+      <div class="mini-loop-orbit"></div>
+      <div class="mini-loop-ring"><span>↗</span></div>
+      <div class="mini-loop-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="mini-loop-coin coin-one">₹</div>
+      <div class="mini-loop-coin coin-two">$</div>
+      <div class="mini-loop-coin coin-three">€</div>
+      <div class="mini-loop-stack"><i></i><i></i><i></i></div>
     </div>
   </div>
 
