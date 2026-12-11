@@ -1854,12 +1854,31 @@
 /* Immersive currency chooser + touch-friendly draggable scene accents */
 .launch-intro.is-chooser .onboarding-card-v3{
   position:relative;isolation:isolate;
-  background:linear-gradient(135deg,rgba(255,255,255,.78),rgba(247,251,255,.68) 52%,rgba(240,249,247,.72));
-  border:1px solid rgba(255,255,255,.72);
-  box-shadow:0 28px 90px rgba(35,65,105,.13),0 8px 28px rgba(50,100,145,.07),inset 0 1px 0 rgba(255,255,255,.88);
-  -webkit-backdrop-filter:blur(28px) saturate(1.32);
-  backdrop-filter:blur(28px) saturate(1.32);
+  background:linear-gradient(135deg,rgba(255,255,255,.38),rgba(242,248,255,.29) 52%,rgba(225,246,239,.32));
+  border:1px solid rgba(255,255,255,.62);
+  box-shadow:0 28px 90px rgba(35,65,105,.11),0 8px 28px rgba(50,100,145,.045),inset 0 1px 0 rgba(255,255,255,.68);
+  -webkit-backdrop-filter:blur(30px) saturate(1.5);
+  backdrop-filter:blur(30px) saturate(1.5);
 }
+.launch-intro.is-chooser .onboarding-v3-logo{position:relative;z-index:2}
+.launch-intro.is-chooser .onboarding-card-v3 .onboarding-logo{
+  display:block;background:#fff;border-radius:2px;padding:0;object-fit:contain;
+  box-shadow:0 1px 0 rgba(255,255,255,.95);
+}
+.launch-intro.is-chooser .onboarding-v3-heading,
+.launch-intro.is-chooser .currency-choice-grid{position:relative;z-index:2}
+.launch-intro.is-chooser .onboarding-card-v3 h2{ text-shadow:0 1px 0 rgba(255,255,255,.28) }
+.launch-intro.is-chooser .onboarding-v3-heading p{color:#66758a;text-shadow:0 1px 0 rgba(255,255,255,.35)}
+.launch-intro.is-chooser .currency-choice-button{
+  background:rgba(255,255,255,.91);
+  border-color:rgba(255,255,255,.78);
+  box-shadow:0 5px 18px rgba(35,65,105,.075),inset 0 1px 0 rgba(255,255,255,.98);
+  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+}
+.launch-intro.is-chooser .currency-choice-button:hover{
+  background:rgba(255,255,255,.98);
+}
+
 .launch-intro.is-chooser .onboarding-card-v3::before{
   content:"";position:absolute;inset:0;z-index:0;pointer-events:none;border-radius:inherit;
   background:radial-gradient(ellipse at 12% 0%,rgba(255,255,255,.68),transparent 42%),radial-gradient(ellipse at 100% 100%,rgba(176,224,215,.16),transparent 46%);
@@ -1882,6 +1901,15 @@
  .launch-intro.is-chooser .onboarding-card-v3{background:linear-gradient(135deg,rgba(255,255,255,.86),rgba(247,251,255,.82));-webkit-backdrop-filter:blur(20px) saturate(1.2);backdrop-filter:blur(20px) saturate(1.2)}
 }
 @media(prefers-reduced-transparency:reduce){.launch-intro.is-chooser .onboarding-card-v3{background:rgba(255,255,255,.96);-webkit-backdrop-filter:none;backdrop-filter:none}}
+
+/* Keep the glass treatment consistent on narrow screens too */
+@media(max-width:760px){
+ .launch-intro.is-chooser .onboarding-card-v3{
+  background:linear-gradient(135deg,rgba(255,255,255,.40),rgba(242,248,255,.31) 52%,rgba(225,246,239,.34));
+  -webkit-backdrop-filter:blur(22px) saturate(1.42);backdrop-filter:blur(22px) saturate(1.42);
+ }
+ .launch-intro.is-chooser .onboarding-card-v3 .onboarding-logo{background:#fff}
+}
 </style>
 
 <script>
@@ -5525,26 +5553,35 @@ document.addEventListener('click', function(event){
   if(!scene) return;
   const items=scene.querySelectorAll('.currency-orbit-layer .currency-orbit, .currency-orbit-layer .floating-cash, .finance-coins > g');
   items.forEach(function(item){
-    let startX=0,startY=0,baseX=0,baseY=0,pointerId=null;
+    let pointerId=null,startX=0,startY=0,startLeft=0,startTop=0,sceneRect=null;
     item.addEventListener('pointerdown',function(event){
       if(event.button!==undefined && event.button!==0) return;
-      pointerId=event.pointerId;
-      startX=event.clientX;startY=event.clientY;
-      baseX=Number(item.dataset.dragX||0);baseY=Number(item.dataset.dragY||0);
+      pointerId=event.pointerId;startX=event.clientX;startY=event.clientY;
+      const rect=item.getBoundingClientRect();
+      const parentRect=item.parentElement.getBoundingClientRect();
+      sceneRect=parentRect;
+      startLeft=rect.left-parentRect.left;startTop=rect.top-parentRect.top;
       item.classList.add('is-dragging');
+      item.style.animation='none';
+      const coinLayer=item.closest('.finance-coins');if(coinLayer)coinLayer.style.animation='none';
       if(item.setPointerCapture) item.setPointerCapture(pointerId);
       event.preventDefault();
     });
     item.addEventListener('pointermove',function(event){
       if(pointerId===null||event.pointerId!==pointerId) return;
       const rect=item.getBoundingClientRect();
-      const margin=8;
       const dx=event.clientX-startX,dy=event.clientY-startY;
-      const moveX=Math.max(margin-rect.left,Math.min(window.innerWidth-margin-rect.right,dx));
-      const moveY=Math.max(margin-rect.top,Math.min(window.innerHeight-margin-rect.bottom,dy));
-      const x=baseX+moveX,y=baseY+moveY;
-      item.dataset.dragX=String(x);item.dataset.dragY=String(y);
-      item.style.translate=x+'px '+y+'px';
+      const maxLeft=Math.max(8,sceneRect.width-rect.width-8);
+      const maxTop=Math.max(8,sceneRect.height-rect.height-8);
+      const left=Math.max(8,Math.min(maxLeft,startLeft+dx));
+      const top=Math.max(8,Math.min(maxTop,startTop+dy));
+      if(item.matches('.finance-coins > g')){
+        item.style.translate=(left-startLeft)+'px '+(top-startTop)+'px';
+      }else{
+        item.style.left=left+'px';item.style.top=top+'px';
+        item.style.right='auto';item.style.bottom='auto';
+        item.style.translate='none';
+      }
     });
     function finish(event){
       if(pointerId===null||(event&&event.pointerId!==pointerId)) return;
