@@ -2997,6 +2997,149 @@ html.currency-onboarding-active body{overflow:hidden}
  #launchIntro.launch-intro.is-chooser *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 }
 
+
+/* V4 refinement — larger right-hand brand composition; currency screen only */
+#launchIntro.launch-intro.is-chooser .onboarding-card-v3{
+  grid-template-columns:minmax(0,1.08fr) minmax(350px,.92fr)!important;
+  grid-template-areas:"heading logo" "choices logo"!important;
+  column-gap:clamp(30px,5vw,88px)!important;
+  width:min(1400px,100%)!important;min-height:min(790px,92dvh)!important;
+  padding:clamp(28px,4vh,58px) clamp(14px,2vw,34px)!important;
+}
+#launchIntro.launch-intro.is-chooser .onboarding-v3-logo{
+  grid-area:logo!important;position:relative!important;align-self:stretch!important;
+  justify-self:stretch!important;display:flex!important;flex-direction:column!important;
+  justify-content:center!important;align-items:center!important;
+  min-width:0!important;margin:0!important;padding:clamp(20px,3vw,46px)!important;
+  isolation:isolate!important;
+}
+#launchIntro.launch-intro.is-chooser .onboarding-v3-logo::before{
+  content:"";position:absolute;z-index:-1;inset:9% 2%;
+  border-radius:48% 52% 46% 54% / 52% 43% 57% 48%;
+  background:
+   radial-gradient(ellipse at 32% 24%,rgba(255,255,255,.96),rgba(255,255,255,.22) 34%,transparent 64%),
+   radial-gradient(ellipse at 68% 76%,rgba(186,229,105,.27),transparent 43%),
+   radial-gradient(ellipse at 50% 50%,rgba(86,143,224,.13),transparent 68%);
+  filter:blur(2px);
+  animation:ciBrandAura 8s ease-in-out infinite alternate;
+}
+#launchIntro.launch-intro.is-chooser .onboarding-v3-logo::after{
+  content:"TOOLS FOR YOUR NEXT FINANCIAL MOVE";
+  position:absolute;left:50%;bottom:13%;transform:translateX(-50%);
+  width:max-content;max-width:100%;text-align:center;
+  color:#71809a;font-size:9px;font-weight:900;letter-spacing:.25em;
+  white-space:nowrap;opacity:.88;
+}
+#launchIntro.launch-intro.is-chooser .onboarding-card-v3 .onboarding-logo{
+  width:clamp(270px,30vw,430px)!important;max-width:100%!important;
+  max-height:none!important;height:auto!important;object-fit:contain!important;
+  object-position:center!important;
+  filter:drop-shadow(0 18px 24px rgba(25,53,94,.13)) drop-shadow(0 3px 5px rgba(255,255,255,.9))!important;
+  transform:translateY(-10px) scale(1)!important;
+  animation:ciLogoShowcase 7s cubic-bezier(.45,0,.55,1) infinite!important;
+}
+#launchIntro.launch-intro.is-chooser .onboarding-v3-heading{
+  align-self:end!important;margin-bottom:clamp(24px,3.2vh,38px)!important;
+}
+#launchIntro.launch-intro.is-chooser .onboarding-v3-heading::before{
+  display:flex!important;align-items:center!important;gap:11px!important;
+}
+#launchIntro.launch-intro.is-chooser .onboarding-v3-heading::before{
+  content:"CHOOSE YOUR STARTING POINT"!important;
+}
+#launchIntro.launch-intro.is-chooser .onboarding-card-v3 h2{
+  font-size:clamp(52px,6.1vw,91px)!important;
+  max-width:690px!important;line-height:.89!important;
+}
+#launchIntro.launch-intro.is-chooser .onboarding-v3-heading p{
+  max-width:460px!important;font-size:clamp(15px,1.3vw,18px)!important;
+}
+#launchIntro.launch-intro.is-chooser .currency-choice-grid{
+  align-self:start!important;max-width:660px!important;
+  gap:7px 20px!important;
+}
+#launchIntro.launch-intro.is-chooser .currency-choice-button{
+  min-height:79px!important;padding:10px 12px!important;
+}
+#launchIntro.launch-intro.is-chooser .currency-choice-button::before{
+  background:linear-gradient(110deg,rgba(255,255,255,.92),rgba(255,255,255,.48))!important;
+  box-shadow:0 12px 28px rgba(35,68,117,.07)!important;
+}
+#launchIntro.launch-intro.is-chooser .currency-choice-button:hover{
+  transform:translateX(7px) translateY(-1px)!important;
+}
+#launchIntro.launch-intro.is-chooser .currency-v2-symbol{
+  width:47px!important;height:47px!important;flex-basis:47px!important;
+  font-size:23px!important;
+}
+#launchIntro.launch-intro.is-chooser .currency-copy strong{font-size:15px!important}
+#launchIntro.launch-intro.is-chooser .currency-copy strong small{font-size:11px!important}
+#launchIntro.launch-intro.is-chooser .onboarding-card-v3::before{
+  width:min(47%,650px)!important;right:1%!important;
+  background:
+   radial-gradient(circle at 34% 28%,rgba(255,255,255,.99) 0 2%,rgba(255,255,255,.48) 10%,transparent 28%),
+   radial-gradient(circle at 35% 30%,#f4f8ff 0%,#c3dcf7 18%,#8baee0 35%,#5c80bb 51%,#3a568e 65%,#1b2e54 74%,transparent 75%)!important;
+  box-shadow:inset -34px -24px 70px rgba(7,19,47,.2),inset 18px 16px 34px rgba(255,255,255,.72),0 34px 100px rgba(51,83,142,.2)!important;
+}
+#launchIntro.launch-intro.is-chooser .onboarding-card-v3::after{
+  width:min(53%,710px)!important;right:-1%!important;
+}
+@keyframes ciBrandAura{
+  from{transform:rotate(-5deg) scale(.96);opacity:.68}
+  to{transform:rotate(5deg) scale(1.04);opacity:1}
+}
+@keyframes ciLogoShowcase{
+  0%,100%{transform:translateY(-10px) scale(1)}
+  50%{transform:translateY(-19px) scale(1.025)}
+}
+@media(max-width:900px) and (min-width:681px){
+ #launchIntro.launch-intro.is-chooser .onboarding-card-v3{
+   grid-template-columns:minmax(0,1fr) minmax(250px,.76fr)!important;
+   column-gap:18px!important;
+ }
+ #launchIntro.launch-intro.is-chooser .onboarding-card-v3 .onboarding-logo{
+   width:clamp(220px,30vw,310px)!important;
+ }
+ #launchIntro.launch-intro.is-chooser .onboarding-v3-logo{padding:12px!important}
+ #launchIntro.launch-intro.is-chooser .onboarding-v3-logo::after{font-size:7px;letter-spacing:.16em}
+}
+@media(max-width:680px){
+ #launchIntro.launch-intro.is-chooser .onboarding-card-v3{
+   display:flex!important;flex-direction:column!important;align-items:stretch!important;
+   min-height:0!important;padding:12px 3px 22px!important;gap:0!important;
+ }
+ #launchIntro.launch-intro.is-chooser .onboarding-v3-logo{
+   order:0!important;align-self:center!important;justify-self:auto!important;
+   width:100%!important;min-height:0!important;height:112px!important;
+   padding:0!important;margin:0 0 7px!important;
+ }
+ #launchIntro.launch-intro.is-chooser .onboarding-v3-logo::before{
+   inset:-20px 22% -12px!important;opacity:.85!important;
+ }
+ #launchIntro.launch-intro.is-chooser .onboarding-v3-logo::after{
+   bottom:0!important;font-size:7px!important;letter-spacing:.18em!important;
+ }
+ #launchIntro.launch-intro.is-chooser .onboarding-card-v3 .onboarding-logo{
+   width:min(248px,66vw)!important;max-height:88px!important;
+   transform:none!important;object-position:center!important;
+ }
+ #launchIntro.launch-intro.is-chooser .onboarding-v3-heading{
+   order:1!important;padding-top:12px!important;margin:0 0 16px!important;
+ }
+ #launchIntro.launch-intro.is-chooser .onboarding-card-v3 h2{
+   font-size:clamp(40px,10vw,56px)!important;line-height:.94!important;
+ }
+ #launchIntro.launch-intro.is-chooser .currency-choice-grid{
+   order:2!important;gap:2px 7px!important;
+ }
+}
+@media(prefers-reduced-motion:reduce){
+ #launchIntro.launch-intro.is-chooser .onboarding-v3-logo::before,
+ #launchIntro.launch-intro.is-chooser .onboarding-card-v3 .onboarding-logo{
+   animation:none!important
+ }
+}
+
 </style>
 </head>
 <body>
