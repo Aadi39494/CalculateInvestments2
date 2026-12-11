@@ -1850,6 +1850,38 @@
 }
 @media(prefers-reduced-motion:reduce){.launch-intro.is-chooser .currency-orbit,.launch-intro.is-chooser .floating-cash{animation:none!important}}
 
+
+/* Immersive currency chooser + touch-friendly draggable scene accents */
+.launch-intro.is-chooser .onboarding-card-v3{
+  position:relative;isolation:isolate;
+  background:linear-gradient(135deg,rgba(255,255,255,.78),rgba(247,251,255,.68) 52%,rgba(240,249,247,.72));
+  border:1px solid rgba(255,255,255,.72);
+  box-shadow:0 28px 90px rgba(35,65,105,.13),0 8px 28px rgba(50,100,145,.07),inset 0 1px 0 rgba(255,255,255,.88);
+  -webkit-backdrop-filter:blur(28px) saturate(1.32);
+  backdrop-filter:blur(28px) saturate(1.32);
+}
+.launch-intro.is-chooser .onboarding-card-v3::before{
+  content:"";position:absolute;inset:0;z-index:0;pointer-events:none;border-radius:inherit;
+  background:radial-gradient(ellipse at 12% 0%,rgba(255,255,255,.68),transparent 42%),radial-gradient(ellipse at 100% 100%,rgba(176,224,215,.16),transparent 46%);
+}
+.launch-intro.is-chooser .onboarding-card-v3>*{position:relative;z-index:1}
+.launch-intro.is-chooser .currency-orbit-layer{pointer-events:none}
+.launch-intro.is-chooser .currency-orbit-layer .currency-orbit,
+.launch-intro.is-chooser .currency-orbit-layer .floating-cash,
+.launch-intro.is-chooser .finance-coins>g{
+  pointer-events:auto;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;
+  -webkit-tap-highlight-color:transparent;
+}
+.launch-intro.is-chooser .currency-orbit-layer .currency-orbit:active,
+.launch-intro.is-chooser .currency-orbit-layer .floating-cash:active{cursor:grabbing}
+.launch-intro.is-chooser .finance-coins>g{cursor:grab}
+.launch-intro.is-chooser .currency-orbit-layer .currency-orbit.is-dragging,
+.launch-intro.is-chooser .currency-orbit-layer .floating-cash.is-dragging,
+.launch-intro.is-chooser .finance-coins>g.is-dragging{cursor:grabbing;z-index:5;animation:none!important;filter:drop-shadow(0 14px 20px rgba(37,76,130,.2))}
+@media(max-width:760px){
+ .launch-intro.is-chooser .onboarding-card-v3{background:linear-gradient(135deg,rgba(255,255,255,.86),rgba(247,251,255,.82));-webkit-backdrop-filter:blur(20px) saturate(1.2);backdrop-filter:blur(20px) saturate(1.2)}
+}
+@media(prefers-reduced-transparency:reduce){.launch-intro.is-chooser .onboarding-card-v3{background:rgba(255,255,255,.96);-webkit-backdrop-filter:none;backdrop-filter:none}}
 </style>
 
 <script>
@@ -5485,6 +5517,44 @@ document.addEventListener('click', function(event){
   });
 });
 
+
+// Allow the decorative currency, cash and coin elements to be repositioned
+// with a mouse, stylus or finger without affecting currency selection buttons.
+(function enableCurrencySceneDragging(){
+  const scene=document.getElementById('launchIntro');
+  if(!scene) return;
+  const items=scene.querySelectorAll('.currency-orbit-layer .currency-orbit, .currency-orbit-layer .floating-cash, .finance-coins > g');
+  items.forEach(function(item){
+    let startX=0,startY=0,baseX=0,baseY=0,pointerId=null;
+    item.addEventListener('pointerdown',function(event){
+      if(event.button!==undefined && event.button!==0) return;
+      pointerId=event.pointerId;
+      startX=event.clientX;startY=event.clientY;
+      baseX=Number(item.dataset.dragX||0);baseY=Number(item.dataset.dragY||0);
+      item.classList.add('is-dragging');
+      if(item.setPointerCapture) item.setPointerCapture(pointerId);
+      event.preventDefault();
+    });
+    item.addEventListener('pointermove',function(event){
+      if(pointerId===null||event.pointerId!==pointerId) return;
+      const rect=item.getBoundingClientRect();
+      const margin=8;
+      const dx=event.clientX-startX,dy=event.clientY-startY;
+      const moveX=Math.max(margin-rect.left,Math.min(window.innerWidth-margin-rect.right,dx));
+      const moveY=Math.max(margin-rect.top,Math.min(window.innerHeight-margin-rect.bottom,dy));
+      const x=baseX+moveX,y=baseY+moveY;
+      item.dataset.dragX=String(x);item.dataset.dragY=String(y);
+      item.style.translate=x+'px '+y+'px';
+    });
+    function finish(event){
+      if(pointerId===null||(event&&event.pointerId!==pointerId)) return;
+      pointerId=null;item.classList.remove('is-dragging');
+    }
+    item.addEventListener('pointerup',finish);
+    item.addEventListener('pointercancel',finish);
+    item.addEventListener('lostpointercapture',finish);
+  });
+})();
 </script>
 <div class="site-copyright">Copyright &copy; 2026 Calculate Investments. All rights reserved.</div>
 </body>
