@@ -2100,198 +2100,148 @@
   .launch-intro.is-chooser{animation:none!important}
 }
 
-/* True transparent currency chooser: no backdrop, illustration, cards or logo tile. */
+/* Transparent, animated currency chooser — retain the full finance scene. */
 html.currency-onboarding-active,
 html.currency-onboarding-active body{
   background:transparent!important;
-}
-.launch-intro.is-chooser,
-html.currency-onboarding-active .launch-intro.is-chooser{
-  position:fixed!important;
-  inset:0!important;
-  z-index:99999!important;
-  display:flex!important;
-  align-items:center!important;
-  justify-content:center!important;
-  overflow-x:hidden!important;
-  overflow-y:auto!important;
-  padding:clamp(12px,3vw,36px)!important;
-  background:transparent!important;
   background-color:transparent!important;
-  background-image:none!important;
-  -webkit-backdrop-filter:none!important;
-  backdrop-filter:none!important;
-  isolation:auto!important;
-  animation:none!important;
 }
-.launch-intro.is-chooser::before,
-.launch-intro.is-chooser::after,
-.launch-intro.is-chooser .launch-logo-stage,
-.launch-intro.is-chooser .currency-finance-motion,
-.launch-intro.is-chooser .currency-orbit-layer,
+html.currency-onboarding-active body{overflow:hidden}
+.launch-intro.is-chooser{
+  position:fixed!important;inset:0!important;z-index:99999!important;
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  overflow:hidden!important;padding:clamp(12px,3vw,36px)!important;
+  background:transparent!important;background-color:transparent!important;background-image:none!important;
+  -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+  isolation:isolate!important;opacity:1!important;transform:none!important;
+  animation:chooserSceneIn .8s cubic-bezier(.16,1,.3,1) both!important;
+}
+@keyframes chooserSceneIn{from{opacity:0;transform:scale(1.018)}to{opacity:1;transform:scale(1)}}
+.launch-intro.is-chooser::before,.launch-intro.is-chooser::after{
+  content:""!important;display:block!important;position:absolute;pointer-events:none;
+  border-radius:50%;filter:blur(1px);z-index:0;
+}
+.launch-intro.is-chooser::before{
+  width:min(58vw,680px);height:min(58vw,680px);left:-18%;top:-28%;
+  border:1px solid rgba(87,153,205,.13);
+  box-shadow:0 0 0 34px rgba(87,153,205,.025),0 0 0 72px rgba(87,153,205,.018);
+  animation:chooserHaloDrift 18s ease-in-out infinite alternate;
+}
+.launch-intro.is-chooser::after{
+  width:min(48vw,560px);height:min(48vw,560px);right:-17%;bottom:-28%;
+  border:1px solid rgba(92,174,157,.15);
+  box-shadow:0 0 0 30px rgba(92,174,157,.025),0 0 0 66px rgba(92,174,157,.018);
+  animation:chooserHaloDrift 22s ease-in-out infinite alternate-reverse;
+}
+@keyframes chooserHaloDrift{to{transform:translate(34px,-22px) rotate(14deg)}}
+.launch-intro.is-chooser .launch-logo-stage{display:none!important}
+.launch-intro.is-chooser .currency-finance-motion{
+  display:block!important;position:absolute!important;inset:0!important;z-index:0!important;
+  opacity:.78!important;overflow:hidden!important;pointer-events:none!important;
+}
 .launch-intro.is-chooser .finance-motion-svg{
-  display:none!important;
-  content:none!important;
-  background:none!important;
-  box-shadow:none!important;
+  display:block!important;position:absolute!important;inset:0!important;width:100%!important;height:100%!important;
+  opacity:.88!important;overflow:visible!important;
 }
+.launch-intro.is-chooser .finance-bars{opacity:.72!important;animation:financeBarsPulse 4.8s ease-in-out infinite alternate!important}
+.launch-intro.is-chooser .finance-chart-line{stroke-width:5!important;stroke-dasharray:18 12!important;animation:financeLineFlow 8s linear infinite!important}
+.launch-intro.is-chooser .finance-chart-glow{opacity:.20!important;stroke-width:25!important;animation:financeGlowPulse 5s ease-in-out infinite alternate!important}
+.launch-intro.is-chooser .finance-coins{opacity:.78!important;animation:financeCoinFloat 9s ease-in-out infinite alternate!important}
+.launch-intro.is-chooser .finance-sparkles{opacity:.9!important;animation:financeSparkle 3.8s ease-in-out infinite alternate!important}
+@keyframes financeBarsPulse{to{opacity:.95;transform:translateY(-7px)}}
+@keyframes financeLineFlow{to{stroke-dashoffset:-240}}
+@keyframes financeGlowPulse{to{opacity:.36}}
+@keyframes financeCoinFloat{to{transform:translateY(-13px) rotate(4deg)}}
+@keyframes financeSparkle{to{opacity:.42;transform:scale(1.08)}}
+.launch-intro.is-chooser .currency-orbit-layer{
+  display:block!important;position:absolute!important;inset:0!important;z-index:1!important;
+  overflow:hidden!important;pointer-events:none!important;
+}
+.launch-intro.is-chooser .currency-orbit-layer .currency-orbit,
+.launch-intro.is-chooser .currency-orbit-layer .floating-cash{pointer-events:auto!important}
+.launch-intro.is-chooser .currency-orbit{opacity:.82!important}
+.launch-intro.is-chooser .floating-cash{opacity:.48!important}
+.launch-intro.is-chooser .finance-coins > g{cursor:grab;pointer-events:auto}
+.launch-intro.is-chooser .finance-coins > g.is-dragging,
+.launch-intro.is-chooser .currency-orbit.is-dragging,
+.launch-intro.is-chooser .floating-cash.is-dragging{cursor:grabbing;filter:drop-shadow(0 12px 18px rgba(38,85,130,.2))}
 .launch-intro.is-chooser .currency-onboarding{
-  display:flex!important;
-  align-items:center!important;
-  justify-content:center!important;
-  width:100%!important;
-  min-height:100%!important;
-  padding:0!important;
-  margin:0!important;
-  background:transparent!important;
-  border:0!important;
-  box-shadow:none!important;
-  -webkit-backdrop-filter:none!important;
-  backdrop-filter:none!important;
+  display:flex!important;position:relative!important;z-index:3!important;
+  align-items:center!important;justify-content:center!important;width:100%!important;min-height:100%!important;
+  padding:0!important;margin:0!important;background:transparent!important;border:0!important;box-shadow:none!important;
+  -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
 }
 .launch-intro.is-chooser .onboarding-card-v3{
-  display:block!important;
-  width:min(900px,100%)!important;
-  max-height:none!important;
-  overflow:visible!important;
-  margin:0 auto!important;
-  padding:clamp(12px,2.5vw,28px)!important;
-  border:0!important;
-  border-radius:0!important;
-  background:transparent!important;
-  background-color:transparent!important;
-  background-image:none!important;
-  box-shadow:none!important;
-  -webkit-backdrop-filter:none!important;
-  backdrop-filter:none!important;
-  animation:none!important;
-  text-align:center!important;
+  display:block!important;position:relative!important;z-index:3!important;
+  width:min(900px,100%)!important;max-height:calc(100dvh - 24px)!important;overflow:visible!important;
+  margin:0 auto!important;padding:clamp(12px,2.5vw,28px)!important;
+  border:0!important;border-radius:0!important;background:transparent!important;background-image:none!important;
+  box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+  animation:onboardingCardFloat 7s ease-in-out infinite!important;text-align:center!important;
 }
+@keyframes onboardingCardFloat{50%{transform:translateY(-5px)}}
 .launch-intro.is-chooser .onboarding-card-v3::before,
-.launch-intro.is-chooser .onboarding-card-v3::after{
-  display:none!important;
-  content:none!important;
-}
-.launch-intro.is-chooser .onboarding-v3-logo{
-  display:flex!important;
-  align-items:center!important;
-  justify-content:center!important;
-  margin:0 auto clamp(16px,2.5vw,25px)!important;
-  padding:0!important;
-  background:transparent!important;
-}
+.launch-intro.is-chooser .onboarding-card-v3::after{display:none!important;content:none!important}
+.launch-intro.is-chooser .onboarding-v3-logo{display:flex!important;align-items:center!important;justify-content:center!important;margin:0 auto clamp(16px,2.5vw,25px)!important;padding:0!important;background:transparent!important}
 .launch-intro.is-chooser .onboarding-card-v3 .onboarding-logo{
-  display:block!important;
-  width:min(205px,46vw)!important;
-  max-height:76px!important;
-  margin:0 auto!important;
-  padding:0!important;
-  object-fit:contain!important;
-  background:transparent!important;
-  background-color:transparent!important;
-  border:0!important;
-  border-radius:0!important;
-  outline:0!important;
-  box-shadow:none!important;
-  mix-blend-mode:multiply!important;
-  filter:contrast(1.08) saturate(1.08)!important;
+  display:block!important;width:min(205px,46vw)!important;max-height:76px!important;margin:0 auto!important;
+  padding:0!important;object-fit:contain!important;background:transparent!important;border:0!important;border-radius:0!important;
+  box-shadow:none!important;mix-blend-mode:multiply!important;filter:contrast(1.08) saturate(1.08)!important;
+  animation:logoSoftGlow 5s ease-in-out infinite alternate!important;
 }
-.launch-intro.is-chooser .onboarding-v3-heading{
-  margin:0 auto clamp(20px,3vw,30px)!important;
-  padding:0!important;
-  background:transparent!important;
-}
-.launch-intro.is-chooser .onboarding-card-v3 h2{
-  color:#142b45!important;
-  text-shadow:none!important;
-}
+@keyframes logoSoftGlow{to{filter:contrast(1.1) saturate(1.12) drop-shadow(0 5px 15px rgba(77,133,181,.13))}}
+.launch-intro.is-chooser .onboarding-v3-heading{margin:0 auto clamp(20px,3vw,30px)!important;padding:0!important;background:transparent!important}
+.launch-intro.is-chooser .onboarding-card-v3 h2{color:#142b45!important;text-shadow:0 2px 20px rgba(255,255,255,.65)!important}
 .launch-intro.is-chooser .onboarding-card-v3 h2 span{color:#2465ad!important}
-.launch-intro.is-chooser .onboarding-v3-heading p{
-  color:#405b76!important;
-  text-shadow:none!important;
-}
+.launch-intro.is-chooser .onboarding-v3-heading p{color:#405b76!important;text-shadow:0 1px 14px rgba(255,255,255,.7)!important}
 .launch-intro.is-chooser .onboarding-card-v3 .currency-choice-grid{
-  display:grid!important;
-  grid-template-columns:repeat(4,minmax(0,1fr))!important;
-  gap:clamp(10px,1.7vw,20px)!important;
-  max-width:820px!important;
-  margin:0 auto!important;
-  padding:0!important;
-  background:transparent!important;
+  display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  gap:clamp(10px,1.7vw,20px)!important;max-width:820px!important;margin:0 auto!important;padding:0!important;background:transparent!important;
 }
 .launch-intro.is-chooser .onboarding-card-v3 .currency-choice-button{
-  display:flex!important;
-  align-items:center!important;
-  justify-content:flex-start!important;
-  min-width:0!important;
-  min-height:68px!important;
-  padding:10px 8px!important;
-  gap:9px!important;
-  border:1px solid transparent!important;
-  border-radius:0!important;
-  background:transparent!important;
-  background-color:transparent!important;
-  background-image:none!important;
-  box-shadow:none!important;
-  -webkit-backdrop-filter:none!important;
-  backdrop-filter:none!important;
-  color:#173653!important;
-  text-align:left!important;
-  transition:color .18s ease,transform .18s ease!important;
+  display:flex!important;align-items:center!important;justify-content:flex-start!important;min-width:0!important;min-height:68px!important;
+  padding:10px 8px!important;gap:9px!important;border:1px solid rgba(94,145,190,.15)!important;border-radius:14px!important;
+  background:rgba(255,255,255,.19)!important;box-shadow:0 8px 26px rgba(49,91,135,.055),inset 0 1px 0 rgba(255,255,255,.28)!important;
+  -webkit-backdrop-filter:blur(3px)!important;backdrop-filter:blur(3px)!important;color:#173653!important;text-align:left!important;
+  transition:transform .22s ease,border-color .22s ease,background .22s ease,box-shadow .22s ease!important;
 }
 .launch-intro.is-chooser .onboarding-card-v3 .currency-v2-symbol{
-  flex:0 0 38px!important;
-  width:38px!important;
-  height:38px!important;
-  border:0!important;
-  border-radius:50%!important;
-  background:transparent!important;
-  color:#245d9b!important;
-  box-shadow:none!important;
+  flex:0 0 38px!important;width:38px!important;height:38px!important;border:1px solid rgba(81,133,183,.12)!important;
+  border-radius:50%!important;background:rgba(91,151,220,.09)!important;color:#245d9b!important;
+  box-shadow:0 4px 12px rgba(52,101,151,.07)!important;
 }
-.launch-intro.is-chooser .onboarding-card-v3 .currency-copy strong{
-  color:#173653!important;
-  text-shadow:none!important;
-}
-.launch-intro.is-chooser .onboarding-card-v3 .currency-copy strong small{
-  color:#49647e!important;
-}
+.launch-intro.is-chooser .onboarding-card-v3 .currency-copy strong{color:#173653!important;text-shadow:0 1px 10px rgba(255,255,255,.6)!important}
+.launch-intro.is-chooser .onboarding-card-v3 .currency-copy strong small{color:#49647e!important}
 .launch-intro.is-chooser .onboarding-card-v3 .currency-choice-button:hover,
 .launch-intro.is-chooser .onboarding-card-v3 .currency-choice-button:focus-visible{
-  transform:translateY(-2px)!important;
-  border-color:rgba(52,105,166,.30)!important;
-  border-radius:12px!important;
-  background:rgba(73,132,194,.075)!important;
-  box-shadow:none!important;
-  outline:2px solid rgba(52,105,166,.24)!important;
-  outline-offset:2px!important;
+  transform:translateY(-4px) scale(1.015)!important;border-color:rgba(52,105,166,.4)!important;
+  background:rgba(255,255,255,.34)!important;box-shadow:0 14px 30px rgba(38,79,125,.13)!important;
+  outline:2px solid rgba(52,105,166,.2)!important;outline-offset:2px!important;
 }
 .launch-intro.is-chooser .onboarding-card-v3 .currency-choice-button.is-selected{
-  border-color:rgba(52,105,166,.45)!important;
-  border-radius:12px!important;
-  background:rgba(73,132,194,.11)!important;
-  box-shadow:none!important;
+  border-color:rgba(52,105,166,.52)!important;background:rgba(91,151,220,.22)!important;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.28),0 0 0 2px rgba(34,95,163,.16)!important;
 }
-.launch-intro.is-chooser .onboarding-card-v3 .currency-choice-button.is-selected .currency-v2-symbol{
-  background:transparent!important;
-  color:#164e88!important;
-}
+.launch-intro.is-chooser .onboarding-card-v3 .currency-choice-button.is-selected .currency-v2-symbol{background:rgba(54,112,179,.2)!important;color:#123f70!important}
 @media(max-width:760px){
   .launch-intro.is-chooser{padding:10px!important}
-  .launch-intro.is-chooser .onboarding-card-v3{padding:10px 4px!important}
+  .launch-intro.is-chooser .onboarding-card-v3{padding:10px 4px!important;max-height:calc(100dvh - 16px)!important}
   .launch-intro.is-chooser .onboarding-card-v3 .onboarding-logo{width:min(165px,44vw)!important;max-height:58px!important}
-  .launch-intro.is-chooser .onboarding-card-v3 .currency-choice-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:5px 10px!important}
+  .launch-intro.is-chooser .onboarding-card-v3 .currency-choice-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px 10px!important}
   .launch-intro.is-chooser .onboarding-card-v3 .currency-choice-button{min-height:58px!important;padding:7px 5px!important;gap:7px!important}
   .launch-intro.is-chooser .onboarding-card-v3 .currency-v2-symbol{flex-basis:32px!important;width:32px!important;height:32px!important;font-size:17px!important}
+  .launch-intro.is-chooser .currency-orbit{font-size:15px!important;padding:6px 9px!important}
+  .launch-intro.is-chooser .floating-cash{width:66px!important}
 }
-@media(max-width:360px){
-  .launch-intro.is-chooser .onboarding-card-v3 h2{font-size:clamp(26px,8vw,32px)!important}
-  .launch-intro.is-chooser .onboarding-card-v3 .currency-choice-button{gap:5px!important}
+@media(max-width:380px){
+  .launch-intro.is-chooser .onboarding-card-v3 h2{font-size:clamp(25px,8vw,31px)!important}
+  .launch-intro.is-chooser .onboarding-card-v3 .currency-choice-button{min-height:54px!important;gap:5px!important}
   .launch-intro.is-chooser .onboarding-card-v3 .currency-copy strong{font-size:11px!important}
   .launch-intro.is-chooser .onboarding-card-v3 .currency-copy strong small{font-size:8px!important}
 }
 @media(prefers-reduced-motion:reduce){
-  .launch-intro.is-chooser .onboarding-card-v3 .currency-choice-button{transition:none!important}
+  .launch-intro.is-chooser,.launch-intro.is-chooser .onboarding-card-v3,
+  .launch-intro.is-chooser .onboarding-logo{animation:none!important}
 }
 </style>
 
@@ -2337,6 +2287,16 @@ html.currency-onboarding-active .launch-intro.is-chooser{
         <g transform="translate(1280 185)"><circle r="27"/><circle r="19"/><path d="M-8 -10h16M-8 0h16M-8 10h16"/></g>
       </g>
       <g class="finance-sparkles"><circle cx="365" cy="380" r="4"/><circle cx="750" cy="210" r="5"/><circle cx="920" cy="565" r="4"/><circle cx="1190" cy="440" r="5"/><circle cx="210" cy="250" r="4"/></g>
+      <g class="finance-extra-graphics" fill="none" stroke="url(#financeLineGradient)" stroke-width="2" opacity=".42">
+        <path d="M90 250h120m-60 -60v120M1190 690h150m-75 -75v150" stroke-dasharray="3 9"/>
+        <circle cx="270" cy="170" r="34"/><circle cx="270" cy="170" r="22"/>
+        <circle cx="1120" cy="220" r="42"/><circle cx="1120" cy="220" r="29"/>
+        <path d="M600 120l18 18-18 18-18-18zM860 700l15 15-15 15-15-15z"/>
+        <path d="M520 760c35-25 70-25 105 0s70 25 105 0" stroke-dasharray="5 8"/>
+      </g>
+      <g class="finance-data-points" fill="#6ba9b4" opacity=".7">
+        <circle cx="285" cy="535" r="7"/><circle cx="560" cy="450" r="7"/><circle cx="865" cy="355" r="7"/><circle cx="1150" cy="270" r="7"/>
+      </g>
     </svg>
 
     <div class="currency-orbit-layer" aria-hidden="true">
