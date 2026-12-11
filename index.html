@@ -3500,6 +3500,76 @@ html.currency-onboarding-active body{overflow:hidden}
 }
 </style>
 
+
+<style id="ci-currency-chooser-circle-only-v2">
+/* Final chooser-only cleanup: remove capsule/orbit/banknote artwork.
+   Keep the original layout, currency buttons, logo, chart, bars, small coin
+   circles and sparkle animation. No calculator styles are targeted. */
+#launchIntro.launch-intro.is-chooser .currency-finance-motion::before,
+#launchIntro.launch-intro.is-chooser .currency-finance-motion::after,
+#launchIntro.launch-intro.is-chooser .onboarding-card-v3::before,
+#launchIntro.launch-intro.is-chooser .onboarding-card-v3::after,
+#launchIntro.launch-intro.is-chooser .onboarding-v3-logo::before,
+#launchIntro.launch-intro.is-chooser .onboarding-v3-logo::after{
+  content:none!important;display:none!important;visibility:hidden!important;
+  background:none!important;box-shadow:none!important;animation:none!important;
+}
+#launchIntro.launch-intro.is-chooser .currency-orbit-layer,
+#launchIntro.launch-intro.is-chooser .currency-orbit,
+#launchIntro.launch-intro.is-chooser .floating-cash,
+#launchIntro.launch-intro.is-chooser .finance-quantum-orbits,
+#launchIntro.launch-intro.is-chooser .finance-extra-graphics{
+  display:none!important;visibility:hidden!important;
+}
+#launchIntro.launch-intro.is-chooser .currency-finance-motion{
+  background:none!important;overflow:hidden!important;
+}
+#launchIntro.launch-intro.is-chooser .finance-motion-svg{
+  display:block!important;position:absolute!important;inset:0!important;
+  left:0!important;top:0!important;width:100%!important;height:100%!important;
+  opacity:.58!important;overflow:hidden!important;pointer-events:none!important;
+}
+#launchIntro.launch-intro.is-chooser .finance-bars{
+  display:inline!important;opacity:.48!important;
+}
+#launchIntro.launch-intro.is-chooser .finance-chart-line{
+  opacity:.72!important;stroke-width:4!important;
+}
+#launchIntro.launch-intro.is-chooser .finance-chart-glow{
+  opacity:.14!important;stroke-width:18!important;
+}
+#launchIntro.launch-intro.is-chooser .finance-coins{
+  display:inline!important;opacity:.62!important;
+}
+#launchIntro.launch-intro.is-chooser .finance-coins>g{
+  transform-box:fill-box!important;transform-origin:center!important;
+  scale:.68;
+}
+#launchIntro.launch-intro.is-chooser .finance-sparkles{
+  display:inline!important;opacity:.85!important;
+}
+@media(max-width:760px){
+  #launchIntro.launch-intro.is-chooser .finance-motion-svg{
+    inset:0!important;left:0!important;top:0!important;
+    width:100%!important;height:100%!important;opacity:.34!important;
+  }
+  #launchIntro.launch-intro.is-chooser .finance-bars{opacity:.26!important}
+  #launchIntro.launch-intro.is-chooser .finance-chart-line{opacity:.46!important;stroke-width:3!important}
+  #launchIntro.launch-intro.is-chooser .finance-chart-glow{opacity:.08!important;stroke-width:12!important}
+  #launchIntro.launch-intro.is-chooser .finance-coins{opacity:.48!important}
+}
+@media(prefers-reduced-motion:reduce){
+  #launchIntro.launch-intro.is-chooser .finance-bars,
+  #launchIntro.launch-intro.is-chooser .finance-chart-line,
+  #launchIntro.launch-intro.is-chooser .finance-chart-glow,
+  #launchIntro.launch-intro.is-chooser .finance-coins,
+  #launchIntro.launch-intro.is-chooser .finance-coins>g,
+  #launchIntro.launch-intro.is-chooser .finance-sparkles circle{
+    animation:none!important;
+  }
+}
+</style>
+
 </head>
 <body>
 <div class="launch-intro is-chooser" id="launchIntro" aria-hidden="true">
