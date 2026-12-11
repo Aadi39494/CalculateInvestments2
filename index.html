@@ -2456,6 +2456,210 @@ html.currency-onboarding-active body{overflow:hidden}
   .launch-intro.is-chooser::before,.launch-intro.is-chooser::after{animation:none!important}
 }
 
+
+/* ==========================================================
+   HOMEPAGE VISUAL REDESIGN — landing page only.
+   The currency chooser, launch/loading screen, calculator DOM,
+   calculator scripts, inputs, results and calculation logic
+   are deliberately outside this redesign.
+   ========================================================== */
+:root{
+  --home-ink:#101a31;
+  --home-muted:#65718a;
+  --home-blue:#4778ff;
+  --home-violet:#8972ff;
+  --home-line:rgba(115,137,177,.18);
+}
+body{
+  background:
+    radial-gradient(ellipse at 8% 14%,rgba(216,226,255,.58),transparent 34%),
+    radial-gradient(ellipse at 92% 32%,rgba(221,239,250,.54),transparent 32%),
+    linear-gradient(180deg,#f7f9ff 0%,#f4f7fc 48%,#f8faff 100%)!important;
+  color:var(--home-ink)!important;
+}
+.wrap{max-width:1320px!important;padding:30px 28px 72px!important}
+.homepage-hero{
+  position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,1.08fr) minmax(360px,.92fr);
+  align-items:center;gap:clamp(26px,5vw,76px);min-height:490px;margin:0 0 30px;
+  padding:clamp(34px,5.2vw,70px);overflow:hidden;text-align:left;
+  border:1px solid rgba(255,255,255,.16);border-radius:34px;
+  color:#fff;background:
+    radial-gradient(ellipse at 78% 16%,rgba(104,130,255,.32),transparent 37%),
+    radial-gradient(ellipse at 100% 100%,rgba(36,197,190,.2),transparent 42%),
+    linear-gradient(125deg,#0b1429 0%,#111d3b 48%,#182b50 100%);
+  box-shadow:0 34px 90px rgba(24,42,82,.18),inset 0 1px 0 rgba(255,255,255,.13);
+}
+.homepage-hero::before{
+  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.22;
+  background-image:linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px);
+  background-size:52px 52px;mask-image:linear-gradient(90deg,transparent 0%,#000 60%,#000 100%);
+}
+.homepage-hero::after{
+  content:"";position:absolute;z-index:-1;right:-190px;top:-300px;width:700px;height:700px;border-radius:50%;
+  border:1px solid rgba(184,202,255,.13);box-shadow:0 0 0 44px rgba(184,202,255,.035),0 0 0 100px rgba(184,202,255,.025);
+  pointer-events:none;
+}
+.homepage-hero-copy{position:relative;z-index:2;max-width:680px}
+.homepage-hero-eyebrow{display:flex;align-items:center;gap:10px;margin:0 0 24px;color:#b8c8ec;font-size:11px;font-weight:850;letter-spacing:2px}
+.hero-eyebrow-dot{width:8px;height:8px;border-radius:50%;background:#8ce3d7;box-shadow:0 0 0 5px rgba(140,227,215,.12),0 0 18px rgba(140,227,215,.8)}
+.hero-eyebrow-divider{color:rgba(190,207,240,.4)}
+.homepage-hero h1{max-width:720px;margin:0 0 20px;color:#fff;font-size:clamp(42px,5.2vw,72px);line-height:.99;letter-spacing:-3.8px;font-weight:850;text-wrap:balance}
+.homepage-hero h1 span{display:block;color:#9eb8ff;background:linear-gradient(95deg,#a8c1ff 0%,#c6b9ff 48%,#92e2dc 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.homepage-hero p{max-width:610px;margin:0;color:#c3cde1;font-size:clamp(15px,1.35vw,18px);line-height:1.75;font-weight:450}
+.homepage-hero-actions{display:flex;align-items:center;gap:20px;flex-wrap:wrap;margin:30px 0 27px}
+.homepage-hero-primary{display:inline-flex;align-items:center;justify-content:center;gap:18px;min-height:54px;padding:0 22px;border:1px solid rgba(255,255,255,.42);border-radius:14px;background:linear-gradient(110deg,#fff 0%,#e9efff 100%);color:#15254a;text-decoration:none;font-size:14px;font-weight:900;box-shadow:0 10px 28px rgba(0,0,0,.18),inset 0 1px 0 #fff;transition:transform .22s,box-shadow .22s}
+.homepage-hero-primary span{font-size:18px;color:#4269db}
+.homepage-hero-primary:hover{transform:translateY(-3px);box-shadow:0 16px 34px rgba(0,0,0,.24),0 0 0 5px rgba(151,177,255,.1)}
+.homepage-hero-secondary{display:inline-flex;align-items:center;gap:8px;color:#d9e2f7;text-decoration:none;font-size:13px;font-weight:800;transition:color .2s}
+.homepage-hero-secondary:hover{color:#fff}
+.homepage-hero-secondary span{font-size:18px;color:#9db8ff}
+.homepage-hero-proof{display:flex;align-items:center;gap:15px;flex-wrap:wrap;color:#9eacc8;font-size:11px;font-weight:700;letter-spacing:.04em}
+.homepage-hero-proof strong{color:#fff;font-size:14px;font-weight:900;margin-right:4px}
+.homepage-hero-proof i{width:3px;height:3px;border-radius:50%;background:#7185ad}
+.homepage-hero-visual{position:relative;isolation:isolate;min-height:355px;display:flex;align-items:center;justify-content:center}
+.hero-visual-grid{position:absolute;inset:3% -8%;z-index:-2;opacity:.32;background-image:radial-gradient(rgba(208,220,255,.6) .8px,transparent .8px);background-size:18px 18px;mask-image:radial-gradient(ellipse,#000 0%,transparent 72%)}
+.hero-visual-orb{position:absolute;border-radius:50%;filter:blur(1px);pointer-events:none}
+.hero-visual-orb-one{width:270px;height:270px;right:12%;top:3%;background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.82),rgba(147,171,255,.6) 16%,rgba(111,105,235,.24) 42%,rgba(85,119,210,.03) 70%);box-shadow:inset -18px -22px 48px rgba(15,25,66,.32),0 0 75px rgba(129,153,255,.26);animation:homeOrbFloat 10s ease-in-out infinite alternate}
+.hero-visual-orb-two{width:145px;height:145px;left:2%;bottom:12%;background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.72),rgba(106,223,207,.34) 26%,rgba(81,134,185,.08) 68%,transparent 75%);box-shadow:0 0 58px rgba(82,207,194,.16);animation:homeOrbFloat 12s ease-in-out infinite alternate-reverse}
+.hero-visual-center{position:relative;z-index:1;width:min(330px,78%);min-height:245px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:16px;border:1px solid rgba(225,234,255,.22);border-radius:30px;background:linear-gradient(145deg,rgba(255,255,255,.16),rgba(255,255,255,.045));box-shadow:0 28px 70px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.22);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);transform:rotate(-4deg)}
+.hero-visual-monogram{display:flex;align-items:center;justify-content:center;width:72px;height:72px;border-radius:24px;background:linear-gradient(145deg,#eaf0ff,#a9c1ff);color:#172b59;font-size:29px;font-weight:950;letter-spacing:-3px;box-shadow:0 12px 30px rgba(0,0,0,.18),inset 0 1px 0 #fff}
+.hero-visual-monogram span{color:#5075ec}
+.hero-visual-center-copy{text-align:center}
+.hero-visual-center-copy>span{display:block;margin-bottom:9px;color:#a8c2ff;font-size:9px;font-weight:900;letter-spacing:2.2px}
+.hero-visual-center-copy strong{color:#fff;font-size:23px;line-height:1.12;letter-spacing:-.8px;font-weight:850}
+.hero-float-card{position:absolute;z-index:2;display:flex;align-items:center;gap:11px;padding:12px 15px;border:1px solid rgba(255,255,255,.2);border-radius:15px;background:rgba(20,35,68,.72);box-shadow:0 16px 35px rgba(0,0,0,.2),inset 0 1px 0 rgba(255,255,255,.12);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);animation:homeChipFloat 7s ease-in-out infinite}
+.hero-float-card-a{top:13%;left:-1%}
+.hero-float-card-b{right:-2%;bottom:13%;animation-delay:-3s}
+.hero-float-icon{display:flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:11px;background:rgba(145,174,255,.18);color:#b7cbff;font-size:20px;font-weight:900}
+.hero-float-card b,.hero-float-card small{display:block}
+.hero-float-card b{color:#fff;font-size:12px;font-weight:850}
+.hero-float-card small{margin-top:3px;color:#aebbd5;font-size:10px}
+.hero-visual-topline,.hero-visual-bottom{position:absolute;left:0;right:0;display:flex;align-items:center;justify-content:space-between;color:#94a7ca;font-size:9px;font-weight:850;letter-spacing:1.5px}
+.hero-visual-topline{top:0}
+.hero-visual-topline b{color:#526b9d;margin:0 4px}
+.hero-visual-bottom{bottom:0;justify-content:center;gap:12px;color:#9aaccb;font-size:8px;letter-spacing:1.15px}
+.hero-visual-bottom i{width:3px;height:3px;border-radius:50%;background:#75cfc6}
+@keyframes homeOrbFloat{from{transform:translate3d(-8px,-7px,0) scale(.97)}to{transform:translate3d(10px,9px,0) scale(1.04)}}
+@keyframes homeChipFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+#toolSwitcher{
+  width:100%!important;max-width:none!important;margin:0 auto 16px!important;padding:9px!important;gap:7px!important;
+  display:grid!important;grid-template-columns:repeat(7,minmax(0,1fr))!important;
+  border:1px solid rgba(207,218,239,.82)!important;border-radius:19px!important;
+  background:rgba(255,255,255,.82)!important;box-shadow:0 12px 34px rgba(31,52,91,.07),inset 0 1px 0 #fff!important;
+  backdrop-filter:blur(18px)!important;-webkit-backdrop-filter:blur(18px)!important;
+}
+#toolSwitcher .tool-tab{
+  min-height:58px!important;padding:10px 9px!important;border-radius:13px!important;
+  color:#5d6b86!important;font-size:12px!important;font-weight:850!important;
+  line-height:1.3!important;letter-spacing:-.1px!important;
+}
+#toolSwitcher .tool-tab:hover{background:#f2f5ff!important;color:#284fba!important}
+#toolSwitcher .tool-tab[aria-selected="true"]{
+  color:#fff!important;border-color:transparent!important;
+  background:linear-gradient(130deg,#263e78 0%,#4168c9 60%,#627fe0 100%)!important;
+  box-shadow:0 8px 20px rgba(47,82,169,.24),inset 0 1px 0 rgba(255,255,255,.24)!important;
+}
+#toolSwitcher .financial-freedom-nav{
+  grid-column:auto!important;grid-row:auto!important;min-height:58px!important;
+  padding:10px 9px!important;border:1px solid rgba(211,174,82,.48)!important;
+  border-radius:13px!important;background:linear-gradient(130deg,#fff8e6,#f6e4ad)!important;
+  color:#5a4214!important;font-size:12px!important;font-weight:900!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.95),0 5px 14px rgba(161,126,42,.09)!important;
+}
+#toolSwitcher .financial-freedom-nav:hover{transform:translateY(-2px)!important;box-shadow:0 10px 20px rgba(161,126,42,.16)!important}
+.articles-entry{justify-content:flex-start!important;margin:0 auto 24px!important}
+.articles-entry a{width:auto!important;min-height:48px!important;padding:12px 18px!important;border-radius:13px!important;background:rgba(255,255,255,.68)!important;border-color:rgba(171,190,225,.5)!important;color:#3a568d!important;font-size:13px!important;font-weight:850!important;box-shadow:none!important}
+.articles-entry a:hover{background:#fff!important;box-shadow:0 8px 22px rgba(34,62,110,.08)!important}
+.desktop-calculate-hint{margin:0 2px 12px!important}
+.tool-view{scroll-margin-top:18px}
+.tool-view> .grid{gap:18px!important}
+.card{border-color:rgba(204,215,234,.72)!important;box-shadow:0 12px 36px rgba(29,48,82,.055),inset 0 1px 0 rgba(255,255,255,.9)!important}
+.inputs,.results{border-radius:22px!important}
+.inputs{padding:clamp(18px,2vw,27px)!important;background:linear-gradient(155deg,rgba(255,255,255,.98),rgba(249,251,255,.96))!important}
+.results{padding:clamp(17px,2vw,25px)!important;background:linear-gradient(155deg,#fff 0%,#fbfcff 100%)!important}
+.section-heading-row .section-title,.section-title{color:#1a2a49!important;font-size:19px!important;font-weight:900!important;letter-spacing:-.55px!important}
+.field>label{color:#273754!important;font-size:13px!important;font-weight:850!important}
+input,select.unit-select,.unit-select{border-color:#d9e1ef!important;border-radius:12px!important;background:#f8faff!important;transition:border-color .18s,box-shadow .18s,background .18s!important}
+input:focus,select:focus,.unit-select:focus{border-color:#7898ee!important;background:#fff!important;box-shadow:0 0 0 4px rgba(77,116,222,.11)!important}
+.primary{border-radius:13px!important;min-height:49px!important;background:linear-gradient(105deg,#25458e,#4776e8)!important;box-shadow:0 9px 20px rgba(45,83,176,.2)!important}
+.primary:hover{box-shadow:0 13px 26px rgba(45,83,176,.27)!important;transform:translateY(-1px)}
+.hero-box{border-radius:18px!important;background:linear-gradient(135deg,#111d3b,#294b89)!important;box-shadow:0 12px 28px rgba(22,44,88,.16)!important}
+.hero-box.real{background:linear-gradient(135deg,#126b70,#178b83)!important}
+.stat{border-radius:15px!important;border-color:#e3e9f3!important;background:linear-gradient(145deg,#fff,#f8faff)!important}
+.chart-card{border-radius:18px!important;border-color:#e3e9f3!important;background:linear-gradient(145deg,#fff,#fcfdff)!important}
+.faq-section{margin-top:48px!important}
+.faq-item{border-radius:17px!important;border-color:#e1e7f1!important;box-shadow:0 8px 24px rgba(26,45,82,.045)!important}
+.seo-tool-grid{gap:15px!important}
+.seo-tool-card{border-radius:17px!important;padding:22px!important;transition:transform .2s,box-shadow .2s,border-color .2s!important}
+.seo-tool-card:hover{transform:translateY(-3px);border-color:#c8d6f1!important;box-shadow:0 15px 30px rgba(32,57,105,.09)!important}
+.site-copyright{max-width:1320px!important;color:#7b879e!important;border-color:rgba(123,143,178,.2)!important}
+@media(max-width:1050px){
+  .homepage-hero{grid-template-columns:minmax(0,1fr) minmax(300px,.82fr);gap:24px;padding:42px}
+  .homepage-hero h1{font-size:clamp(40px,5.4vw,58px);letter-spacing:-2.8px}
+  #toolSwitcher{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+  #toolSwitcher .financial-freedom-nav{grid-column:span 2!important}
+}
+@media(max-width:760px){
+  .wrap{padding:15px 13px 44px!important}
+  .homepage-hero{grid-template-columns:1fr;gap:10px;min-height:0;margin-bottom:22px;padding:30px 23px 24px;border-radius:25px}
+  .homepage-hero-eyebrow{font-size:9px;letter-spacing:1.35px;margin-bottom:17px}
+  .homepage-hero h1{font-size:clamp(39px,10vw,54px);letter-spacing:-2.3px;line-height:1.01}
+  .homepage-hero p{font-size:14px;line-height:1.65}
+  .homepage-hero-actions{gap:13px;margin:22px 0 19px;align-items:flex-start;flex-direction:column}
+  .homepage-hero-primary{min-height:50px;width:100%;justify-content:space-between}
+  .homepage-hero-secondary{font-size:12px}
+  .homepage-hero-proof{gap:9px;font-size:9px}
+  .homepage-hero-proof strong{font-size:12px}
+  .homepage-hero-visual{min-height:250px;margin:2px 0 0}
+  .hero-visual-orb-one{width:205px;height:205px;right:15%;top:4%}
+  .hero-visual-orb-two{width:105px;height:105px;left:2%;bottom:10%}
+  .hero-visual-center{min-height:190px;width:min(270px,76%);gap:10px;border-radius:24px}
+  .hero-visual-monogram{width:56px;height:56px;border-radius:18px;font-size:24px}
+  .hero-visual-center-copy strong{font-size:19px}
+  .hero-float-card{padding:9px 11px;gap:8px}
+  .hero-float-card-a{left:-1%;top:10%}
+  .hero-float-card-b{right:-1%;bottom:12%}
+  .hero-float-icon{width:29px;height:29px}
+  .hero-float-card b{font-size:10px}
+  .hero-float-card small{font-size:8px}
+  .hero-visual-topline{font-size:8px}
+  .hero-visual-bottom{font-size:7px;gap:7px}
+  #toolSwitcher{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:7px!important;padding:7px!important;border-radius:16px!important}
+  #toolSwitcher .tool-tab{min-height:58px!important;padding:8px 6px!important;font-size:11px!important;border-radius:11px!important}
+  #toolSwitcher .financial-freedom-nav{grid-column:span 2!important;min-height:54px!important}
+  .articles-entry{margin:0 auto 17px!important}
+  .articles-entry a{width:100%!important;justify-content:center!important}
+  .tool-view>.grid{gap:13px!important}
+  .inputs,.results{padding:15px!important;border-radius:18px!important}
+  .section-heading-row .section-title,.section-title{font-size:17px!important}
+  .hero{gap:9px!important}
+  .hero-box{padding:14px!important}
+  .big{font-size:clamp(22px,6vw,30px)!important}
+  .stat{padding:12px!important}
+  .stat .value{font-size:17px!important}
+  .chart-card{padding:11px!important}
+  canvas{height:230px!important}
+  .faq-section{margin-top:34px!important}
+  .seo-tool-card{padding:17px!important}
+}
+@media(max-width:380px){
+  .wrap{padding-left:10px!important;padding-right:10px!important}
+  .homepage-hero{padding:25px 17px 20px}
+  .homepage-hero h1{font-size:37px}
+  .homepage-hero-proof{gap:7px}
+  .homepage-hero-proof i{display:none}
+  .homepage-hero-visual{min-height:225px}
+  #toolSwitcher .tool-tab{font-size:10px!important}
+}
+@media(hover:hover) and (pointer:fine){
+  .inputs,.results{transition:box-shadow .22s,border-color .22s,transform .22s}
+  .inputs:hover,.results:hover{border-color:rgba(164,185,224,.8)!important;box-shadow:0 18px 42px rgba(29,48,82,.085),inset 0 1px 0 #fff!important}
+}
+@media(prefers-reduced-motion:reduce){
+  .hero-visual-orb-one,.hero-visual-orb-two,.hero-float-card{animation:none!important}
+  .homepage-hero-primary,.tool-tab,.seo-tool-card{transition:none!important}
+}
+
 </style>
 
 <script>
@@ -2550,10 +2754,36 @@ html.currency-onboarding-active body{overflow:hidden}
 </div>
 <div class="wrap">
   
-  <header>
-    <div class="eyebrow">ALL IN ONE</div>
-    <h1>Free Investment, Salary &amp; Financial Planning Calculators</h1>
-    <p>Plan with free SIP, SWP, FIRE, loan EMI, rent vs buy and in-hand salary calculators. Estimate investment growth, retirement targets, debt savings, housing trade-offs and monthly take-home pay.</p>
+  <header class="homepage-hero">
+    <div class="homepage-hero-copy">
+      <div class="homepage-hero-eyebrow"><span class="hero-eyebrow-dot"></span> CALCULATE INVESTMENTS <span class="hero-eyebrow-divider">/</span> YOUR FINANCIAL WORKSPACE</div>
+      <h1>Make your next money move <span>with clarity.</span></h1>
+      <p>One place to plan investments, map your path to financial independence, compare big decisions and understand what you really take home.</p>
+      <div class="homepage-hero-actions">
+        <a class="homepage-hero-primary" href="#toolSwitcher">Explore the calculators <span aria-hidden="true">↗</span></a>
+        <a class="homepage-hero-secondary" href="/financial-freedom/">Discover your Financial Freedom Score <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="homepage-hero-proof" aria-label="Platform highlights">
+        <span><strong>06</strong> practical calculators</span>
+        <i aria-hidden="true"></i>
+        <span><strong>08</strong> currency options</span>
+        <i aria-hidden="true"></i>
+        <span>Free to explore</span>
+      </div>
+    </div>
+    <div class="homepage-hero-visual" aria-hidden="true">
+      <div class="hero-visual-orb hero-visual-orb-one"></div>
+      <div class="hero-visual-orb hero-visual-orb-two"></div>
+      <div class="hero-visual-grid"></div>
+      <div class="hero-visual-topline"><span>YOUR FINANCIAL TOOLKIT</span><span>01 <b>/</b> 06</span></div>
+      <div class="hero-visual-center">
+        <div class="hero-visual-monogram">CI<span>.</span></div>
+        <div class="hero-visual-center-copy"><span>THINK LONG TERM</span><strong>Build a plan<br>that moves with you.</strong></div>
+      </div>
+      <div class="hero-float-card hero-float-card-a"><span class="hero-float-icon">↗</span><span><b>Invest</b><small>Grow with intention</small></span></div>
+      <div class="hero-float-card hero-float-card-b"><span class="hero-float-icon">◎</span><span><b>Plan</b><small>Know your next step</small></span></div>
+      <div class="hero-visual-bottom"><span>INVESTMENTS</span><i></i><span>RETIREMENT</span><i></i><span>EVERYDAY MONEY</span></div>
+    </div>
   </header>
 
   
