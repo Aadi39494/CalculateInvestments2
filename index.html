@@ -3672,6 +3672,37 @@ html.currency-onboarding-active body{overflow:hidden}
 }
 </style>
 
+<style id="ci-mini-finance-loop-visible-fix">
+/* Currency chooser only: bring the compact animated finance vignette into the clear right-side space. */
+#launchIntro.launch-intro.is-chooser .mini-finance-loop{
+  display:block!important;visibility:visible!important;opacity:1!important;
+  position:absolute!important;z-index:8!important;
+  right:3.5%!important;top:57%!important;bottom:auto!important;left:auto!important;
+  width:252px!important;height:142px!important;
+  pointer-events:none!important;overflow:visible!important;
+}
+#launchIntro.launch-intro.is-chooser .mini-loop-aura{
+  opacity:1!important;
+  background:radial-gradient(ellipse,rgba(73,171,185,.28),rgba(108,143,226,.15) 48%,transparent 74%)!important;
+}
+#launchIntro.launch-intro.is-chooser .mini-loop-orbit{
+  border-color:rgba(63,116,177,.42)!important;
+  box-shadow:0 0 24px rgba(77,145,194,.2),inset 0 0 16px rgba(255,255,255,.55)!important;
+}
+#launchIntro.launch-intro.is-chooser .mini-loop-ring{
+  box-shadow:0 12px 28px rgba(43,88,145,.2),0 0 28px rgba(76,174,177,.25)!important;
+}
+#launchIntro.launch-intro.is-chooser .mini-loop-bars i{
+  background:linear-gradient(180deg,rgba(63,117,211,.82),rgba(65,183,153,.42))!important;
+  box-shadow:0 0 16px rgba(69,140,194,.2)!important;
+}
+#launchIntro.launch-intro.is-chooser .mini-loop-coin{
+  box-shadow:0 8px 18px rgba(42,78,126,.2),inset 0 1px 2px #fff!important;
+}
+@media(max-width:760px){
+  #launchIntro.launch-intro.is-chooser .mini-finance-loop{display:none!important}
+}
+</style>
 </head>
 <body>
 <div class="launch-intro is-chooser" id="launchIntro" aria-hidden="true">
