@@ -1498,6 +1498,96 @@
 @media(max-width:480px){
   .currency-choice-button .currency-flag{flex-basis:22px!important;width:22px!important;height:22px!important;font-size:17px!important}
 }
+
+/* Immersive chooser finish: remove the floating card/panel, retain the full scene. */
+.launch-intro.is-chooser{
+  background:transparent!important;
+  -webkit-backdrop-filter:none!important;
+  backdrop-filter:none!important;
+}
+.launch-intro.is-chooser .currency-onboarding{
+  padding:clamp(18px,3.2vw,44px);
+  background:transparent!important;
+}
+.launch-intro.is-chooser .onboarding-card-v3{
+  width:min(940px,100%);
+  max-height:calc(100dvh - 40px);
+  overflow:visible;
+  padding:clamp(22px,3.6vw,44px) clamp(18px,4vw,46px);
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+  -webkit-backdrop-filter:none!important;
+  backdrop-filter:none!important;
+}
+.launch-intro.is-chooser .onboarding-card-v3::before{display:none!important}
+.launch-intro.is-chooser .onboarding-v3-logo{margin-bottom:clamp(14px,2vw,22px)}
+.launch-intro.is-chooser .onboarding-card-v3 .onboarding-logo{
+  width:min(190px,42vw);
+  max-height:68px;
+  background:#fff!important;
+  border-radius:2px;
+  box-shadow:0 2px 12px rgba(25,45,75,.08);
+}
+.launch-intro.is-chooser .onboarding-v3-heading{margin:0 auto clamp(20px,2.6vw,30px)}
+.launch-intro.is-chooser .onboarding-card-v3 h2{
+  color:#17243a;
+  text-shadow:0 2px 14px rgba(255,255,255,.52);
+}
+.launch-intro.is-chooser .onboarding-v3-heading p{
+  color:#53647b;
+  text-shadow:0 1px 8px rgba(255,255,255,.78);
+}
+.launch-intro.is-chooser .onboarding-card-v3 .currency-choice-grid{
+  max-width:850px;
+  margin:0 auto;
+  gap:10px;
+}
+.launch-intro.is-chooser .onboarding-card-v3 .currency-choice-button{
+  min-height:70px;
+  background:rgba(255,255,255,.94)!important;
+  border:1px solid rgba(255,255,255,.96)!important;
+  box-shadow:0 7px 22px rgba(36,66,105,.10),inset 0 1px 0 #fff!important;
+  -webkit-backdrop-filter:blur(10px);
+  backdrop-filter:blur(10px);
+}
+.launch-intro.is-chooser .onboarding-card-v3 .currency-choice-button:hover{
+  background:#fff!important;
+  box-shadow:0 12px 28px rgba(36,66,105,.15),0 0 0 2px rgba(72,125,196,.12)!important;
+}
+.launch-intro.is-chooser .currency-orbit-layer{overflow:visible}
+.launch-intro.is-chooser .currency-orbit-layer .currency-orbit,
+.launch-intro.is-chooser .currency-orbit-layer .floating-cash,
+.launch-intro.is-chooser .finance-coins>g{touch-action:none;user-select:none;-webkit-user-select:none}
+@media(max-width:760px){
+  .launch-intro.is-chooser .currency-onboarding{padding:12px;overflow-y:auto}
+  .launch-intro.is-chooser .onboarding-card-v3{
+    width:min(600px,100%);
+    max-height:none;
+    padding:18px 10px 20px;
+  }
+  .launch-intro.is-chooser .onboarding-v3-logo{margin-bottom:13px}
+  .launch-intro.is-chooser .onboarding-card-v3 .onboarding-logo{width:min(150px,40vw);max-height:54px}
+  .launch-intro.is-chooser .onboarding-v3-heading{margin-bottom:18px}
+  .launch-intro.is-chooser .onboarding-card-v3 h2{font-size:clamp(29px,7.4vw,39px);letter-spacing:-1.5px}
+  .launch-intro.is-chooser .onboarding-v3-heading p{font-size:12px}
+  .launch-intro.is-chooser .onboarding-card-v3 .currency-choice-grid{gap:8px}
+  .launch-intro.is-chooser .onboarding-card-v3 .currency-choice-button{min-height:58px;padding:8px 9px;gap:8px}
+  .launch-intro.is-chooser .onboarding-card-v3 .currency-v2-symbol{width:32px;height:32px;flex-basis:32px;font-size:17px}
+}
+@media(max-width:380px){
+  .launch-intro.is-chooser .onboarding-card-v3{padding-left:5px;padding-right:5px}
+  .launch-intro.is-chooser .onboarding-card-v3 .currency-choice-button{min-height:54px;padding:7px 6px;gap:6px}
+  .launch-intro.is-chooser .onboarding-card-v3 .currency-v2-symbol{width:28px;height:28px;flex-basis:28px;font-size:15px}
+  .launch-intro.is-chooser .onboarding-card-v3 .currency-copy strong{font-size:11px}
+  .launch-intro.is-chooser .onboarding-card-v3 .currency-copy strong small{font-size:8px}
+}
+@media(prefers-reduced-motion:reduce){
+  .launch-intro.is-chooser .currency-orbit-layer .currency-orbit,
+  .launch-intro.is-chooser .currency-orbit-layer .floating-cash{animation:none!important}
+}
+
 </style>
 <style>
 .route-seo-content{max-width:1180px;margin:24px auto 0;padding:22px 24px;background:#fff;border:1px solid #e6ebf2;border-radius:18px;box-shadow:0 8px 28px rgba(15,23,42,.045)}
@@ -5546,46 +5636,59 @@ document.addEventListener('click', function(event){
 });
 
 
-// Allow the decorative currency, cash and coin elements to be repositioned
-// with a mouse, stylus or finger without affecting currency selection buttons.
+// Draggable finance-scene accents. Pointer Events support mouse, stylus and touch.
+// Positions are stored per browser so moved items stay where the user leaves them.
 (function enableCurrencySceneDragging(){
   const scene=document.getElementById('launchIntro');
-  if(!scene) return;
+  const layer=scene&&scene.querySelector('.currency-orbit-layer');
+  if(!scene||!layer) return;
+  const storageKey='calculateInvestments.currencyScenePositions.v1';
+  let saved={};
+  try{saved=JSON.parse(localStorage.getItem(storageKey)||'{}')||{};}catch(error){saved={};}
   const items=scene.querySelectorAll('.currency-orbit-layer .currency-orbit, .currency-orbit-layer .floating-cash, .finance-coins > g');
-  items.forEach(function(item){
-    let pointerId=null,startX=0,startY=0,startLeft=0,startTop=0,sceneRect=null;
-    item.addEventListener('pointerdown',function(event){
-      if(event.button!==undefined && event.button!==0) return;
-      pointerId=event.pointerId;startX=event.clientX;startY=event.clientY;
-      const rect=item.getBoundingClientRect();
-      const parentRect=item.parentElement.getBoundingClientRect();
-      sceneRect=parentRect;
-      startLeft=rect.left-parentRect.left;startTop=rect.top-parentRect.top;
-      item.classList.add('is-dragging');
+  function itemKey(item,index){return item.classList.contains('currency-orbit')?'orbit-'+Array.from(item.classList).find(c=>c.indexOf('orbit-')===0):item.classList.contains('floating-cash')?'cash-'+Array.from(item.classList).find(c=>c.indexOf('cash-')===0):'coin-'+index;}
+  function persist(){try{localStorage.setItem(storageKey,JSON.stringify(saved));}catch(error){}}
+  items.forEach(function(item,index){
+    const key=itemKey(item,index),coin=item.matches('.finance-coins > g');
+    const stored=saved[key];
+    if(stored&&Number.isFinite(stored.x)&&Number.isFinite(stored.y)){
+      if(coin){item.style.translate=stored.x+'px '+stored.y+'px';}
+      else{item.style.left=stored.x+'px';item.style.top=stored.y+'px';item.style.right='auto';item.style.bottom='auto';item.style.translate='none';}
       item.style.animation='none';
+    }
+    let pointerId=null,startX=0,startY=0,startLeft=0,startTop=0,baseX=0,baseY=0;
+    item.addEventListener('pointerdown',function(event){
+      if(event.button!==undefined&&event.button!==0)return;
+      pointerId=event.pointerId;startX=event.clientX;startY=event.clientY;
+      const rect=item.getBoundingClientRect(),layerRect=layer.getBoundingClientRect();
+      if(coin){
+        baseX=stored&&Number.isFinite(stored.x)?stored.x:0;
+        baseY=stored&&Number.isFinite(stored.y)?stored.y:0;
+      }else{
+        startLeft=rect.left-layerRect.left;startTop=rect.top-layerRect.top;
+      }
+      item.classList.add('is-dragging');item.style.animation='none';
       const coinLayer=item.closest('.finance-coins');if(coinLayer)coinLayer.style.animation='none';
-      if(item.setPointerCapture) item.setPointerCapture(pointerId);
+      if(item.setPointerCapture)item.setPointerCapture(pointerId);
       event.preventDefault();
     });
     item.addEventListener('pointermove',function(event){
-      if(pointerId===null||event.pointerId!==pointerId) return;
-      const rect=item.getBoundingClientRect();
+      if(pointerId===null||event.pointerId!==pointerId)return;
       const dx=event.clientX-startX,dy=event.clientY-startY;
-      const maxLeft=Math.max(8,sceneRect.width-rect.width-8);
-      const maxTop=Math.max(8,sceneRect.height-rect.height-8);
-      const left=Math.max(8,Math.min(maxLeft,startLeft+dx));
-      const top=Math.max(8,Math.min(maxTop,startTop+dy));
-      if(item.matches('.finance-coins > g')){
-        item.style.translate=(left-startLeft)+'px '+(top-startTop)+'px';
+      if(coin){
+        const x=baseX+dx,y=baseY+dy;
+        item.style.translate=x+'px '+y+'px';saved[key]={x,y};
       }else{
-        item.style.left=left+'px';item.style.top=top+'px';
-        item.style.right='auto';item.style.bottom='auto';
-        item.style.translate='none';
+        const layerRect=layer.getBoundingClientRect(),rect=item.getBoundingClientRect();
+        const maxLeft=Math.max(8,layerRect.width-rect.width-8),maxTop=Math.max(8,layerRect.height-rect.height-8);
+        const x=Math.max(8,Math.min(maxLeft,startLeft+dx)),y=Math.max(8,Math.min(maxTop,startTop+dy));
+        item.style.left=x+'px';item.style.top=y+'px';item.style.right='auto';item.style.bottom='auto';item.style.translate='none';
+        saved[key]={x,y};
       }
     });
     function finish(event){
-      if(pointerId===null||(event&&event.pointerId!==pointerId)) return;
-      pointerId=null;item.classList.remove('is-dragging');
+      if(pointerId===null||(event&&event.pointerId!==pointerId))return;
+      pointerId=null;item.classList.remove('is-dragging');persist();
     }
     item.addEventListener('pointerup',finish);
     item.addEventListener('pointercancel',finish);
