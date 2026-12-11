@@ -3254,6 +3254,120 @@ html.currency-onboarding-active body{overflow:hidden}
 }
 
 </style>
+
+<style id="ci-currency-chooser-animation-upgrade">
+/* Currency chooser only: remove the old caption and amplify the finance motion. */
+#launchIntro.launch-intro.is-chooser .onboarding-v3-logo::after{
+  content:none!important;display:none!important;
+}
+#launchIntro.launch-intro.is-chooser .currency-finance-motion{
+  background:
+    radial-gradient(ellipse at 72% 43%,rgba(83,137,255,.15),transparent 32%),
+    radial-gradient(ellipse at 62% 72%,rgba(72,218,177,.12),transparent 34%),
+    radial-gradient(ellipse at 88% 18%,rgba(171,124,255,.12),transparent 28%);
+  animation:ciFinanceAtmosphere 15s ease-in-out infinite alternate;
+}
+#launchIntro.launch-intro.is-chooser .finance-motion-svg{
+  overflow:visible!important;
+}
+#launchIntro.launch-intro.is-chooser .finance-chart-line{
+  stroke-width:5;
+  stroke-dasharray:4 15;
+  filter:drop-shadow(0 0 7px rgba(61,155,206,.5));
+  animation:financeChartFlow 4.8s linear infinite;
+}
+#launchIntro.launch-intro.is-chooser .finance-chart-glow{
+  opacity:.25;
+  stroke-width:25;
+  stroke-dasharray:28 18;
+  animation:financeChartFlow 7s linear infinite;
+}
+#launchIntro.launch-intro.is-chooser .finance-bars{
+  filter:drop-shadow(0 0 9px rgba(76,153,196,.17));
+  animation:ciFinanceBarsPulse 3.6s ease-in-out infinite alternate;
+}
+#launchIntro.launch-intro.is-chooser .finance-coins>g{
+  filter:drop-shadow(0 9px 15px rgba(52,99,159,.2));
+}
+#launchIntro.launch-intro.is-chooser .finance-sparkles circle{
+  filter:drop-shadow(0 0 8px rgba(77,184,220,.8));
+  transform-box:fill-box;transform-origin:center;
+  animation:financeSparkle 1.7s ease-in-out infinite alternate;
+}
+#launchIntro.launch-intro.is-chooser .finance-sparkles circle:nth-child(2n){animation-delay:-.8s}
+#launchIntro.launch-intro.is-chooser .finance-sparkles circle:nth-child(3n){animation-delay:-1.2s}
+#launchIntro.launch-intro.is-chooser .finance-quantum-ring{
+  fill:none;stroke:url(#financeLineGradient);stroke-width:2.2;
+  stroke-dasharray:5 15;opacity:.38;
+  transform-box:fill-box;transform-origin:center;
+  filter:drop-shadow(0 0 5px rgba(86,147,214,.32));
+}
+#launchIntro.launch-intro.is-chooser .finance-quantum-ring.ring-a{animation:ciRingSpin 24s linear infinite}
+#launchIntro.launch-intro.is-chooser .finance-quantum-ring.ring-b{stroke-dasharray:2 12;opacity:.24;animation:ciRingSpin 34s linear infinite reverse}
+#launchIntro.launch-intro.is-chooser .finance-quantum-ring.ring-c{stroke-dasharray:18 22;opacity:.2;animation:ciRingSpin 42s linear infinite}
+#launchIntro.launch-intro.is-chooser .finance-quantum-token{
+  fill:rgba(255,255,255,.84);stroke:rgba(69,127,190,.65);stroke-width:2;
+  filter:drop-shadow(0 8px 12px rgba(43,84,143,.18));
+  transform-box:fill-box;transform-origin:center;
+}
+#launchIntro.launch-intro.is-chooser .finance-quantum-token circle:nth-child(2){fill:none;stroke:rgba(93,155,212,.55);stroke-width:1.5}
+#launchIntro.launch-intro.is-chooser .finance-quantum-token text{
+  fill:#3568b7;stroke:none;font:700 23px system-ui,sans-serif;
+}
+#launchIntro.launch-intro.is-chooser .token-a{animation:ciTokenFloatA 8s ease-in-out infinite}
+#launchIntro.launch-intro.is-chooser .token-b{animation:ciTokenFloatB 9s ease-in-out infinite}
+#launchIntro.launch-intro.is-chooser .token-c{animation:ciTokenFloatC 7.5s ease-in-out infinite}
+#launchIntro.launch-intro.is-chooser .token-d{animation:ciTokenFloatD 10s ease-in-out infinite}
+#launchIntro.launch-intro.is-chooser .finance-energy-trail{
+  fill:none;stroke:url(#financeLineGradient);stroke-width:3;stroke-linecap:round;
+  stroke-dasharray:3 16;opacity:.48;filter:drop-shadow(0 0 7px rgba(64,166,190,.38));
+  animation:financeChartFlow 5.5s linear infinite;
+}
+#launchIntro.launch-intro.is-chooser .finance-energy-trail.trail-two{opacity:.28;animation-duration:8s;animation-direction:reverse}
+#launchIntro.launch-intro.is-chooser .currency-orbit{
+  border-color:rgba(255,255,255,.86);
+  box-shadow:0 10px 32px rgba(49,91,153,.13),0 0 22px rgba(100,160,230,.12),inset 0 1px 0 #fff;
+  animation-duration:7s;
+}
+#launchIntro.launch-intro.is-chooser .floating-cash{
+  filter:drop-shadow(0 12px 18px rgba(42,104,145,.2));
+  animation-duration:8s;
+}
+#launchIntro.launch-intro.is-chooser .onboarding-card-v3{z-index:2!important}
+@keyframes ciFinanceAtmosphere{
+  0%{filter:hue-rotate(-8deg) saturate(1);background-position:0% 50%}
+  100%{filter:hue-rotate(12deg) saturate(1.35);background-position:100% 50%}
+}
+@keyframes ciFinanceBarsPulse{0%{opacity:.45;transform:scaleY(.78)}100%{opacity:1;transform:scaleY(1)}}
+@keyframes ciRingSpin{from{rotate:0deg}to{rotate:360deg}}
+@keyframes ciTokenFloatA{0%,100%{transform:translate(0,0) rotate(-8deg)}50%{transform:translate(24px,-28px) rotate(12deg)}}
+@keyframes ciTokenFloatB{0%,100%{transform:translate(0,0) rotate(10deg)}50%{transform:translate(-28px,20px) rotate(-12deg)}}
+@keyframes ciTokenFloatC{0%,100%{transform:translate(0,0) rotate(-5deg)}50%{transform:translate(16px,24px) rotate(14deg)}}
+@keyframes ciTokenFloatD{0%,100%{transform:translate(0,0) rotate(7deg)}50%{transform:translate(-20px,-25px) rotate(-10deg)}}
+@media(max-width:760px){
+ #launchIntro.launch-intro.is-chooser .finance-motion-svg{
+   display:block!important;opacity:.82!important;
+   width:145%!important;height:125%!important;left:-22%!important;top:-10%!important;
+ }
+ #launchIntro.launch-intro.is-chooser .currency-orbit-layer{display:block!important}
+ #launchIntro.launch-intro.is-chooser .finance-quantum-ring{stroke-width:3;opacity:.25}
+ #launchIntro.launch-intro.is-chooser .finance-quantum-token{opacity:.7}
+ #launchIntro.launch-intro.is-chooser .finance-energy-trail{opacity:.3}
+ #launchIntro.launch-intro.is-chooser .currency-orbit{animation-duration:9s}
+}
+@media(prefers-reduced-motion:reduce){
+ #launchIntro.launch-intro.is-chooser .currency-finance-motion,
+ #launchIntro.launch-intro.is-chooser .finance-chart-line,
+ #launchIntro.launch-intro.is-chooser .finance-chart-glow,
+ #launchIntro.launch-intro.is-chooser .finance-bars,
+ #launchIntro.launch-intro.is-chooser .finance-sparkles circle,
+ #launchIntro.launch-intro.is-chooser .finance-quantum-ring,
+ #launchIntro.launch-intro.is-chooser .finance-quantum-token,
+ #launchIntro.launch-intro.is-chooser .finance-energy-trail,
+ #launchIntro.launch-intro.is-chooser .currency-orbit,
+ #launchIntro.launch-intro.is-chooser .floating-cash{animation:none!important}
+}
+</style>
 </head>
 <body>
 <div class="launch-intro is-chooser" id="launchIntro" aria-hidden="true">
@@ -3288,6 +3402,17 @@ html.currency-onboarding-active body{overflow:hidden}
       </g>
       <g class="finance-data-points" fill="#6ba9b4" opacity=".7">
         <circle cx="285" cy="535" r="7"/><circle cx="560" cy="450" r="7"/><circle cx="865" cy="355" r="7"/><circle cx="1150" cy="270" r="7"/>
+      </g>
+      <g class="finance-quantum-orbits" aria-hidden="true">
+        <ellipse class="finance-quantum-ring ring-a" cx="1030" cy="445" rx="270" ry="118"/>
+        <ellipse class="finance-quantum-ring ring-b" cx="1030" cy="445" rx="218" ry="164"/>
+        <ellipse class="finance-quantum-ring ring-c" cx="1030" cy="445" rx="315" ry="82"/>
+        <g class="finance-quantum-token token-a"><circle r="30"/><circle r="23"/><text y="9" text-anchor="middle">₹</text></g>
+        <g class="finance-quantum-token token-b"><circle r="27"/><circle r="20"/><text y="8" text-anchor="middle">$</text></g>
+        <g class="finance-quantum-token token-c"><circle r="25"/><circle r="18"/><text y="8" text-anchor="middle">€</text></g>
+        <g class="finance-quantum-token token-d"><circle r="29"/><circle r="21"/><text y="9" text-anchor="middle">£</text></g>
+        <path class="finance-energy-trail" d="M730 540 C835 390 920 590 1030 445 S1240 300 1360 390"/>
+        <path class="finance-energy-trail trail-two" d="M760 300 C900 210 1050 340 1190 250 S1320 180 1430 220"/>
       </g>
     </svg>
 
