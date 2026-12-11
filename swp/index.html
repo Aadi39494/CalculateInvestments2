@@ -6,7 +6,15 @@
   var routes = {"investment-calculator":"sip","swp-calculator":"swp","fire-calculator":"fire","loan-emi-calculator":"emi","rent-vs-buy-calculator":"rentbuy","in-hand-salary-calculator":"salary","sip":"sip","swp":"swp","fire":"fire","emi":"emi","rent-vs-buy":"rentbuy","salary":"salary","":"sip"};
   var path = window.location.pathname.replace(/\/+$/, '').split('/').pop();
   var tool = routes[path] || '';
-  if (tool) { try { sessionStorage.setItem('calculateInvestments.activeTool', tool); } catch (e) {} }
+  // Preserve first-visit onboarding: only remember the route when a currency
+  // has already been chosen on this browser. Incognito/new visitors must see
+  // the original currency welcome and logo loading sequence.
+  var hasChosenCurrency = false;
+  try {
+    var savedCurrency = (localStorage.getItem('calculateInvestments.siteCurrency.v3') || '').toUpperCase();
+    hasChosenCurrency = ['INR','USD','EUR','RUB','JPY','GBP','CAD','AUD'].indexOf(savedCurrency) !== -1;
+  } catch (e) {}
+  if (tool && hasChosenCurrency) { try { sessionStorage.setItem('calculateInvestments.activeTool', tool); } catch (e) {} }
 })();
 </script>
 
