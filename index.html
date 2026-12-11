@@ -5662,8 +5662,8 @@ document.addEventListener('click', function(event){
       pointerId=event.pointerId;startX=event.clientX;startY=event.clientY;
       const rect=item.getBoundingClientRect(),layerRect=layer.getBoundingClientRect();
       if(coin){
-        baseX=stored&&Number.isFinite(stored.x)?stored.x:0;
-        baseY=stored&&Number.isFinite(stored.y)?stored.y:0;
+        baseX=saved[key]&&Number.isFinite(saved[key].x)?saved[key].x:0;
+        baseY=saved[key]&&Number.isFinite(saved[key].y)?saved[key].y:0;
       }else{
         startLeft=rect.left-layerRect.left;startTop=rect.top-layerRect.top;
       }
