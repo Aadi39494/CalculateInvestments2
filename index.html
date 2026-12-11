@@ -1901,6 +1901,15 @@
  .launch-intro.is-chooser .onboarding-card-v3{background:linear-gradient(135deg,rgba(255,255,255,.86),rgba(247,251,255,.82));-webkit-backdrop-filter:blur(20px) saturate(1.2);backdrop-filter:blur(20px) saturate(1.2)}
 }
 @media(prefers-reduced-transparency:reduce){.launch-intro.is-chooser .onboarding-card-v3{background:rgba(255,255,255,.96);-webkit-backdrop-filter:none;backdrop-filter:none}}
+
+/* Keep the glass treatment consistent on narrow screens too */
+@media(max-width:760px){
+ .launch-intro.is-chooser .onboarding-card-v3{
+  background:linear-gradient(135deg,rgba(255,255,255,.40),rgba(242,248,255,.31) 52%,rgba(225,246,239,.34));
+  -webkit-backdrop-filter:blur(22px) saturate(1.42);backdrop-filter:blur(22px) saturate(1.42);
+ }
+ .launch-intro.is-chooser .onboarding-card-v3 .onboarding-logo{background:#fff}
+}
 </style>
 
 <script>
@@ -5554,6 +5563,7 @@ document.addEventListener('click', function(event){
       startLeft=rect.left-parentRect.left;startTop=rect.top-parentRect.top;
       item.classList.add('is-dragging');
       item.style.animation='none';
+      const coinLayer=item.closest('.finance-coins');if(coinLayer)coinLayer.style.animation='none';
       if(item.setPointerCapture) item.setPointerCapture(pointerId);
       event.preventDefault();
     });
