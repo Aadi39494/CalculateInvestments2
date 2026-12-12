@@ -3999,6 +3999,73 @@ html.currency-onboarding-active body{overflow:hidden}
   #launchIntro.launch-intro.is-chooser .ci-new-finance-scene{display:none!important}
 }
 
+
+/* Screenshot-led correction: original animation centered above the currency grid;
+   two new scenes separated to the right; heading given real top breathing room. */
+@media(min-width:1501px){
+  #launchIntro.launch-intro.is-chooser .onboarding-v3-heading{
+    position:relative!important;top:20px!important;
+    overflow:visible!important;padding-top:10px!important;
+  }
+  #launchIntro.launch-intro.is-chooser .onboarding-card-v3 h2{
+    line-height:1.12!important;padding-top:.12em!important;padding-bottom:.18em!important;
+    overflow:visible!important;
+  }
+  #launchIntro.launch-intro.is-chooser .mini-finance-loop.laptop-loop-one{
+    top:25%!important;right:31%!important;bottom:auto!important;left:auto!important;
+    width:clamp(330px,19vw,370px)!important;height:clamp(190px,11vw,215px)!important;
+    z-index:3!important;
+  }
+  #launchIntro.launch-intro.is-chooser .ci-scene-wallet{
+    top:62%!important;right:15%!important;width:280px!important;height:216px!important;
+    z-index:3!important;
+  }
+  #launchIntro.launch-intro.is-chooser .ci-scene-compound{
+    top:34%!important;right:1%!important;width:250px!important;height:219px!important;
+    z-index:3!important;
+  }
+}
+@media(min-width:1201px) and (max-width:1500px){
+  #launchIntro.launch-intro.is-chooser .onboarding-v3-heading{
+    position:relative!important;top:14px!important;padding-top:8px!important;overflow:visible!important;
+  }
+  #launchIntro.launch-intro.is-chooser .onboarding-card-v3 h2{
+    line-height:1.1!important;padding-top:.12em!important;padding-bottom:.18em!important;overflow:visible!important;
+  }
+  #launchIntro.launch-intro.is-chooser .mini-finance-loop.laptop-loop-one{
+    top:24%!important;right:27%!important;bottom:auto!important;left:auto!important;
+    width:clamp(260px,22vw,320px)!important;height:clamp(150px,13vw,185px)!important;z-index:3!important;
+  }
+  #launchIntro.launch-intro.is-chooser .ci-scene-wallet{
+    top:63%!important;right:14%!important;width:220px!important;height:170px!important;
+  }
+  #launchIntro.launch-intro.is-chooser .ci-scene-compound{
+    top:34%!important;right:0!important;width:205px!important;height:180px!important;
+  }
+}
+@media(min-width:761px) and (max-width:1200px){
+  #launchIntro.launch-intro.is-chooser .onboarding-v3-heading{
+    position:relative!important;top:10px!important;padding-top:6px!important;overflow:visible!important;
+  }
+  #launchIntro.launch-intro.is-chooser .onboarding-card-v3 h2{
+    line-height:1.1!important;padding-top:.1em!important;padding-bottom:.16em!important;overflow:visible!important;
+  }
+  #launchIntro.launch-intro.is-chooser .mini-finance-loop.laptop-loop-one{
+    top:22%!important;right:1%!important;bottom:auto!important;left:auto!important;
+    width:190px!important;height:112px!important;z-index:3!important;
+  }
+  #launchIntro.launch-intro.is-chooser .ci-scene-wallet{
+    top:64%!important;right:15%!important;width:166px!important;height:128px!important;
+  }
+  #launchIntro.launch-intro.is-chooser .ci-scene-compound{
+    top:43%!important;right:0!important;width:158px!important;height:138px!important;
+  }
+}
+@media(max-width:760px){
+  /* No desktop repositioning leaks into the established mobile composition. */
+  #launchIntro.launch-intro.is-chooser .onboarding-v3-heading{top:auto!important;transform:none!important}
+}
+
 </style>
 
 </head>
