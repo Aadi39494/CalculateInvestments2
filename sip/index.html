@@ -5517,5 +5517,154 @@ document.addEventListener('click', function(event){
 
 </script>
 <div class="site-copyright">Copyright &copy; 2026 Calculate Investments. All rights reserved.</div>
+<script id="ci-chooser-visual-repair-20261212">
+(function(){
+  function initChooserVisualRepair(){
+    const intro=document.getElementById("launchIntro");
+    const onboarding=document.getElementById("currencyOnboarding");
+    if(!intro||!onboarding||document.getElementById("ciChooserBrandFixed"))return;
+
+    const oldBrand=intro.querySelector(".onboarding-v3-logo");
+    const logo=intro.querySelector("#onboardingLogo");
+    if(logo){
+      const brand=document.createElement("div");
+      brand.id="ciChooserBrandFixed";
+      brand.setAttribute("aria-label","Calculate Investments");
+      brand.appendChild(logo);
+      document.body.appendChild(brand);
+      if(oldBrand)oldBrand.remove();
+    }
+
+    const css=document.createElement("style");
+    css.id="ciChooserVisualRepairStyles";
+    css.textContent=`
+      #launchIntro.launch-intro.is-chooser{
+        background:rgba(244,248,255,.12)!important;
+        isolation:isolate!important;
+      }
+      #launchIntro.launch-intro.is-chooser::before,
+      #launchIntro.launch-intro.is-chooser::after{
+        display:none!important;content:none!important;animation:none!important;
+      }
+      #currencyOnboarding{
+        z-index:2!important;
+        background:transparent!important;
+        isolation:isolate!important;
+      }
+      #ciChooserMovingBackground{
+        position:absolute!important;inset:0!important;z-index:0!important;
+        display:block!important;overflow:hidden!important;pointer-events:none!important;
+        opacity:1!important;contain:paint!important;
+      }
+      #ciChooserMovingBackground::before{
+        content:"";position:absolute;inset:-34%!important;display:block;
+        background:
+          radial-gradient(ellipse 38% 33% at 18% 30%,rgba(42,126,255,.52) 0%,rgba(42,126,255,0) 76%),
+          radial-gradient(ellipse 40% 35% at 82% 24%,rgba(28,204,174,.43) 0%,rgba(28,204,174,0) 74%),
+          radial-gradient(ellipse 42% 37% at 76% 82%,rgba(131,101,255,.37) 0%,rgba(131,101,255,0) 76%),
+          radial-gradient(ellipse 34% 32% at 20% 82%,rgba(62,174,221,.38) 0%,rgba(62,174,221,0) 76%),
+          linear-gradient(125deg,#edf4ff 0%,#f8fbff 46%,#eaf9f4 100%);
+        background-size:160% 160%,170% 170%,165% 165%,160% 160%,100% 100%;
+        background-position:0% 25%,100% 0%,100% 100%,0% 100%,50% 50%;
+        filter:blur(29px) saturate(1.65);
+        opacity:.96;will-change:transform,background-position;
+        animation:ciChooserCrazyBackdrop .86s linear infinite!important;
+      }
+      #ciChooserMovingBackground::after{
+        content:"";position:absolute;inset:-60% -25%;display:block;
+        background:linear-gradient(112deg,transparent 34%,rgba(255,255,255,.17) 44%,rgba(255,255,255,.06) 49%,transparent 59%);
+        opacity:.8;pointer-events:none;mix-blend-mode:screen;
+      }
+      @keyframes ciChooserCrazyBackdrop{
+        0%{transform:translate3d(-6%,3%,0) scale(1.04) rotate(-2deg);background-position:0% 25%,100% 0%,100% 100%,0% 100%,50% 50%}
+        22%{transform:translate3d(5%,-4%,0) scale(1.12) rotate(1.6deg);background-position:85% 100%,0% 75%,20% 0%,100% 25%,20% 80%}
+        48%{transform:translate3d(-4%,-5%,0) scale(1.08) rotate(-1.2deg);background-position:100% 0%,35% 100%,0% 40%,80% 0%,90% 15%}
+        74%{transform:translate3d(6%,4%,0) scale(1.15) rotate(2deg);background-position:20% 100%,100% 15%,85% 100%,10% 45%,5% 90%}
+        100%{transform:translate3d(-6%,3%,0) scale(1.04) rotate(-2deg);background-position:0% 25%,100% 0%,100% 100%,0% 100%,50% 50%}
+      }
+      #ciChooserBrandFixed{
+        position:fixed!important;top:2px!important;right:18px!important;left:auto!important;bottom:auto!important;
+        width:92px!important;height:auto!important;min-width:0!important;max-width:92px!important;
+        margin:0!important;padding:0!important;display:none;align-items:flex-start!important;
+        justify-content:flex-end!important;z-index:100000!important;pointer-events:none!important;
+        transform:none!important;background:transparent!important;border:0!important;box-shadow:none!important;
+      }
+      #ciChooserBrandFixed img{
+        display:block!important;position:static!important;width:92px!important;min-width:92px!important;
+        max-width:92px!important;height:auto!important;max-height:38px!important;margin:0!important;
+        padding:0!important;object-fit:contain!important;object-position:right top!important;
+        background:transparent!important;border:0!important;outline:0!important;border-radius:0!important;
+        box-shadow:none!important;mix-blend-mode:normal!important;filter:none!important;animation:none!important;
+      }
+      #launchIntro.is-replaying #ciChooserMovingBackground,
+      #launchIntro:not(.is-chooser) #ciChooserMovingBackground{display:none!important}
+      @media(min-width:761px){
+        #launchIntro.launch-intro.is-chooser .ci-right-redesign{
+          transform-origin:52% 50%!important;will-change:transform!important;
+          animation:ciChooserFinanceScene 1.35s ease-in-out infinite alternate!important;
+        }
+        @keyframes ciChooserFinanceScene{
+          0%{transform:translate3d(-9px,5px,0) scale(.985)}
+          50%{transform:translate3d(8px,-7px,0) scale(1.025)}
+          100%{transform:translate3d(-3px,5px,0) scale(1.04)}
+        }
+      }
+      @media(max-width:760px){
+        #ciChooserBrandFixed{top:3px!important;right:9px!important;width:76px!important;max-width:76px!important}
+        #ciChooserBrandFixed img{width:76px!important;min-width:76px!important;max-width:76px!important;max-height:32px!important}
+        #ciChooserMovingBackground::before{
+          filter:blur(23px) saturate(1.45);
+          animation-duration:1.04s!important;
+          opacity:.82;
+        }
+        #launchIntro.launch-intro.is-chooser .mini-finance-loop.laptop-loop-one{
+          transform-origin:center!important;will-change:transform!important;
+          animation:ciChooserMobileScene 1.08s ease-in-out infinite alternate!important;
+        }
+        @keyframes ciChooserMobileScene{
+          0%{transform:translate3d(-3px,4px,0) scale(.98)}
+          50%{transform:translate3d(4px,-4px,0) scale(1.035)}
+          100%{transform:translate3d(-2px,3px,0) scale(1.01)}
+        }
+      }
+      @media(prefers-reduced-motion:reduce){
+        #ciChooserMovingBackground::before,
+        #launchIntro.launch-intro.is-chooser .ci-right-redesign,
+        #launchIntro.launch-intro.is-chooser .mini-finance-loop.laptop-loop-one{animation:none!important}
+      }
+    `;
+    document.head.appendChild(css);
+
+    const movingBg=document.createElement("div");
+    movingBg.id="ciChooserMovingBackground";
+    movingBg.setAttribute("aria-hidden","true");
+    intro.insertBefore(movingBg,intro.firstChild);
+
+    function syncChooserState(){
+      const active=!!(intro.isConnected&&intro.classList.contains("is-chooser")&&
+        document.documentElement.classList.contains("currency-onboarding-active")&&
+        !intro.classList.contains("is-replaying"));
+      const brand=document.getElementById("ciChooserBrandFixed");
+      if(brand)brand.style.setProperty("display",active?"flex":"none","important");
+      movingBg.style.setProperty("display",active?"block":"none","important");
+      if(!intro.isConnected){
+        if(brand)brand.style.setProperty("display","none","important");
+        movingBg.remove();
+        observer.disconnect();
+      }
+    }
+    const observer=new MutationObserver(syncChooserState);
+    observer.observe(intro,{attributes:true,attributeFilter:["class"]});
+    observer.observe(document.documentElement,{attributes:true,attributeFilter:["class"]});
+    observer.observe(document.body,{childList:true});
+    syncChooserState();
+  }
+  if(document.readyState==="loading"){
+    document.addEventListener("DOMContentLoaded",initChooserVisualRepair,{once:true});
+  }else{
+    initChooserVisualRepair();
+  }
+})();
+</script>
 </body>
 </html>
