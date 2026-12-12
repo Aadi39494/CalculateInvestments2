@@ -8617,3 +8617,130 @@ document.addEventListener('click', function(event){
   #launchIntro.launch-intro.is-chooser::after{animation:none!important}
 }
 </style>
+
+
+<style id="ci-r2-chooser-layout-repair-v6">
+/* R2 repair: restore a true two-zone desktop chooser. Left-side controls remain intact. */
+@media (min-width: 761px){
+  #launchIntro.launch-intro.is-chooser{
+    overflow:hidden!important;
+    min-height:100vh!important;
+    height:100vh!important;
+  }
+  #launchIntro.launch-intro.is-chooser .onboarding-card-v3{
+    box-sizing:border-box!important;
+    position:relative!important;
+    display:grid!important;
+    grid-template-columns:minmax(420px,47%) minmax(0,53%)!important;
+    grid-template-rows:auto auto 1fr!important;
+    grid-template-areas:
+      "brand blank"
+      "heading blank"
+      "choices blank"!important;
+    align-content:center!important;
+    align-items:start!important;
+    justify-content:stretch!important;
+    column-gap:0!important;
+    row-gap:0!important;
+    width:min(1540px,calc(100vw - 112px))!important;
+    max-width:1540px!important;
+    min-height:100vh!important;
+    height:100vh!important;
+    margin:0 auto!important;
+    padding:clamp(28px,4vh,48px) 0 clamp(28px,5vh,54px)!important;
+    overflow:visible!important;
+    transform:none!important;
+  }
+  #launchIntro.launch-intro.is-chooser .onboarding-card-v3>.onboarding-v3-logo{
+    grid-area:brand!important;
+    position:relative!important;inset:auto!important;
+    display:flex!important;align-self:start!important;justify-self:start!important;
+    width:auto!important;height:auto!important;min-height:0!important;
+    margin:0 0 clamp(22px,3vh,34px)!important;padding:0!important;
+    z-index:8!important;overflow:visible!important;
+  }
+  #launchIntro.launch-intro.is-chooser .onboarding-card-v3>.onboarding-v3-logo>.onboarding-logo{
+    width:112px!important;min-width:112px!important;max-width:112px!important;
+    height:auto!important;max-height:none!important;object-fit:contain!important;
+    object-position:left center!important;overflow:visible!important;
+    animation:none!important;filter:none!important;
+  }
+  #launchIntro.launch-intro.is-chooser .onboarding-card-v3>.onboarding-v3-heading{
+    grid-area:heading!important;
+    position:relative!important;inset:auto!important;
+    width:100%!important;max-width:690px!important;
+    margin:0 0 clamp(22px,3vh,34px)!important;padding:0!important;
+    align-self:start!important;z-index:5!important;
+  }
+  #launchIntro.launch-intro.is-chooser .onboarding-card-v3>.onboarding-v3-heading h2{
+    display:block!important;width:100%!important;max-width:100%!important;
+    margin:0!important;padding:.06em 0 .13em!important;
+    font-size:clamp(58px,5.6vw,88px)!important;
+    line-height:.98!important;letter-spacing:-.065em!important;
+    white-space:normal!important;overflow:visible!important;
+  }
+  #launchIntro.launch-intro.is-chooser .onboarding-card-v3>.onboarding-v3-heading h2 span{
+    display:block!important;white-space:nowrap!important;
+  }
+  #launchIntro.launch-intro.is-chooser .onboarding-card-v3>.onboarding-v3-heading p{
+    margin:20px 0 0!important;
+    font-size:clamp(16px,1.35vw,21px)!important;
+    line-height:1.45!important;
+  }
+  #launchIntro.launch-intro.is-chooser .onboarding-card-v3>.currency-choice-grid{
+    grid-area:choices!important;
+    position:relative!important;inset:auto!important;
+    width:min(100%,700px)!important;max-width:700px!important;
+    margin:0!important;align-self:start!important;z-index:5!important;
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    column-gap:clamp(18px,2.3vw,38px)!important;
+    row-gap:clamp(6px,1.1vh,14px)!important;
+  }
+  #launchIntro.launch-intro.is-chooser .ci-right-redesign{
+    display:block!important;visibility:visible!important;opacity:1!important;
+    position:fixed!important;z-index:2!important;
+    left:49vw!important;right:2.5vw!important;top:16vh!important;bottom:7vh!important;
+    width:auto!important;height:auto!important;max-width:none!important;max-height:none!important;
+    overflow:visible!important;pointer-events:none!important;
+  }
+  #launchIntro.launch-intro.is-chooser .ci-right-redesign>svg{
+    display:block!important;width:100%!important;height:100%!important;
+    max-width:none!important;max-height:none!important;overflow:visible!important;
+  }
+  /* Do not allow older chooser patches to cover or suppress the right-side artwork. */
+  #launchIntro.launch-intro.is-chooser .mini-finance-loop,
+  #launchIntro.launch-intro.is-chooser .ci-new-finance-scene,
+  #launchIntro.launch-intro.is-chooser .currency-finance-motion,
+  #launchIntro.launch-intro.is-chooser .finance-motion-svg,
+  #launchIntro.launch-intro.is-chooser .currency-orbit-layer{
+    display:none!important;visibility:hidden!important;
+  }
+}
+@media (min-width:761px) and (max-width:1100px){
+  #launchIntro.launch-intro.is-chooser .onboarding-card-v3{
+    width:calc(100vw - 64px)!important;
+    grid-template-columns:minmax(390px,49%) minmax(0,51%)!important;
+  }
+  #launchIntro.launch-intro.is-chooser .ci-right-redesign{
+    left:51vw!important;right:1vw!important;top:23vh!important;bottom:8vh!important;
+  }
+  #launchIntro.launch-intro.is-chooser .onboarding-card-v3>.onboarding-v3-heading h2{
+    font-size:clamp(52px,5.4vw,68px)!important;
+  }
+}
+@media (max-height:720px) and (min-width:761px){
+  #launchIntro.launch-intro.is-chooser .onboarding-card-v3{
+    padding-top:18px!important;padding-bottom:18px!important;
+  }
+  #launchIntro.launch-intro.is-chooser .onboarding-card-v3>.onboarding-v3-logo{
+    margin-bottom:14px!important;
+  }
+  #launchIntro.launch-intro.is-chooser .onboarding-card-v3>.onboarding-v3-heading{
+    margin-bottom:14px!important;
+  }
+  #launchIntro.launch-intro.is-chooser .onboarding-card-v3>.onboarding-v3-heading p{
+    margin-top:12px!important;
+  }
+  #launchIntro.launch-intro.is-chooser .currency-choice-grid{row-gap:2px!important}
+}
+</style>
