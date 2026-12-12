@@ -8433,6 +8433,55 @@ document.addEventListener('click', function(event){
 })();
 </script>
 
+
+<style id="ci-crazy-motion-intensity-final">
+@media(min-width:761px){
+  /* One large financial scene: fast, energetic movement, kept in its right-side lane. */
+  #launchIntro.launch-intro.is-chooser .ci-right-redesign{
+    transform-origin:52% 50%!important;
+    will-change:transform,filter!important;
+    animation:ciRightSceneHyper 1.28s cubic-bezier(.48,.04,.42,.96) infinite alternate!important;
+  }
+  #launchIntro.launch-intro.is-chooser>.ci-crazy-moving-aurora::before{
+    animation-duration:.94s,2.9s!important;
+  }
+  #launchIntro.launch-intro.is-chooser>.ci-crazy-moving-aurora::after{
+    animation-duration:1.95s!important;
+  }
+}
+@keyframes ciRightSceneHyper{
+  0%{transform:translate3d(-13px,8px,0) scale(.965) rotate(-.65deg);filter:saturate(1.05)}
+  38%{transform:translate3d(12px,-9px,0) scale(1.035) rotate(.45deg);filter:saturate(1.32)}
+  72%{transform:translate3d(-7px,-5px,0) scale(1.055) rotate(-.35deg);filter:saturate(1.18)}
+  100%{transform:translate3d(9px,8px,0) scale(1.025) rotate(.55deg);filter:saturate(1.4)}
+}
+@media(max-width:760px){
+  /* One smaller scene on phones; keep the established single-loop layout. */
+  #launchIntro.launch-intro.is-chooser .mini-finance-loop.laptop-loop-one{
+    transform-origin:center!important;
+    will-change:transform,filter!important;
+    animation:ciMobileSceneBurst 1.22s cubic-bezier(.48,.04,.42,.96) infinite alternate!important;
+  }
+  #launchIntro.launch-intro.is-chooser>.ci-crazy-moving-aurora::before{
+    animation-duration:1.22s,3.8s!important;
+  }
+  #launchIntro.launch-intro.is-chooser>.ci-crazy-moving-aurora::after{
+    animation-duration:2.6s!important;
+  }
+}
+@keyframes ciMobileSceneBurst{
+  0%{transform:translate3d(-4px,5px,0) scale(.96) rotate(-1deg);filter:saturate(1.05)}
+  50%{transform:translate3d(5px,-6px,0) scale(1.035) rotate(1deg);filter:saturate(1.35)}
+  100%{transform:translate3d(-3px,4px,0) scale(1.015) rotate(-.6deg);filter:saturate(1.2)}
+}
+@media(prefers-reduced-motion:reduce){
+  #launchIntro.launch-intro.is-chooser .ci-right-redesign,
+  #launchIntro.launch-intro.is-chooser .mini-finance-loop.laptop-loop-one{
+    animation:none!important;
+  }
+}
+</style>
+
 </body>
 </html>
 
