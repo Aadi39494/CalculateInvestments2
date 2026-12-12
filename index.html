@@ -4299,50 +4299,56 @@ html.currency-onboarding-active body{overflow:hidden}
       <circle cx="39" cy="163" r="5" fill="#72cbb2"><animate attributeName="r" values="4;7;4" dur="2.4s" repeatCount="indefinite"/></circle>
     </svg>
 
-  <div class="ci-right-redesign" aria-hidden="true"><svg viewBox="0 0 900 620" preserveAspectRatio="xMidYMid meet">
+  <div class="ci-right-redesign" aria-hidden="true">
+<svg viewBox="0 0 1000 640" preserveAspectRatio="xMidYMid meet">
 <defs>
- <linearGradient id="rdGlass" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff" stop-opacity=".96"/><stop offset=".55" stop-color="#eaf4fc" stop-opacity=".88"/><stop offset="1" stop-color="#d8edf1" stop-opacity=".8"/></linearGradient>
- <linearGradient id="rdBars" x1="0" y1="1" x2="0" y2="0"><stop stop-color="#69c4ad"/><stop offset="1" stop-color="#4b82df"/></linearGradient>
- <linearGradient id="rdLine" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#65c3a7"/><stop offset=".55" stop-color="#4e8fe0"/><stop offset="1" stop-color="#8b85db"/></linearGradient>
- <linearGradient id="rdGold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff2bd"/><stop offset=".55" stop-color="#d9b45e"/><stop offset="1" stop-color="#fff0b3"/></linearGradient>
- <filter id="rdShadow" x="-35%" y="-35%" width="170%" height="180%"><feDropShadow dx="0" dy="17" stdDeviation="15" flood-color="#496f9f" flood-opacity=".18"/></filter>
- <filter id="rdBlur" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="14"/></filter>
+ <linearGradient id="rd2Glass" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff" stop-opacity=".98"/><stop offset=".58" stop-color="#edf6fc" stop-opacity=".94"/><stop offset="1" stop-color="#dceff0" stop-opacity=".9"/></linearGradient>
+ <linearGradient id="rd2Bars" x1="0" y1="1" x2="0" y2="0"><stop stop-color="#70c9ae"/><stop offset="1" stop-color="#4d86e2"/></linearGradient>
+ <linearGradient id="rd2Line" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#69c8a9"/><stop offset=".58" stop-color="#4e8ee0"/><stop offset="1" stop-color="#8986df"/></linearGradient>
+ <linearGradient id="rd2Gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff2bd"/><stop offset=".55" stop-color="#d9b45e"/><stop offset="1" stop-color="#fff0b3"/></linearGradient>
+ <filter id="rd2Shadow" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="14" stdDeviation="13" flood-color="#547ba6" flood-opacity=".16"/></filter>
+ <filter id="rd2Glow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="18"/></filter>
 </defs>
-<g class="rd-chart">
- <ellipse cx="250" cy="360" rx="205" ry="150" fill="#70c6ba" opacity=".13" filter="url(#rdBlur)"/>
- <rect x="48" y="205" width="408" height="278" rx="30" fill="url(#rdGlass)" stroke="#fff" stroke-width="2.5" filter="url(#rdShadow)"/>
- <g stroke="#9ab6d2" stroke-opacity=".22" stroke-width="1.5"><path d="M84 260H420M84 312H420M84 364H420M84 416H420"/><path d="M140 238V448M204 238V448M268 238V448M332 238V448M396 238V448"/></g>
- <g class="rd-bars" fill="url(#rdBars)"><rect x="94" y="385" width="24" height="63" rx="8"/><rect x="145" y="357" width="24" height="91" rx="8"/><rect x="196" y="335" width="24" height="113" rx="8"/><rect x="247" y="305" width="24" height="143" rx="8"/><rect x="298" y="278" width="24" height="170" rx="8"/><rect x="349" y="246" width="24" height="202" rx="8"/></g>
- <path d="M88 365 C140 354 155 320 202 327 S274 273 312 282 S372 230 414 220" fill="none" stroke="#68bfae" stroke-width="15" opacity=".13" filter="url(#rdBlur)"/>
- <path class="rd-line" d="M88 365 C140 354 155 320 202 327 S274 273 312 282 S372 230 414 220" fill="none" stroke="url(#rdLine)" stroke-width="6" stroke-linecap="round"/>
- <circle cx="414" cy="220" r="9" fill="#fff" stroke="#4e9fbd" stroke-width="4"/><path d="M390 218l25 2-7 23" fill="none" stroke="#4d9fba" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<!-- 1. Portfolio performance chart -->
+<g class="rd2-chart">
+ <ellipse cx="270" cy="220" rx="210" ry="150" fill="#75c9bc" opacity=".12" filter="url(#rd2Glow)"/>
+ <rect x="68" y="88" width="408" height="252" rx="28" fill="url(#rd2Glass)" stroke="#fff" stroke-width="3" filter="url(#rd2Shadow)"/>
+ <text x="102" y="130" fill="#1d3152" font-size="17" font-weight="750" font-family="system-ui,sans-serif">PORTFOLIO GROWTH</text>
+ <text x="102" y="154" fill="#7b8ba0" font-size="12" font-weight="600" font-family="system-ui,sans-serif">Long-term progress, step by step</text>
+ <g stroke="#a8bfd3" stroke-opacity=".28" stroke-width="1.5"><path d="M102 190H440M102 232H440M102 274H440M102 316H440"/></g>
+ <g class="rd2-bars" fill="url(#rd2Bars)"><rect x="118" y="272" width="27" height="44" rx="8"/><rect x="170" y="250" width="27" height="66" rx="8"/><rect x="222" y="230" width="27" height="86" rx="8"/><rect x="274" y="207" width="27" height="109" rx="8"/><rect x="326" y="180" width="27" height="136" rx="8"/><rect x="378" y="158" width="27" height="158" rx="8"/></g>
+ <path class="rd2-growth-line" d="M112 254 C165 250 176 216 226 226 S291 184 335 190 S392 143 438 145" fill="none" stroke="url(#rd2Line)" stroke-width="6" stroke-linecap="round"/>
+ <circle cx="438" cy="145" r="8" fill="#fff" stroke="#4e9fbd" stroke-width="4"/>
 </g>
-<g class="rd-orbit">
- <circle cx="680" cy="172" r="142" fill="#75c5bd" opacity=".11" filter="url(#rdBlur)"/><circle cx="680" cy="172" r="112" fill="url(#rdGlass)" stroke="#fff" stroke-width="2.5" filter="url(#rdShadow)"/>
- <circle class="rd-ring-a" cx="680" cy="172" r="91" fill="none" stroke="#6bc5ad" stroke-width="5" stroke-dasharray="108 22 42 20" stroke-linecap="round"/>
- <circle class="rd-ring-b" cx="680" cy="172" r="67" fill="none" stroke="#6c99dc" stroke-width="4" stroke-dasharray="76 25 44 22" stroke-linecap="round"/>
- <path d="M632 188l40-48 1 25 39-15m-17-2 17 2-3 19" fill="none" stroke="#289c82" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
- <g class="rd-coins" font-family="system-ui,sans-serif" font-weight="800" text-anchor="middle" fill="#3473c5">
- <g><circle cx="680" cy="35" r="20" fill="#fff" stroke="#dceaf7" stroke-width="2"/><text x="680" y="42" font-size="22">£</text></g>
- <g><circle cx="786" cy="72" r="20" fill="#fff" stroke="#dceaf7" stroke-width="2"/><text x="786" y="79" font-size="22">$</text></g>
- <g><circle cx="818" cy="174" r="20" fill="#fff" stroke="#dceaf7" stroke-width="2"/><text x="818" y="181" font-size="22">€</text></g>
- <g><circle cx="777" cy="278" r="20" fill="#fff" stroke="#dceaf7" stroke-width="2"/><text x="777" y="285" font-size="21">₽</text></g>
- <g><circle cx="678" cy="310" r="20" fill="#fff" stroke="#dceaf7" stroke-width="2"/><text x="678" y="317" font-size="22">¥</text></g>
- <g><circle cx="576" cy="275" r="20" fill="#fff" stroke="#dceaf7" stroke-width="2"/><text x="576" y="282" font-size="21">₹</text></g>
- <g><circle cx="541" cy="170" r="20" fill="#fff" stroke="#dceaf7" stroke-width="2"/><text x="541" y="177" font-size="16">C$</text></g>
- <g><circle cx="578" cy="70" r="20" fill="#fff" stroke="#dceaf7" stroke-width="2"/><text x="578" y="77" font-size="16">A$</text></g>
+<!-- 2. Compounding / growth orbit -->
+<g class="rd2-orbit">
+ <circle cx="730" cy="190" r="136" fill="#78c9bd" opacity=".1" filter="url(#rd2Glow)"/>
+ <circle cx="730" cy="190" r="108" fill="url(#rd2Glass)" stroke="#fff" stroke-width="3" filter="url(#rd2Shadow)"/>
+ <circle class="rd2-ring-one" cx="730" cy="190" r="86" fill="none" stroke="#68c5ad" stroke-width="6" stroke-linecap="round" stroke-dasharray="130 24 48 22"/>
+ <circle class="rd2-ring-two" cx="730" cy="190" r="62" fill="none" stroke="#6c98dc" stroke-width="5" stroke-linecap="round" stroke-dasharray="82 25 40 20"/>
+ <path d="M679 211l43-51 2 27 46-18m-18-2 18 2-4 20" fill="none" stroke="#269c82" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+ <g class="rd2-currency" font-family="system-ui,sans-serif" font-weight="800" text-anchor="middle" fill="#3473c5">
+  <g><circle cx="730" cy="54" r="19" fill="#fff" stroke="#dceaf7" stroke-width="2"/><text x="730" y="61" font-size="21">£</text></g>
+  <g><circle cx="850" cy="190" r="19" fill="#fff" stroke="#dceaf7" stroke-width="2"/><text x="850" y="197" font-size="21">$</text></g>
+  <g><circle cx="730" cy="326" r="19" fill="#fff" stroke="#dceaf7" stroke-width="2"/><text x="730" y="333" font-size="21">€</text></g>
+  <g><circle cx="610" cy="190" r="19" fill="#fff" stroke="#dceaf7" stroke-width="2"/><text x="610" y="197" font-size="20">₹</text></g>
  </g>
 </g>
-<g class="rd-portfolio">
- <ellipse cx="655" cy="492" rx="190" ry="96" fill="#6fbdb5" opacity=".12" filter="url(#rdBlur)"/>
- <g filter="url(#rdShadow)"><rect x="486" y="390" width="340" height="168" rx="28" fill="url(#rdGlass)" stroke="#fff" stroke-width="2.5"/>
- <path d="M516 423H796" stroke="#a8c6db" stroke-width="3" stroke-linecap="round" opacity=".7"/>
- <rect x="532" y="464" width="62" height="43" rx="10" fill="url(#rdGold)" stroke="#c9a54f" stroke-width="1.5"/><path d="M546 478h34M546 490h34" stroke="#9d7b39" stroke-width="3" stroke-linecap="round"/>
- <g class="rd-minibars" fill="url(#rdBars)"><rect x="641" y="491" width="18" height="30" rx="6"/><rect x="672" y="475" width="18" height="46" rx="6"/><rect x="703" y="456" width="18" height="65" rx="6"/><rect x="734" y="438" width="18" height="83" rx="6"/></g>
- <path d="M640 535H778" stroke="#75bfb6" stroke-width="5" stroke-linecap="round" opacity=".55"/></g>
- <g class="rd-gold"><ellipse cx="784" cy="375" rx="31" ry="10" fill="#d2ab52"/><path d="M753 375v17c0 7 62 7 62 0v-17" fill="url(#rdGold)" stroke="#c9a34e" stroke-width="1.4"/><ellipse cx="784" cy="375" rx="31" ry="10" fill="url(#rdGold)" stroke="#c9a34e" stroke-width="1.4"/><ellipse cx="784" cy="365" rx="31" ry="10" fill="url(#rdGold)" stroke="#c9a34e" stroke-width="1.4"/></g>
- <g class="rd-floats" font-family="system-ui,sans-serif" font-weight="800" text-anchor="middle" fill="#3473c5"><circle cx="463" cy="435" r="19" fill="#fff" stroke="#dceaf7" stroke-width="2"/><text x="463" y="442" font-size="21">£</text><circle cx="843" cy="485" r="19" fill="#fff" stroke="#dceaf7" stroke-width="2"/><text x="843" y="492" font-size="21">$</text></g>
-</g></svg></div>
+<!-- 3. Savings wallet, deliberately separated below the other two scenes -->
+<g class="rd2-wallet">
+ <ellipse cx="690" cy="478" rx="205" ry="92" fill="#70c5b8" opacity=".12" filter="url(#rd2Glow)"/>
+ <g filter="url(#rd2Shadow)">
+  <rect x="500" y="390" width="380" height="174" rx="30" fill="url(#rd2Glass)" stroke="#fff" stroke-width="3"/>
+  <path d="M536 426H844" stroke="#a9c5d9" stroke-width="3" stroke-linecap="round" opacity=".75"/>
+  <rect x="548" y="461" width="70" height="49" rx="11" fill="url(#rd2Gold)" stroke="#c8a34e" stroke-width="1.5"/>
+  <path d="M565 477h36M565 491h36" stroke="#9d7b39" stroke-width="3" stroke-linecap="round"/>
+  <g class="rd2-wallet-bars" fill="url(#rd2Bars)"><rect x="680" y="488" width="20" height="40" rx="7"/><rect x="715" y="471" width="20" height="57" rx="7"/><rect x="750" y="451" width="20" height="77" rx="7"/><rect x="785" y="432" width="20" height="96" rx="7"/></g>
+  <path d="M678 541H814" stroke="#75bfb6" stroke-width="5" stroke-linecap="round" opacity=".6"/>
+ </g>
+ <g class="rd2-gold-coins"><ellipse cx="825" cy="367" rx="32" ry="10" fill="#d2ab52"/><path d="M793 367v18c0 8 64 8 64 0v-18" fill="url(#rd2Gold)" stroke="#c9a34e" stroke-width="1.4"/><ellipse cx="825" cy="367" rx="32" ry="10" fill="url(#rd2Gold)" stroke="#c9a34e" stroke-width="1.4"/><ellipse cx="825" cy="357" rx="32" ry="10" fill="url(#rd2Gold)" stroke="#c9a34e" stroke-width="1.4"/></g>
+ <g class="rd2-wallet-floats" font-family="system-ui,sans-serif" font-weight="800" text-anchor="middle" fill="#3473c5"><circle cx="475" cy="456" r="18" fill="#fff" stroke="#dceaf7" stroke-width="2"/><text x="475" y="463" font-size="20">£</text><circle cx="902" cy="492" r="18" fill="#fff" stroke="#dceaf7" stroke-width="2"/><text x="902" y="499" font-size="20">$</text></g>
+</g>
+</svg></div>
   <div class="currency-finance-motion" aria-hidden="true">
     <svg class="finance-motion-svg" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
       <defs>
@@ -8136,5 +8142,79 @@ document.addEventListener('click', function(event){
   #launchIntro.launch-intro.is-chooser .onboarding-card-v3 .onboarding-logo{
     width:110px!important;max-width:110px!important;max-height:40px!important;
   }
+}
+</style>
+
+<style id="ci-right-side-redesign-v3">
+/* Clean, separated desktop composition. Currency choices on the left are not modified. */
+@media(min-width:761px){
+ #launchIntro .ci-right-redesign{
+  display:block!important;visibility:visible!important;opacity:1!important;
+  position:fixed!important;z-index:25!important;
+  left:47vw!important;right:2.5vw!important;top:18vh!important;bottom:5vh!important;
+  width:auto!important;height:auto!important;max-width:none!important;max-height:none!important;
+  overflow:visible!important;pointer-events:none!important;isolation:isolate!important;
+ }
+ #launchIntro .ci-right-redesign>svg{display:block!important;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;overflow:visible!important}
+ /* Remove all former right-side artwork to prevent ghosted/doubled illustrations. */
+ #launchIntro .currency-finance-motion,
+ #launchIntro .finance-motion-svg,
+ #launchIntro .mini-finance-loop,
+ #launchIntro .ci-new-finance-scene{display:none!important;visibility:hidden!important;opacity:0!important}
+ #launchIntro .rd2-chart{animation:rd2Lift 7s ease-in-out infinite}
+ #launchIntro .rd2-bars rect{transform-box:fill-box;transform-origin:center bottom;animation:rd2Bars 2.8s ease-in-out infinite}
+ #launchIntro .rd2-bars rect:nth-child(2){animation-delay:-.35s}
+ #launchIntro .rd2-bars rect:nth-child(3){animation-delay:-.7s}
+ #launchIntro .rd2-bars rect:nth-child(4){animation-delay:-1.05s}
+ #launchIntro .rd2-bars rect:nth-child(5){animation-delay:-1.4s}
+ #launchIntro .rd2-bars rect:nth-child(6){animation-delay:-1.75s}
+ #launchIntro .rd2-growth-line{stroke-dasharray:480;stroke-dashoffset:480;animation:rd2Draw 4s ease-in-out infinite}
+ #launchIntro .rd2-orbit{animation:rd2Lift 8s ease-in-out infinite}
+ #launchIntro .rd2-ring-one{transform-origin:730px 190px;animation:rd2Spin 30s linear infinite}
+ #launchIntro .rd2-ring-two{transform-origin:730px 190px;animation:rd2SpinBack 22s linear infinite}
+ #launchIntro .rd2-currency g{transform-box:fill-box;transform-origin:center;animation:rd2Coin 4s ease-in-out infinite}
+ #launchIntro .rd2-currency g:nth-child(even){animation-delay:-2s}
+ #launchIntro .rd2-wallet{animation:rd2Lift 7.5s ease-in-out infinite}
+ #launchIntro .rd2-wallet-bars rect{transform-box:fill-box;transform-origin:center bottom;animation:rd2Bars 2.3s ease-in-out infinite}
+ #launchIntro .rd2-wallet-bars rect:nth-child(2){animation-delay:-.4s}
+ #launchIntro .rd2-wallet-bars rect:nth-child(3){animation-delay:-.8s}
+ #launchIntro .rd2-wallet-bars rect:nth-child(4){animation-delay:-1.2s}
+ #launchIntro .rd2-gold-coins{transform-box:fill-box;transform-origin:center;animation:rd2Coin 4.5s ease-in-out infinite}
+ #launchIntro .rd2-wallet-floats{animation:rd2Coin 4.2s ease-in-out infinite}
+}
+@media(min-width:761px) and (max-width:1200px){
+ #launchIntro .ci-right-redesign{left:46vw!important;right:1.5vw!important;top:24vh!important;bottom:6vh!important}
+}
+@media(max-width:760px){
+ #launchIntro .ci-right-redesign{display:none!important}
+ #launchIntro .currency-finance-motion{display:none!important}
+ #launchIntro .mini-finance-loop.laptop-loop-one{display:block!important;visibility:visible!important;opacity:.52!important}
+ #launchIntro .mini-finance-loop.laptop-loop-two,
+ #launchIntro .mini-finance-loop.laptop-loop-three,
+ #launchIntro .ci-new-finance-scene{display:none!important}
+}
+@keyframes rd2Lift{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@keyframes rd2Bars{0%,100%{transform:scaleY(.82);opacity:.78}50%{transform:scaleY(1);opacity:1}}
+@keyframes rd2Draw{0%{stroke-dashoffset:480;opacity:.45}60%,85%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:-480;opacity:.5}}
+@keyframes rd2Spin{to{transform:rotate(360deg)}}
+@keyframes rd2SpinBack{to{transform:rotate(-360deg)}}
+@keyframes rd2Coin{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@media(prefers-reduced-motion:reduce){#launchIntro .ci-right-redesign *{animation:none!important}}
+</style>
+<style id="ci-chooser-logo-top-right-v2">
+#launchIntro.launch-intro.is-chooser .onboarding-v3-logo{
+ position:fixed!important;top:12px!important;right:12px!important;left:auto!important;bottom:auto!important;
+ width:126px!important;height:48px!important;min-width:0!important;max-width:126px!important;
+ margin:0!important;padding:0!important;display:flex!important;align-items:center!important;justify-content:flex-end!important;
+ overflow:visible!important;z-index:90!important;background:transparent!important;border:0!important;box-shadow:none!important;
+}
+#launchIntro.launch-intro.is-chooser .onboarding-card-v3 .onboarding-logo{
+ display:block!important;width:118px!important;max-width:118px!important;height:auto!important;max-height:44px!important;
+ object-fit:contain!important;object-position:right center!important;overflow:visible!important;
+ transform:none!important;clip-path:none!important;filter:none!important;animation:none!important;
+}
+@media(max-width:760px){
+ #launchIntro.launch-intro.is-chooser .onboarding-v3-logo{top:10px!important;right:10px!important;width:104px!important;height:40px!important;max-width:104px!important}
+ #launchIntro.launch-intro.is-chooser .onboarding-card-v3 .onboarding-logo{width:96px!important;max-width:96px!important;max-height:36px!important}
 }
 </style>
