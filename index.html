@@ -4066,6 +4066,30 @@ html.currency-onboarding-active body{overflow:hidden}
   #launchIntro.launch-intro.is-chooser .onboarding-v3-heading{top:auto!important;transform:none!important}
 }
 
+
+/* Eight supported currency symbols across all three desktop finance visuals. */
+#launchIntro.launch-intro.is-chooser .mini-loop-coin.coin-four{left:4%;top:34%;animation-delay:-.5s}
+#launchIntro.launch-intro.is-chooser .mini-loop-coin.coin-five{left:83%;top:5%;animation-delay:-1.4s}
+#launchIntro.launch-intro.is-chooser .mini-loop-coin.coin-six{left:82%;bottom:4%;animation-delay:-2.2s}
+#launchIntro.launch-intro.is-chooser .mini-loop-coin.coin-seven{left:4%;bottom:8%;font-size:10px}
+#launchIntro.launch-intro.is-chooser .mini-loop-coin.coin-eight{left:58%;bottom:2%;font-size:10px}
+#launchIntro.launch-intro.is-chooser .ci-wallet-coins g,
+#launchIntro.launch-intro.is-chooser .ci-growth-coins g{transform-box:fill-box;transform-origin:center;animation:ciSvgCoinDrift 3.4s ease-in-out infinite}
+#launchIntro.launch-intro.is-chooser .ci-wallet-coins g:nth-child(even),
+#launchIntro.launch-intro.is-chooser .ci-growth-coins g:nth-child(even){animation-delay:-1.7s}
+@media(min-width:761px){
+  #launchIntro.launch-intro.is-chooser .currency-onboarding{padding-top:clamp(54px,6vh,78px)!important}
+  #launchIntro.launch-intro.is-chooser .onboarding-v3-heading{top:0!important;margin-top:0!important}
+  #launchIntro.launch-intro.is-chooser .onboarding-card-v3 h2{line-height:1.14!important;padding-top:.18em!important;padding-bottom:.22em!important}
+}
+@media(max-width:760px){
+  #launchIntro.launch-intro.is-chooser .mini-loop-coin.coin-four,
+  #launchIntro.launch-intro.is-chooser .mini-loop-coin.coin-five,
+  #launchIntro.launch-intro.is-chooser .mini-loop-coin.coin-six,
+  #launchIntro.launch-intro.is-chooser .mini-loop-coin.coin-seven,
+  #launchIntro.launch-intro.is-chooser .mini-loop-coin.coin-eight{display:none!important}
+}
+
 </style>
 
 </head>
@@ -4080,24 +4104,35 @@ html.currency-onboarding-active body{overflow:hidden}
       <div class="mini-loop-orbit"></div>
       <div class="mini-loop-ring"><span>↗</span></div>
       <div class="mini-loop-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-      <div class="mini-loop-coin coin-one">₹</div>
+      <div class="mini-loop-coin coin-one">£</div>
       <div class="mini-loop-coin coin-two">$</div>
       <div class="mini-loop-coin coin-three">€</div>
+      <div class="mini-loop-coin coin-four">₽</div>
+      <div class="mini-loop-coin coin-five">¥</div>
+      <div class="mini-loop-coin coin-six">₹</div>
+      <div class="mini-loop-coin coin-seven">C$</div>
+      <div class="mini-loop-coin coin-eight">A$</div>
       <div class="mini-loop-stack"><i></i><i></i><i></i></div>
     </div>
     <div class="mini-finance-loop laptop-loop-two" aria-hidden="true">
       <div class="mini-loop-aura"></div><div class="mini-loop-orbit"></div>
       <div class="mini-loop-ring"><span>↗</span></div>
       <div class="mini-loop-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-      <div class="mini-loop-coin coin-one">₹</div><div class="mini-loop-coin coin-two">$</div>
-      <div class="mini-loop-coin coin-three">€</div><div class="mini-loop-stack"><i></i><i></i><i></i></div>
+      <div class="mini-loop-coin coin-one">£</div><div class="mini-loop-coin coin-two">$</div>
+      <div class="mini-loop-coin coin-three">€</div><div class="mini-loop-coin coin-four">₽</div>
+      <div class="mini-loop-coin coin-five">¥</div><div class="mini-loop-coin coin-six">₹</div>
+      <div class="mini-loop-coin coin-seven">C$</div><div class="mini-loop-coin coin-eight">A$</div>
+      <div class="mini-loop-stack"><i></i><i></i><i></i></div>
     </div>
     <div class="mini-finance-loop laptop-loop-three" aria-hidden="true">
       <div class="mini-loop-aura"></div><div class="mini-loop-orbit"></div>
       <div class="mini-loop-ring"><span>↗</span></div>
       <div class="mini-loop-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-      <div class="mini-loop-coin coin-one">₹</div><div class="mini-loop-coin coin-two">$</div>
-      <div class="mini-loop-coin coin-three">€</div><div class="mini-loop-stack"><i></i><i></i><i></i></div>
+      <div class="mini-loop-coin coin-one">£</div><div class="mini-loop-coin coin-two">$</div>
+      <div class="mini-loop-coin coin-three">€</div><div class="mini-loop-coin coin-four">₽</div>
+      <div class="mini-loop-coin coin-five">¥</div><div class="mini-loop-coin coin-six">₹</div>
+      <div class="mini-loop-coin coin-seven">C$</div><div class="mini-loop-coin coin-eight">A$</div>
+      <div class="mini-loop-stack"><i></i><i></i><i></i></div>
     </div>
     <svg class="ci-new-finance-scene ci-scene-wallet" viewBox="0 0 260 200" role="img" aria-label="Animated savings wallet">
       <defs>
@@ -4113,10 +4148,15 @@ html.currency-onboarding-active body{overflow:hidden}
         <path d="M83 126h15M83 134h15" stroke="#9b7831" stroke-width="2" stroke-linecap="round"/>
         <rect x="147" y="118" width="48" height="8" rx="4" fill="#78b9bd" opacity=".7"/>
       </g>
-      <g class="ci-wallet-coins" filter="url(#ciWalletShadow)">
-        <circle cx="43" cy="48" r="18" fill="#fff" stroke="#d8e8f7" stroke-width="2"/><text x="43" y="55" text-anchor="middle" font-size="20" font-weight="700" fill="#3972c5">£</text>
-        <circle cx="215" cy="54" r="17" fill="#fff" stroke="#d8e8f7" stroke-width="2"/><text x="215" y="60" text-anchor="middle" font-size="18" font-weight="700" fill="#3972c5">€</text>
-        <circle cx="207" cy="166" r="16" fill="#fff" stroke="#d8e8f7" stroke-width="2"/><text x="207" y="172" text-anchor="middle" font-size="18" font-weight="700" fill="#3972c5">$</text>
+      <g class="ci-wallet-coins" filter="url(#ciWalletShadow)" font-family="system-ui,sans-serif" font-weight="800" fill="#3972c5" text-anchor="middle">
+        <g><circle cx="34" cy="48" r="14" fill="#fff" stroke="#d8e8f7" stroke-width="2"/><text x="34" y="54" font-size="17">£</text></g>
+        <g><circle cx="91" cy="24" r="13" fill="#fff" stroke="#d8e8f7" stroke-width="2"/><text x="91" y="29" font-size="16">$</text></g>
+        <g><circle cx="164" cy="25" r="13" fill="#fff" stroke="#d8e8f7" stroke-width="2"/><text x="164" y="30" font-size="16">€</text></g>
+        <g><circle cx="226" cy="67" r="14" fill="#fff" stroke="#d8e8f7" stroke-width="2"/><text x="226" y="72" font-size="15">₽</text></g>
+        <g><circle cx="231" cy="143" r="14" fill="#fff" stroke="#d8e8f7" stroke-width="2"/><text x="231" y="148" font-size="16">¥</text></g>
+        <g><circle cx="183" cy="183" r="14" fill="#fff" stroke="#d8e8f7" stroke-width="2"/><text x="183" y="188" font-size="15">₹</text></g>
+        <g><circle cx="101" cy="181" r="14" fill="#fff" stroke="#d8e8f7" stroke-width="2"/><text x="101" y="186" font-size="12">C$</text></g>
+        <g><circle cx="29" cy="143" r="14" fill="#fff" stroke="#d8e8f7" stroke-width="2"/><text x="29" y="148" font-size="12">A$</text></g>
       </g>
     </svg>
     <svg class="ci-new-finance-scene ci-scene-compound" viewBox="0 0 240 210" role="img" aria-label="Animated compound growth dial">
@@ -4131,7 +4171,16 @@ html.currency-onboarding-active body{overflow:hidden}
         <circle cx="118" cy="101" r="37" fill="none" stroke="#6e9ddd" stroke-width="3" stroke-dasharray="48 18" stroke-linecap="round"/>
       </g>
       <g class="ci-growth-arrow"><path d="M87 119 L119 78 L116 99 L143 91" fill="none" stroke="#299d83" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M126 79 L146 88 L139 108" fill="none" stroke="#299d83" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></g>
-      <g class="ci-growth-coin" filter="url(#ciGrowthShadow)"><circle cx="194" cy="36" r="20" fill="#fff" stroke="#d8e8f7" stroke-width="2"/><text x="194" y="43" text-anchor="middle" font-size="20" font-weight="700" fill="#3972c5">₹</text></g>
+      <g class="ci-growth-coins" filter="url(#ciGrowthShadow)" font-family="system-ui,sans-serif" font-weight="800" fill="#3972c5" text-anchor="middle">
+        <g><circle cx="118" cy="9" r="13" fill="#fff" stroke="#d8e8f7" stroke-width="2"/><text x="118" y="14" font-size="16">£</text></g>
+        <g><circle cx="190" cy="38" r="13" fill="#fff" stroke="#d8e8f7" stroke-width="2"/><text x="190" y="43" font-size="16">$</text></g>
+        <g><circle cx="218" cy="108" r="13" fill="#fff" stroke="#d8e8f7" stroke-width="2"/><text x="218" y="113" font-size="16">€</text></g>
+        <g><circle cx="183" cy="177" r="13" fill="#fff" stroke="#d8e8f7" stroke-width="2"/><text x="183" y="182" font-size="15">₽</text></g>
+        <g><circle cx="111" cy="199" r="13" fill="#fff" stroke="#d8e8f7" stroke-width="2"/><text x="111" y="204" font-size="16">¥</text></g>
+        <g><circle cx="39" cy="169" r="13" fill="#fff" stroke="#d8e8f7" stroke-width="2"/><text x="39" y="174" font-size="15">₹</text></g>
+        <g><circle cx="16" cy="97" r="13" fill="#fff" stroke="#d8e8f7" stroke-width="2"/><text x="16" y="102" font-size="11">C$</text></g>
+        <g><circle cx="46" cy="33" r="13" fill="#fff" stroke="#d8e8f7" stroke-width="2"/><text x="46" y="38" font-size="11">A$</text></g>
+      </g>
       <circle cx="39" cy="163" r="5" fill="#72cbb2"><animate attributeName="r" values="4;7;4" dur="2.4s" repeatCount="indefinite"/></circle>
     </svg>
 
