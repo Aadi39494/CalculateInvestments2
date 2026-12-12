@@ -8278,6 +8278,49 @@ document.addEventListener('click', function(event){
 }
 </style>
 
+
+<style id="ci-logo-top-right-clearance-final">
+/* Final brand placement: top-right, with dedicated clear space above the chooser artwork. */
+@media(min-width:761px){
+  #launchIntro.launch-intro.is-chooser .onboarding-card-v3>.onboarding-v3-logo{
+    position:fixed!important;
+    top:clamp(12px,2vh,22px)!important;
+    right:clamp(14px,2.2vw,32px)!important;
+    left:auto!important;bottom:auto!important;inset-inline:auto!important;
+    display:flex!important;align-items:flex-start!important;justify-content:flex-end!important;
+    width:92px!important;height:auto!important;min-height:0!important;
+    margin:0!important;padding:0!important;
+    z-index:10004!important;pointer-events:none!important;
+  }
+  #launchIntro.launch-intro.is-chooser .onboarding-card-v3>.onboarding-v3-logo>.onboarding-logo{
+    display:block!important;position:static!important;
+    width:92px!important;min-width:92px!important;max-width:92px!important;
+    height:auto!important;max-height:none!important;
+    margin:0!important;padding:0!important;
+    object-fit:contain!important;object-position:right top!important;
+    background:transparent!important;border:0!important;box-shadow:none!important;
+  }
+}
+@media(max-width:760px){
+  /* Keep the mark in normal flow on phones: above the heading, aligned right. */
+  #launchIntro.launch-intro.is-chooser .onboarding-card-v3>.onboarding-v3-logo{
+    position:relative!important;top:auto!important;right:auto!important;left:auto!important;
+    display:flex!important;align-self:stretch!important;justify-content:flex-end!important;
+    width:100%!important;height:auto!important;min-height:0!important;
+    margin:0 0 10px!important;padding:0 2px!important;
+    z-index:10004!important;pointer-events:none!important;
+  }
+  #launchIntro.launch-intro.is-chooser .onboarding-card-v3>.onboarding-v3-logo>.onboarding-logo{
+    display:block!important;position:static!important;
+    width:78px!important;min-width:78px!important;max-width:78px!important;
+    height:auto!important;max-height:none!important;
+    margin:0!important;padding:0!important;
+    object-fit:contain!important;object-position:right top!important;
+    background:transparent!important;border:0!important;box-shadow:none!important;
+  }
+}
+</style>
+
 </body>
 </html>
 
