@@ -3714,7 +3714,7 @@ html.currency-onboarding-active body{overflow:hidden}
 </style>
 
 <style id="ci-chooser-laptop-mobile-fix">
-/* Currency chooser only. One original motif on mobile; three distinct motifs on desktop. */
+/* Currency chooser only: one original animation on mobile; three genuinely different visuals on laptop. */
 #launchIntro.launch-intro.is-chooser .finance-motion-svg,
 #launchIntro.launch-intro.is-chooser .currency-orbit-layer,
 #launchIntro.launch-intro.is-chooser .finance-chart-line,
@@ -3749,26 +3749,48 @@ html.currency-onboarding-active body{overflow:hidden}
     filter:drop-shadow(0 3px 7px rgba(33,64,104,.08))!important;
     animation:ciLogoShowcase 7s ease-in-out infinite!important;
   }
+
+  /* Animation 1: the original finance vignette, intentionally larger. */
   #launchIntro.launch-intro.is-chooser .mini-finance-loop.laptop-loop-one{
-    display:block!important;visibility:visible!important;opacity:.96!important;
-    position:absolute!important;z-index:2!important;right:34%!important;left:auto!important;
-    top:47%!important;bottom:auto!important;width:clamp(280px,20vw,340px)!important;
-    height:clamp(160px,11vw,194px)!important;transform:none!important;
+    display:block!important;visibility:visible!important;opacity:.98!important;
+    position:absolute!important;z-index:2!important;right:36%!important;left:auto!important;
+    top:45%!important;bottom:auto!important;width:clamp(330px,23vw,390px)!important;
+    height:clamp(188px,13vw,224px)!important;transform:none!important;
     pointer-events:none!important;overflow:visible!important;
   }
+
+  /* Animations 2 and 3: separate wallet-transfer and compound-growth scenes. */
   #launchIntro.launch-intro.is-chooser .ci-new-finance-scene{
     display:block!important;visibility:visible!important;opacity:1!important;
     position:absolute!important;z-index:2!important;pointer-events:none!important;
     overflow:visible!important;
   }
   #launchIntro.launch-intro.is-chooser .ci-scene-wallet{
-    right:14.5%!important;top:51%!important;width:190px!important;height:154px!important;
+    right:15%!important;top:51%!important;width:224px!important;height:184px!important;
+  }
+  #launchIntro.launch-intro.is-chooser .ci-scene-wallet .ci-wallet-card{
+    left:12%!important;top:28%!important;width:76%!important;height:52%!important;
+    border-radius:21px!important;transform:rotate(-11deg)!important;
+    background:linear-gradient(145deg,rgba(255,255,255,.98),rgba(208,230,248,.88))!important;
+    box-shadow:0 19px 36px rgba(53,91,145,.2),inset 0 1px 3px #fff!important;
+  }
+  #launchIntro.launch-intro.is-chooser .ci-scene-wallet .ci-wallet-coin{
+    width:34px!important;height:34px!important;font-size:15px!important;
   }
   #launchIntro.launch-intro.is-chooser .ci-scene-compound{
-    right:1.5%!important;top:42%!important;width:190px!important;height:164px!important;
+    right:1%!important;top:41%!important;width:220px!important;height:194px!important;
+  }
+  #launchIntro.launch-intro.is-chooser .ci-scene-compound .ci-compound-dial{
+    left:12%!important;top:10%!important;width:76%!important;height:76%!important;
+    box-shadow:0 16px 34px rgba(57,104,157,.2),0 0 30px rgba(88,173,178,.2)!important;
+  }
+  #launchIntro.launch-intro.is-chooser .ci-scene-compound .ci-compound-center{
+    left:12%!important;top:10%!important;width:76%!important;height:76%!important;
+    font-size:46px!important;
   }
 }
 @media(max-width:760px){
+  /* Mobile deliberately keeps exactly one original animation. */
   #launchIntro.launch-intro.is-chooser .mini-finance-loop.laptop-loop-one{
     display:block!important;visibility:visible!important;opacity:.52!important;
     position:absolute!important;z-index:4!important;right:2%!important;left:auto!important;
@@ -3777,7 +3799,7 @@ html.currency-onboarding-active body{overflow:hidden}
   }
   #launchIntro.launch-intro.is-chooser .mini-finance-loop.laptop-loop-two,
   #launchIntro.launch-intro.is-chooser .mini-finance-loop.laptop-loop-three,
-  #launchIntro.launch-intro.is-chooser .ci-new-finance-scene{display:none!important}
+  #launchIntro.launch-intro.is-chooser .ci-new-finance-scene{display:none!important;visibility:hidden!important}
   #launchIntro.launch-intro.is-chooser .onboarding-v3-logo{
     position:relative!important;top:auto!important;right:auto!important;
     grid-area:auto!important;width:100%!important;height:104px!important;
@@ -3801,83 +3823,6 @@ html.currency-onboarding-active body{overflow:hidden}
   #launchIntro.launch-intro.is-chooser .ci-new-finance-scene,
   #launchIntro.launch-intro.is-chooser .ci-new-finance-scene *{animation:none!important}
 }
-
-/* New desktop scene A: a glass savings wallet with coins gently transferring in. */
-#launchIntro.launch-intro.is-chooser .ci-wallet-glow{
-  position:absolute;inset:12% 7%;border-radius:36px;
-  background:radial-gradient(ellipse,rgba(91,174,190,.24),rgba(111,143,220,.09) 55%,transparent 75%);
-  filter:blur(10px);animation:ciWalletGlow 4.8s ease-in-out infinite alternate;
-}
-#launchIntro.launch-intro.is-chooser .ci-wallet-card{
-  position:absolute;left:16%;top:31%;width:68%;height:48%;border-radius:17px;
-  background:linear-gradient(145deg,rgba(255,255,255,.94),rgba(225,239,250,.82));
-  border:1px solid rgba(255,255,255,.96);
-  box-shadow:0 15px 30px rgba(53,91,145,.14),inset 0 1px 2px #fff;
-  transform:rotate(-8deg);animation:ciWalletFloat 4.2s ease-in-out infinite;
-}
-#launchIntro.launch-intro.is-chooser .ci-wallet-card:before{
-  content:"";position:absolute;left:0;right:0;top:24%;height:2px;
-  background:linear-gradient(90deg,transparent,rgba(93,147,201,.28),transparent);
-}
-#launchIntro.launch-intro.is-chooser .ci-wallet-chip{
-  position:absolute;left:13%;top:43%;width:25px;height:19px;border-radius:5px;
-  background:linear-gradient(135deg,#f7df9b,#c49d4f);box-shadow:inset 0 0 0 1px rgba(151,115,44,.2);
-}
-#launchIntro.launch-intro.is-chooser .ci-wallet-slot{
-  position:absolute;right:11%;top:42%;width:31%;height:23%;border-radius:8px;
-  background:linear-gradient(135deg,#4d83cf,#71c3b1);box-shadow:0 4px 10px rgba(60,119,174,.2);
-}
-#launchIntro.launch-intro.is-chooser .ci-wallet-coin{
-  position:absolute;z-index:2;width:30px;height:30px;border-radius:50%;
-  display:grid;place-items:center;font-weight:900;font-size:14px;color:#356aa7;
-  background:radial-gradient(circle at 32% 25%,#fff,#e5efff 68%,#c6d9ed);
-  box-shadow:0 7px 15px rgba(52,91,143,.17);animation:ciWalletCoin 3.1s ease-in-out infinite;
-}
-#launchIntro.launch-intro.is-chooser .ci-wallet-coin.one{left:12%;top:5%}
-#launchIntro.launch-intro.is-chooser .ci-wallet-coin.two{right:12%;top:7%;animation-delay:-1.1s}
-#launchIntro.launch-intro.is-chooser .ci-wallet-coin.three{right:4%;bottom:5%;animation-delay:-2s}
-@keyframes ciWalletGlow{from{opacity:.55;transform:scale(.94)}to{opacity:1;transform:scale(1.06)}}
-@keyframes ciWalletFloat{0%,100%{transform:translateY(2px) rotate(-8deg)}50%{transform:translateY(-7px) rotate(-5deg)}}
-@keyframes ciWalletCoin{0%,100%{transform:translateY(5px) rotate(-8deg)}50%{transform:translateY(-9px) rotate(8deg)}}
-
-/* New desktop scene B: a compound-growth dial with a moving progress arc and rising coin. */
-#launchIntro.launch-intro.is-chooser .ci-compound-halo{
-  position:absolute;inset:7%;border-radius:50%;
-  background:radial-gradient(circle,rgba(90,171,183,.2),rgba(105,139,220,.08) 55%,transparent 73%);
-  filter:blur(9px);animation:ciCompoundPulse 4.2s ease-in-out infinite alternate;
-}
-#launchIntro.launch-intro.is-chooser .ci-compound-dial{
-  position:absolute;left:14%;top:13%;width:70%;height:70%;border-radius:50%;
-  background:conic-gradient(from -35deg,rgba(92,193,167,.95) 0 68%,rgba(111,145,219,.18) 68% 100%);
-  box-shadow:0 12px 28px rgba(57,104,157,.13),0 0 22px rgba(88,173,178,.12);
-  animation:ciCompoundTurn 13s linear infinite;
-}
-#launchIntro.launch-intro.is-chooser .ci-compound-dial:before{
-  content:"";position:absolute;inset:9px;border-radius:50%;
-  background:linear-gradient(145deg,rgba(255,255,255,.98),rgba(231,242,251,.94));
-  box-shadow:inset 0 2px 9px rgba(59,95,137,.08);
-}
-#launchIntro.launch-intro.is-chooser .ci-compound-center{
-  position:absolute;left:14%;top:13%;width:70%;height:70%;display:grid;place-items:center;
-  color:#258c78;font-size:38px;font-weight:900;text-shadow:0 4px 12px rgba(46,133,120,.15);
-  animation:ciCompoundRise 2.6s ease-in-out infinite;
-}
-#launchIntro.launch-intro.is-chooser .ci-compound-coin{
-  position:absolute;right:0;top:2%;width:34px;height:34px;border-radius:50%;
-  display:grid;place-items:center;color:#946f25;font-size:15px;font-weight:900;
-  background:radial-gradient(circle at 30% 25%,#fff5ca,#e5c36e 72%,#bd9949);
-  box-shadow:0 7px 15px rgba(137,111,48,.2);animation:ciCompoundCoin 3.5s ease-in-out infinite;
-}
-#launchIntro.launch-intro.is-chooser .ci-compound-spark{
-  position:absolute;left:4%;bottom:10%;width:8px;height:8px;border-radius:50%;
-  background:#79cdb8;box-shadow:0 0 13px rgba(91,197,177,.8);
-  animation:ciCompoundSpark 2.2s ease-in-out infinite alternate;
-}
-@keyframes ciCompoundPulse{from{opacity:.55;transform:scale(.93)}to{opacity:1;transform:scale(1.07)}}
-@keyframes ciCompoundTurn{to{transform:rotate(360deg)}}
-@keyframes ciCompoundRise{0%,100%{transform:translateY(3px)}50%{transform:translateY(-5px)}}
-@keyframes ciCompoundCoin{0%,100%{transform:translateY(5px) rotate(-12deg)}50%{transform:translateY(-10px) rotate(12deg)}}
-@keyframes ciCompoundSpark{from{opacity:.35;transform:scale(.7)}to{opacity:1;transform:scale(1.3)}}
 </style>
 
 </head>
