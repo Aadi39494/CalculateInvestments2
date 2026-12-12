@@ -4090,6 +4090,75 @@ html.currency-onboarding-active body{overflow:hidden}
   #launchIntro.launch-intro.is-chooser .mini-loop-coin.coin-eight{display:none!important}
 }
 
+
+/* FINAL OVERRIDE — currency chooser desktop composition and complete currency set. */
+@media(min-width:1501px){
+  #launchIntro.launch-intro.is-chooser .onboarding-card-v3{
+    overflow:visible!important;padding-top:24px!important;
+  }
+  #launchIntro.launch-intro.is-chooser .onboarding-v3-heading{
+    position:relative!important;top:0!important;transform:none!important;
+    margin-top:0!important;padding-top:18px!important;
+    overflow:visible!important;
+  }
+  #launchIntro.launch-intro.is-chooser .onboarding-card-v3 h2{
+    line-height:1.16!important;padding-top:.16em!important;padding-bottom:.24em!important;
+    overflow:visible!important;
+  }
+  /* Original animation: centered in the open upper-middle lane, clear of currency names. */
+  #launchIntro.launch-intro.is-chooser .mini-finance-loop.laptop-loop-one{
+    top:17%!important;right:25%!important;bottom:auto!important;left:auto!important;
+    width:clamp(360px,22vw,410px)!important;height:clamp(205px,13vw,240px)!important;
+    z-index:4!important;opacity:1!important;
+  }
+  /* Wallet: bottom-right lane. Growth dial: upper-right lane. */
+  #launchIntro.launch-intro.is-chooser .ci-scene-wallet{
+    top:61%!important;right:15%!important;width:270px!important;height:208px!important;z-index:3!important;
+  }
+  #launchIntro.launch-intro.is-chooser .ci-scene-compound{
+    top:27%!important;right:1.5%!important;width:250px!important;height:219px!important;z-index:3!important;
+  }
+}
+@media(min-width:1201px) and (max-width:1500px){
+  #launchIntro.launch-intro.is-chooser .onboarding-card-v3{overflow:visible!important;padding-top:18px!important}
+  #launchIntro.launch-intro.is-chooser .onboarding-v3-heading{top:0!important;transform:none!important;padding-top:14px!important;overflow:visible!important}
+  #launchIntro.launch-intro.is-chooser .onboarding-card-v3 h2{line-height:1.15!important;padding-top:.14em!important;padding-bottom:.22em!important;overflow:visible!important}
+  #launchIntro.launch-intro.is-chooser .mini-finance-loop.laptop-loop-one{
+    top:18%!important;right:25%!important;bottom:auto!important;left:auto!important;
+    width:clamp(290px,23vw,340px)!important;height:clamp(166px,13vw,198px)!important;z-index:4!important;
+  }
+  #launchIntro.launch-intro.is-chooser .ci-scene-wallet{top:62%!important;right:14%!important;width:220px!important;height:170px!important}
+  #launchIntro.launch-intro.is-chooser .ci-scene-compound{top:29%!important;right:0!important;width:205px!important;height:180px!important}
+}
+/* Keep every one of the eight currency marks visible in the original animation,
+   including its single retained mobile instance. */
+#launchIntro.launch-intro.is-chooser .mini-loop-coin.coin-one{content:normal}
+#launchIntro.launch-intro.is-chooser .mini-loop-coin.coin-four,
+#launchIntro.launch-intro.is-chooser .mini-loop-coin.coin-five,
+#launchIntro.launch-intro.is-chooser .mini-loop-coin.coin-six,
+#launchIntro.launch-intro.is-chooser .mini-loop-coin.coin-seven,
+#launchIntro.launch-intro.is-chooser .mini-loop-coin.coin-eight{
+  display:grid!important;visibility:visible!important;opacity:1!important;
+}
+#launchIntro.launch-intro.is-chooser .mini-loop-coin.coin-four{left:4%!important;top:34%!important}
+#launchIntro.launch-intro.is-chooser .mini-loop-coin.coin-five{left:83%!important;top:5%!important}
+#launchIntro.launch-intro.is-chooser .mini-loop-coin.coin-six{left:82%!important;bottom:4%!important}
+#launchIntro.launch-intro.is-chooser .mini-loop-coin.coin-seven{left:4%!important;bottom:8%!important;font-size:10px!important}
+#launchIntro.launch-intro.is-chooser .mini-loop-coin.coin-eight{left:58%!important;bottom:2%!important;font-size:10px!important}
+@media(max-width:760px){
+  #launchIntro.launch-intro.is-chooser .onboarding-v3-heading{top:auto!important;transform:none!important;padding-top:0!important}
+  #launchIntro.launch-intro.is-chooser .mini-finance-loop.laptop-loop-one{
+    display:block!important;visibility:visible!important;opacity:.52!important;
+    right:2%!important;left:auto!important;top:auto!important;bottom:8px!important;
+    width:min(174px,46vw)!important;height:100px!important;
+  }
+  #launchIntro.launch-intro.is-chooser .mini-loop-coin.coin-four,
+  #launchIntro.launch-intro.is-chooser .mini-loop-coin.coin-five,
+  #launchIntro.launch-intro.is-chooser .mini-loop-coin.coin-six,
+  #launchIntro.launch-intro.is-chooser .mini-loop-coin.coin-seven,
+  #launchIntro.launch-intro.is-chooser .mini-loop-coin.coin-eight{display:grid!important}
+}
+
 </style>
 
 </head>
