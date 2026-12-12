@@ -8371,21 +8371,17 @@ document.addEventListener('click', function(event){
 
 /* The logo is moved out of the floating card by the script below.
    This makes its coordinates relative to the full viewport, not the left panel. */
-#launchIntro.launch-intro.is-chooser>.onboarding-v3-logo{
+#launchIntro.launch-intro.is-chooser>#ciChooserBrandFixed{
   position:absolute!important;top:5px!important;right:clamp(10px,1.7vw,28px)!important;
-  left:auto!important;bottom:auto!important;inset-inline:auto!important;
+  left:auto!important;bottom:auto!important;width:138px!important;height:auto!important;
   display:flex!important;align-items:flex-start!important;justify-content:flex-end!important;
-  width:88px!important;height:auto!important;min-height:0!important;
-  margin:0!important;padding:0!important;z-index:10020!important;
-  pointer-events:none!important;transform:none!important;
+  margin:0!important;padding:0!important;z-index:10020!important;pointer-events:none!important;
 }
-#launchIntro.launch-intro.is-chooser>.onboarding-v3-logo>.onboarding-logo{
-  display:block!important;position:static!important;
-  width:88px!important;min-width:88px!important;max-width:88px!important;
-  height:auto!important;max-height:none!important;margin:0!important;padding:0!important;
-  object-fit:contain!important;object-position:right top!important;
-  background:transparent!important;border:0!important;outline:0!important;
-  border-radius:0!important;box-shadow:none!important;filter:none!important;animation:none!important;
+#launchIntro.launch-intro.is-chooser>#ciChooserBrandFixed img{
+  display:block!important;position:static!important;width:138px!important;min-width:138px!important;
+  max-width:138px!important;height:auto!important;max-height:none!important;margin:0!important;padding:0!important;
+  object-fit:contain!important;object-position:right top!important;background:transparent!important;
+  border:0!important;box-shadow:none!important;filter:none!important;animation:none!important;
 }
 #launchIntro.launch-intro.is-chooser>.onboarding-card-v3{
   position:relative!important;z-index:5!important;
@@ -8496,7 +8492,7 @@ document.addEventListener('click', function(event){
       brand.id="ciChooserBrandFixed";
       brand.setAttribute("aria-label","Calculate Investments");
       brand.appendChild(logo);
-      document.body.appendChild(brand);
+      intro.appendChild(brand);
       if(oldBrand)oldBrand.remove();
     }
 
@@ -8517,7 +8513,7 @@ document.addEventListener('click', function(event){
         isolation:isolate!important;
       }
       #ciChooserMovingBackground{
-        position:absolute!important;inset:0!important;z-index:0!important;
+        position:fixed!important;inset:0!important;z-index:0!important;
         display:block!important;overflow:hidden!important;pointer-events:none!important;
         opacity:1!important;contain:paint!important;
       }
@@ -8526,7 +8522,7 @@ document.addEventListener('click', function(event){
         background:
           radial-gradient(ellipse 38% 33% at 18% 30%,rgba(42,126,255,.52) 0%,rgba(42,126,255,0) 76%),
           radial-gradient(ellipse 40% 35% at 82% 24%,rgba(28,204,174,.43) 0%,rgba(28,204,174,0) 74%),
-          radial-gradient(ellipse 42% 37% at 76% 82%,rgba(131,101,255,.37) 0%,rgba(131,101,255,0) 76%),
+          radial-gradient(ellipse 42% 37% at 76% 82%,rgba(151,112,255,.68) 0%,rgba(131,101,255,0) 76%),
           radial-gradient(ellipse 34% 32% at 20% 82%,rgba(62,174,221,.38) 0%,rgba(62,174,221,0) 76%),
           linear-gradient(125deg,#edf4ff 0%,#f8fbff 46%,#eaf9f4 100%);
         background-size:160% 160%,170% 170%,165% 165%,160% 160%,100% 100%;
@@ -8545,26 +8541,26 @@ document.addEventListener('click', function(event){
         position:absolute!important;display:block!important;pointer-events:none!important;
         width:178vw!important;height:66vh!important;min-height:320px!important;
         border-radius:50%!important;filter:blur(24px) saturate(1.9)!important;
-        opacity:.62!important;mix-blend-mode:multiply!important;will-change:transform!important;z-index:1!important;
+        opacity:.78!important;mix-blend-mode:screen!important;will-change:transform!important;z-index:1!important;
         background-repeat:no-repeat!important;
       }
       #ciChooserMovingBackground .ci-aurora-wave.wave-one{
         left:-34%!important;top:2%!important;
-        background:linear-gradient(112deg,transparent 0%,rgba(59,130,246,.08) 9%,rgba(59,130,246,.68) 24%,rgba(45,212,191,.66) 43%,rgba(139,112,255,.56) 61%,rgba(59,130,246,.34) 75%,transparent 91%)!important;
+        background:linear-gradient(112deg,transparent 0%,rgba(59,130,246,.08) 9%,rgba(59,130,246,.68) 24%,rgba(45,212,191,.66) 43%,rgba(160,126,255,.88) 61%,rgba(59,130,246,.34) 75%,transparent 91%)!important;
         animation:ciAuroraRibbonOne 1.42s cubic-bezier(.45,0,.55,1) infinite alternate!important;
       }
       #ciChooserMovingBackground .ci-aurora-wave.wave-two{
         left:-15%!important;bottom:-31%!important;top:auto!important;
         width:190vw!important;height:60vh!important;min-height:290px!important;
-        opacity:.5!important;
-        background:linear-gradient(108deg,transparent 0%,rgba(35,190,174,.08) 8%,rgba(35,190,174,.64) 25%,rgba(80,157,242,.54) 43%,rgba(139,112,255,.58) 59%,rgba(35,190,174,.32) 76%,transparent 92%)!important;
+        opacity:.68!important;
+        background:linear-gradient(108deg,transparent 0%,rgba(35,190,174,.08) 8%,rgba(35,190,174,.64) 25%,rgba(80,157,242,.54) 43%,rgba(160,126,255,.86) 59%,rgba(35,190,174,.32) 76%,transparent 92%)!important;
         animation:ciAuroraRibbonTwo 1.78s cubic-bezier(.42,0,.58,1) infinite alternate!important;
       }
       #ciChooserMovingBackground .ci-aurora-wave.wave-three{
         right:-44%!important;left:auto!important;top:20%!important;
         width:158vw!important;height:56vh!important;min-height:270px!important;
-        opacity:.44!important;
-        background:linear-gradient(116deg,transparent 0%,rgba(79,145,255,.08) 10%,rgba(79,145,255,.58) 28%,rgba(70,224,190,.62) 45%,rgba(139,112,255,.5) 64%,rgba(79,145,255,.28) 80%,transparent 94%)!important;
+        opacity:.62!important;
+        background:linear-gradient(116deg,transparent 0%,rgba(79,145,255,.08) 10%,rgba(79,145,255,.58) 28%,rgba(70,224,190,.62) 45%,rgba(160,126,255,.82) 64%,rgba(79,145,255,.28) 80%,transparent 94%)!important;
         animation:ciAuroraRibbonThree 1.5s cubic-bezier(.44,0,.56,1) infinite alternate!important;
       }
       @keyframes ciAuroraRibbonOne{
@@ -8591,14 +8587,14 @@ document.addEventListener('click', function(event){
       }
       #ciChooserBrandFixed{
         position:fixed!important;top:2px!important;right:18px!important;left:auto!important;bottom:auto!important;
-        width:130px!important;height:auto!important;min-width:0!important;max-width:130px!important;
+        width:138px!important;height:auto!important;min-width:0!important;max-width:138px!important;
         margin:0!important;padding:0!important;display:none;align-items:flex-start!important;
         justify-content:flex-end!important;z-index:100000!important;pointer-events:none!important;
         transform:none!important;background:transparent!important;border:0!important;box-shadow:none!important;
       }
       #ciChooserBrandFixed img{
-        display:block!important;position:static!important;width:130px!important;min-width:130px!important;
-        max-width:130px!important;height:auto!important;max-height:48px!important;margin:0!important;
+        display:block!important;position:static!important;width:138px!important;min-width:138px!important;
+        max-width:138px!important;height:auto!important;max-height:48px!important;margin:0!important;
         padding:0!important;object-fit:contain!important;object-position:right top!important;
         background:transparent!important;border:0!important;outline:0!important;border-radius:0!important;
         box-shadow:none!important;mix-blend-mode:normal!important;filter:none!important;animation:none!important;
@@ -8617,12 +8613,12 @@ document.addEventListener('click', function(event){
         }
       }
       @media(max-width:760px){
-        #ciChooserBrandFixed{top:3px!important;right:9px!important;width:102px!important;max-width:102px!important}
-        #ciChooserBrandFixed img{width:102px!important;min-width:102px!important;max-width:102px!important;max-height:44px!important}
-        #ciChooserMovingBackground .ci-aurora-wave{filter:blur(20px) saturate(1.7)!important;opacity:.36!important;mix-blend-mode:multiply!important}
-        #ciChooserMovingBackground .ci-aurora-wave.wave-one{animation-duration:1.68s!important}
-        #ciChooserMovingBackground .ci-aurora-wave.wave-two{animation-duration:2.05s!important}
-        #ciChooserMovingBackground .ci-aurora-wave.wave-three{animation-duration:1.82s!important}
+        #ciChooserBrandFixed{top:3px!important;right:9px!important;width:108px!important;max-width:108px!important}
+        #ciChooserBrandFixed img{width:108px!important;min-width:108px!important;max-width:108px!important;max-height:46px!important}
+        #ciChooserMovingBackground .ci-aurora-wave{filter:blur(20px) saturate(1.7)!important;opacity:.68!important;mix-blend-mode:screen!important}
+        #ciChooserMovingBackground .ci-aurora-wave.wave-one{animation-duration:1.35s!important}
+        #ciChooserMovingBackground .ci-aurora-wave.wave-two{animation-duration:1.65s!important}
+        #ciChooserMovingBackground .ci-aurora-wave.wave-three{animation-duration:1.48s!important}
         #ciChooserMovingBackground::before{
           filter:blur(23px) saturate(1.45);
           animation-duration:1.04s!important;
@@ -9507,8 +9503,8 @@ document.addEventListener('click', function(event){
 }
 @media(max-width:760px){
   #launchIntro.launch-intro.is-chooser>.onboarding-card-v3{padding-top:46px!important}
-  #launchIntro.launch-intro.is-chooser>.onboarding-v3-logo{top:6px!important;right:10px!important;width:80px!important}
-  #launchIntro.launch-intro.is-chooser>.onboarding-v3-logo>.onboarding-logo{width:80px!important;min-width:80px!important;max-width:80px!important}
+  #launchIntro.launch-intro.is-chooser>#ciChooserBrandFixed{top:6px!important;right:10px!important;width:108px!important}
+  #launchIntro.launch-intro.is-chooser>#ciChooserBrandFixed img{width:108px!important;min-width:108px!important;max-width:108px!important}
   #launchIntro.launch-intro.is-chooser>.ci-crazy-moving-aurora::before{filter:blur(28px) saturate(1.45);animation-duration:1.22s,3.8s}
   #launchIntro.launch-intro.is-chooser>.ci-crazy-moving-aurora::after{animation-duration:2.6s}
   #launchIntro.launch-intro.is-chooser .mini-finance-loop.laptop-loop-one{
