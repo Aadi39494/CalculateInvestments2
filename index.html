@@ -3854,34 +3854,17 @@ html.currency-onboarding-active body{overflow:hidden}
   @keyframes ciCompoundArrow{0%,100%{transform:translateY(2px) scale(.96)}50%{transform:translateY(-3px) scale(1.04)}}
   @keyframes ciCompoundCoin{0%,100%{transform:translate(0,0)}50%{transform:translate(-7px,9px)}}
   @keyframes ciCompoundSpark{0%,100%{opacity:.5;transform:scale(.8)}50%{opacity:1;transform:scale(1.25)}}
-  /* Animations 2 and 3: separate wallet-transfer and compound-growth scenes. */
-  #launchIntro.launch-intro.is-chooser .ci-new-finance-scene{
-    display:block!important;visibility:visible!important;opacity:1!important;
-    position:absolute!important;z-index:2!important;pointer-events:none!important;
-    overflow:visible!important;
-  }
-  #launchIntro.launch-intro.is-chooser .ci-scene-wallet{
-    right:15%!important;top:51%!important;width:224px!important;height:184px!important;
-  }
-  #launchIntro.launch-intro.is-chooser .ci-scene-wallet .ci-wallet-card{
-    left:12%!important;top:28%!important;width:76%!important;height:52%!important;
-    border-radius:21px!important;transform:rotate(-11deg)!important;
-    background:linear-gradient(145deg,rgba(255,255,255,.98),rgba(208,230,248,.88))!important;
-    box-shadow:0 19px 36px rgba(53,91,145,.2),inset 0 1px 3px #fff!important;
-  }
-  #launchIntro.launch-intro.is-chooser .ci-scene-wallet .ci-wallet-coin{
-    width:34px!important;height:34px!important;font-size:15px!important;
-  }
-  #launchIntro.launch-intro.is-chooser .ci-scene-compound{
-    right:1%!important;top:41%!important;width:220px!important;height:194px!important;
-  }
-  #launchIntro.launch-intro.is-chooser .ci-scene-compound .ci-compound-dial{
-    left:12%!important;top:10%!important;width:76%!important;height:76%!important;
-    box-shadow:0 16px 34px rgba(57,104,157,.2),0 0 30px rgba(88,173,178,.2)!important;
-  }
-  #launchIntro.launch-intro.is-chooser .ci-scene-compound .ci-compound-center{
-    left:12%!important;top:10%!important;width:76%!important;height:76%!important;
-    font-size:46px!important;
+  /* Keep the three desktop scenes in separate, non-overlapping lanes. */
+  @media(min-width:761px) and (max-width:1200px){
+    #launchIntro.launch-intro.is-chooser .mini-finance-loop.laptop-loop-one{
+      right:39%!important;width:clamp(270px,27vw,324px)!important;height:clamp(156px,15vw,190px)!important;
+    }
+    #launchIntro.launch-intro.is-chooser .ci-scene-wallet{
+      right:16%!important;width:176px!important;height:154px!important;
+    }
+    #launchIntro.launch-intro.is-chooser .ci-scene-compound{
+      right:1%!important;width:176px!important;height:154px!important;
+    }
   }
 }
 @media(max-width:760px){
