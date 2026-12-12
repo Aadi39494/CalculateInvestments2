@@ -6720,6 +6720,8 @@ function initializeLaunchIntro(){
   }
 
   function showCurrencyChooser(){
+    const chooserBrand = overlay.querySelector(':scope > .onboarding-v3-logo');
+    if (chooserBrand) chooserBrand.hidden = false;
     overlay.setAttribute('aria-hidden','false');
     overlay.classList.remove('is-exiting','is-replaying');
     overlay.classList.add('is-chooser');
@@ -6741,6 +6743,10 @@ function initializeLaunchIntro(){
   }
 
   function runLogoGateToDashboard(){
+    // Hide the chooser-only brand before the separate black logo reveal.
+    // The large centered launch logo is the ONLY logo shown during this phase.
+    const chooserBrand = overlay.querySelector(':scope > .onboarding-v3-logo');
+    if (chooserBrand) chooserBrand.hidden = true;
     // The dashboard remains inert during the shortened 1.2-second logo sequence.
     overlay.setAttribute('aria-hidden','true');
     root.classList.remove('currency-onboarding-active');
@@ -9544,4 +9550,42 @@ document.addEventListener('click', function(event){
 @media(prefers-reduced-motion:reduce){
   #launchIntro.launch-intro.is-chooser>.ci-crazy-moving-aurora::before{animation:none!important}
 }
+</style>
+
+
+<style id="ci-final-main-chooser-and-logo-gate-fix">
+#launchIntro.launch-intro.is-replaying>.onboarding-v3-logo,
+#launchIntro.launch-intro.is-exiting>.onboarding-v3-logo,
+#launchIntro.launch-intro:not(.is-chooser)>.onboarding-v3-logo{display:none!important}
+#launchIntro.launch-intro.is-chooser>.onboarding-v3-logo{display:flex!important;z-index:20!important}
+#launchIntro.launch-intro.is-chooser>.ci-crazy-moving-aurora{
+ position:absolute!important;left:39%!important;right:-7%!important;top:-14%!important;bottom:-14%!important;
+ z-index:0!important;display:block!important;visibility:visible!important;opacity:1!important;
+ overflow:hidden!important;pointer-events:none!important;
+}
+#launchIntro.launch-intro.is-chooser>.ci-crazy-moving-aurora::before{
+ content:""!important;position:absolute!important;inset:-24%!important;display:block!important;
+ background:
+ radial-gradient(ellipse 44% 40% at 24% 30%,rgba(42,139,255,.70) 0%,transparent 72%),
+ radial-gradient(ellipse 48% 44% at 75% 24%,rgba(40,224,194,.62) 0%,transparent 72%),
+ radial-gradient(ellipse 52% 48% at 76% 78%,rgba(150,104,255,.86) 0%,transparent 72%),
+ radial-gradient(ellipse 42% 40% at 20% 82%,rgba(60,190,226,.58) 0%,transparent 72%);
+ filter:blur(42px) saturate(1.9)!important;opacity:1!important;
+ animation:ciMainHomepageAuroraReal 2.6s ease-in-out infinite alternate!important;
+ will-change:transform,background-position!important;
+}
+#launchIntro.launch-intro.is-chooser>.ci-crazy-moving-aurora::after{content:none!important;display:none!important}
+@keyframes ciMainHomepageAuroraReal{
+ 0%{transform:translate3d(-4%,2%,0) scale(.98);background-position:0% 20%,100% 0%,100% 100%,0% 100%}
+ 50%{transform:translate3d(4%,-3%,0) scale(1.12);background-position:80% 100%,0% 70%,15% 0%,100% 20%}
+ 100%{transform:translate3d(-2%,-4%,0) scale(1.06);background-position:100% 0%,30% 100%,0% 30%,80% 0%}
+}
+#launchIntro.launch-intro.is-chooser>.onboarding-card-v3,
+#launchIntro.launch-intro.is-chooser .ci-right-redesign,
+#launchIntro.launch-intro.is-chooser .mini-finance-loop{position:relative!important;z-index:2!important}
+@media(max-width:760px){
+ #launchIntro.launch-intro.is-chooser>.ci-crazy-moving-aurora{left:48%!important;right:-22%!important;top:8%!important;bottom:4%!important}
+ #launchIntro.launch-intro.is-chooser>.ci-crazy-moving-aurora::before{filter:blur(27px) saturate(1.55)!important;opacity:.76!important;animation-duration:3.4s!important}
+}
+@media(prefers-reduced-motion:reduce){#launchIntro.launch-intro.is-chooser>.ci-crazy-moving-aurora::before{animation:none!important}}
 </style>
