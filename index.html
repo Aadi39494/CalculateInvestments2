@@ -4291,87 +4291,6 @@ html.currency-onboarding-active body{overflow:hidden}
 }
 </style>
 
-<style id="ci-main-homepage-aurora-and-logo-final">
-/* Main currency chooser: one full-screen aurora layer behind the existing content. */
-html body #launchIntro.launch-intro.is-chooser{
-  isolation:isolate!important;
-  background:#f4f7ff!important;
-}
-html body #launchIntro.launch-intro.is-chooser>.ci-crazy-moving-aurora{
-  position:absolute!important;inset:-9%!important;z-index:0!important;
-  display:block!important;visibility:visible!important;opacity:1!important;
-  overflow:hidden!important;pointer-events:none!important;
-}
-html body #launchIntro.launch-intro.is-chooser>.ci-crazy-moving-aurora::before{
-  content:""!important;position:absolute!important;inset:-28%!important;display:block!important;
-  background:
-    radial-gradient(ellipse 46% 42% at 15% 20%,rgba(58,132,255,.62) 0%,rgba(58,132,255,0) 76%),
-    radial-gradient(ellipse 48% 44% at 83% 18%,rgba(51,218,197,.48) 0%,rgba(51,218,197,0) 74%),
-    radial-gradient(ellipse 48% 46% at 76% 82%,rgba(157,124,255,.82) 0%,rgba(157,124,255,0) 76%),
-    radial-gradient(ellipse 42% 40% at 18% 86%,rgba(86,190,230,.46) 0%,rgba(86,190,230,0) 76%),
-    linear-gradient(125deg,#eaf2ff 0%,#f8fbff 45%,#eaf9f5 72%,#e4dcff 100%)!important;
-  background-size:165% 165%,175% 175%,170% 170%,160% 160%,100% 100%!important;
-  filter:blur(34px) saturate(1.75)!important;
-  opacity:1!important;transform:translate3d(0,0,0);
-  animation:ciMainChooserAuroraFlow 1.55s cubic-bezier(.45,0,.55,1) infinite alternate!important;
-  will-change:transform,background-position!important;
-}
-html body #launchIntro.launch-intro.is-chooser>.ci-crazy-moving-aurora::after{
-  content:""!important;position:absolute!important;inset:-48%!important;display:block!important;
-  background:conic-gradient(from 0deg at 50% 50%,
-    transparent 0deg,rgba(68,139,255,.22) 48deg,transparent 105deg,
-    rgba(48,220,190,.25) 168deg,transparent 228deg,
-    rgba(164,126,255,.44) 292deg,transparent 360deg)!important;
-  filter:blur(30px) saturate(1.6)!important;mix-blend-mode:screen!important;
-  opacity:.9!important;pointer-events:none!important;
-  animation:ciMainChooserAuroraShimmer 3.2s linear infinite!important;
-}
-@keyframes ciMainChooserAuroraFlow{
-  0%{transform:translate3d(-5%,3%,0) scale(1.03);background-position:0% 20%,100% 0%,100% 100%,0% 100%,50% 50%}
-  50%{transform:translate3d(4%,-3%,0) scale(1.1);background-position:85% 100%,0% 75%,20% 0%,100% 25%,30% 80%}
-  100%{transform:translate3d(-3%,-4%,0) scale(1.08);background-position:100% 0%,35% 100%,0% 35%,80% 0%,90% 15%}
-}
-@keyframes ciMainChooserAuroraShimmer{
-  to{transform:rotate(360deg) scale(1.08)}
-}
-/* Keep the original logo image and wrapper together; anchor it at the top-right. */
-html body #launchIntro.launch-intro.is-chooser>.onboarding-v3-logo{
-  position:fixed!important;top:8px!important;right:14px!important;left:auto!important;bottom:auto!important;
-  display:flex!important;align-items:center!important;justify-content:flex-end!important;
-  width:132px!important;min-width:132px!important;max-width:132px!important;
-  height:48px!important;min-height:0!important;margin:0!important;padding:0!important;
-  overflow:visible!important;z-index:100100!important;
-  background:transparent!important;border:0!important;box-shadow:none!important;
-}
-html body #launchIntro.launch-intro.is-chooser>.onboarding-v3-logo img#onboardingLogo{
-  display:block!important;position:static!important;flex:none!important;
-  width:132px!important;min-width:132px!important;max-width:132px!important;
-  height:auto!important;max-height:48px!important;object-fit:contain!important;
-  object-position:right center!important;background:transparent!important;
-  border:0!important;outline:0!important;border-radius:0!important;box-shadow:none!important;
-  filter:none!important;animation:none!important;transform:none!important;
-}
-@media(max-width:760px){
-  html body #launchIntro.launch-intro.is-chooser>.ci-crazy-moving-aurora::before{
-    filter:blur(25px) saturate(1.55)!important;opacity:.82!important;
-    animation-duration:1.8s!important;
-  }
-  html body #launchIntro.launch-intro.is-chooser>.ci-crazy-moving-aurora::after{
-    opacity:.62!important;animation-duration:3.8s!important;
-  }
-  html body #launchIntro.launch-intro.is-chooser>.onboarding-v3-logo{
-    top:7px!important;right:9px!important;width:106px!important;min-width:106px!important;
-    max-width:106px!important;height:40px!important;
-  }
-  html body #launchIntro.launch-intro.is-chooser>.onboarding-v3-logo img#onboardingLogo{
-    width:106px!important;min-width:106px!important;max-width:106px!important;max-height:40px!important;
-  }
-}
-@media(prefers-reduced-motion:reduce){
-  html body #launchIntro.launch-intro.is-chooser>.ci-crazy-moving-aurora::before,
-  html body #launchIntro.launch-intro.is-chooser>.ci-crazy-moving-aurora::after{animation:none!important}
-}
-</style>
 </head>
 <body>
 <div class="launch-intro is-chooser" id="launchIntro" aria-hidden="true">
@@ -8559,7 +8478,207 @@ document.addEventListener('click', function(event){
 }
 </style>
 
+<script id="ci-chooser-visual-repair-20261212">
+(function(){
+  function initChooserVisualRepair(){
+    const intro=document.getElementById("launchIntro");
+    const onboarding=document.getElementById("currencyOnboarding");
+    if(!intro||!onboarding||document.getElementById("ciChooserBrandFixed"))return;
 
+    const oldBrand=intro.querySelector(".onboarding-v3-logo");
+    const logo=intro.querySelector("#onboardingLogo");
+    if(logo){
+      const brand=document.createElement("div");
+      brand.id="ciChooserBrandFixed";
+      brand.setAttribute("aria-label","Calculate Investments");
+      brand.appendChild(logo);
+      intro.appendChild(brand);
+      if(oldBrand)oldBrand.remove();
+    }
+
+    const css=document.createElement("style");
+    css.id="ciChooserVisualRepairStyles";
+    css.textContent=`
+      #launchIntro.launch-intro.is-chooser{
+        background:rgba(244,248,255,.12)!important;
+        isolation:isolate!important;
+      }
+      #launchIntro.launch-intro.is-chooser::before,
+      #launchIntro.launch-intro.is-chooser::after{
+        display:none!important;content:none!important;animation:none!important;
+      }
+      #currencyOnboarding{
+        z-index:2!important;
+        background:transparent!important;
+        isolation:isolate!important;
+      }
+      #ciChooserMovingBackground{
+        position:fixed!important;inset:0!important;z-index:0!important;
+        display:block!important;overflow:hidden!important;pointer-events:none!important;
+        opacity:1!important;contain:paint!important;
+      }
+      #ciChooserMovingBackground::before{
+        content:"";position:absolute;inset:-34%!important;display:block;
+        background:
+          radial-gradient(ellipse 38% 33% at 18% 30%,rgba(42,126,255,.52) 0%,rgba(42,126,255,0) 76%),
+          radial-gradient(ellipse 40% 35% at 82% 24%,rgba(28,204,174,.43) 0%,rgba(28,204,174,0) 74%),
+          radial-gradient(ellipse 42% 37% at 76% 82%,rgba(151,112,255,.68) 0%,rgba(131,101,255,0) 76%),
+          radial-gradient(ellipse 34% 32% at 20% 82%,rgba(62,174,221,.38) 0%,rgba(62,174,221,0) 76%),
+          linear-gradient(125deg,#edf4ff 0%,#f8fbff 46%,#eaf9f4 100%);
+        background-size:160% 160%,170% 170%,165% 165%,160% 160%,100% 100%;
+        background-position:0% 25%,100% 0%,100% 100%,0% 100%,50% 50%;
+        filter:blur(29px) saturate(1.65);
+        opacity:.96;will-change:transform,background-position;
+        animation:ciChooserCrazyBackdrop .86s linear infinite!important;
+      }
+      #ciChooserMovingBackground::after{
+        content:"";position:absolute;inset:-60% -25%;display:block;
+        background:linear-gradient(112deg,transparent 34%,rgba(255,255,255,.17) 44%,rgba(255,255,255,.06) 49%,transparent 59%);
+        opacity:.8;pointer-events:none;mix-blend-mode:screen;
+      }
+      /* Three broad aurora ribbons create visible, fluid wave movement behind the UI. */
+      #ciChooserMovingBackground .ci-aurora-wave{
+        position:absolute!important;display:block!important;pointer-events:none!important;
+        width:178vw!important;height:66vh!important;min-height:320px!important;
+        border-radius:50%!important;filter:blur(24px) saturate(1.9)!important;
+        opacity:.78!important;mix-blend-mode:screen!important;will-change:transform!important;z-index:1!important;
+        background-repeat:no-repeat!important;
+      }
+      #ciChooserMovingBackground .ci-aurora-wave.wave-one{
+        left:-34%!important;top:2%!important;
+        background:linear-gradient(112deg,transparent 0%,rgba(59,130,246,.08) 9%,rgba(59,130,246,.68) 24%,rgba(45,212,191,.66) 43%,rgba(160,126,255,.88) 61%,rgba(59,130,246,.34) 75%,transparent 91%)!important;
+        animation:ciAuroraRibbonOne 1.42s cubic-bezier(.45,0,.55,1) infinite alternate!important;
+      }
+      #ciChooserMovingBackground .ci-aurora-wave.wave-two{
+        left:-15%!important;bottom:-31%!important;top:auto!important;
+        width:190vw!important;height:60vh!important;min-height:290px!important;
+        opacity:.68!important;
+        background:linear-gradient(108deg,transparent 0%,rgba(35,190,174,.08) 8%,rgba(35,190,174,.64) 25%,rgba(80,157,242,.54) 43%,rgba(160,126,255,.86) 59%,rgba(35,190,174,.32) 76%,transparent 92%)!important;
+        animation:ciAuroraRibbonTwo 1.78s cubic-bezier(.42,0,.58,1) infinite alternate!important;
+      }
+      #ciChooserMovingBackground .ci-aurora-wave.wave-three{
+        right:-44%!important;left:auto!important;top:20%!important;
+        width:158vw!important;height:56vh!important;min-height:270px!important;
+        opacity:.62!important;
+        background:linear-gradient(116deg,transparent 0%,rgba(79,145,255,.08) 10%,rgba(79,145,255,.58) 28%,rgba(70,224,190,.62) 45%,rgba(160,126,255,.82) 64%,rgba(79,145,255,.28) 80%,transparent 94%)!important;
+        animation:ciAuroraRibbonThree 1.5s cubic-bezier(.44,0,.56,1) infinite alternate!important;
+      }
+      @keyframes ciAuroraRibbonOne{
+        0%{transform:translate3d(-24%,-9%,0) rotate(-11deg) scale(1,.8)}
+        50%{transform:translate3d(1%,6%,0) rotate(1deg) scale(1.12,1.08)}
+        100%{transform:translate3d(26%,-7%,0) rotate(11deg) scale(1.18,.84)}
+      }
+      @keyframes ciAuroraRibbonTwo{
+        0%{transform:translate3d(27%,10%,0) rotate(10deg) scale(1.08,.82)}
+        50%{transform:translate3d(-1%,-7%,0) rotate(-2deg) scale(.98,1.12)}
+        100%{transform:translate3d(-28%,8%,0) rotate(-12deg) scale(1.15,.86)}
+      }
+      @keyframes ciAuroraRibbonThree{
+        0%{transform:translate3d(24%,-8%,0) rotate(12deg) scale(.94,.82)}
+        50%{transform:translate3d(-2%,7%,0) rotate(-1deg) scale(1.1,1.12)}
+        100%{transform:translate3d(-25%,-6%,0) rotate(-11deg) scale(1.06,.86)}
+      }
+      @keyframes ciChooserCrazyBackdrop{
+        0%{transform:translate3d(-6%,3%,0) scale(1.04) rotate(-2deg);background-position:0% 25%,100% 0%,100% 100%,0% 100%,50% 50%}
+        22%{transform:translate3d(5%,-4%,0) scale(1.12) rotate(1.6deg);background-position:85% 100%,0% 75%,20% 0%,100% 25%,20% 80%}
+        48%{transform:translate3d(-4%,-5%,0) scale(1.08) rotate(-1.2deg);background-position:100% 0%,35% 100%,0% 40%,80% 0%,90% 15%}
+        74%{transform:translate3d(6%,4%,0) scale(1.15) rotate(2deg);background-position:20% 100%,100% 15%,85% 100%,10% 45%,5% 90%}
+        100%{transform:translate3d(-6%,3%,0) scale(1.04) rotate(-2deg);background-position:0% 25%,100% 0%,100% 100%,0% 100%,50% 50%}
+      }
+      #ciChooserBrandFixed{
+        position:fixed!important;top:2px!important;right:18px!important;left:auto!important;bottom:auto!important;
+        width:138px!important;height:auto!important;min-width:0!important;max-width:138px!important;
+        margin:0!important;padding:0!important;display:none;align-items:flex-start!important;
+        justify-content:flex-end!important;z-index:100000!important;pointer-events:none!important;
+        transform:none!important;background:transparent!important;border:0!important;box-shadow:none!important;
+      }
+      #ciChooserBrandFixed img{
+        display:block!important;position:static!important;width:138px!important;min-width:138px!important;
+        max-width:138px!important;height:auto!important;max-height:48px!important;margin:0!important;
+        padding:0!important;object-fit:contain!important;object-position:right top!important;
+        background:transparent!important;border:0!important;outline:0!important;border-radius:0!important;
+        box-shadow:none!important;mix-blend-mode:normal!important;filter:none!important;animation:none!important;
+      }
+      #launchIntro.is-replaying #ciChooserMovingBackground,
+      #launchIntro:not(.is-chooser) #ciChooserMovingBackground{display:none!important}
+      @media(min-width:761px){
+        #launchIntro.launch-intro.is-chooser .ci-right-redesign{
+          transform-origin:52% 50%!important;will-change:transform!important;
+          animation:ciChooserFinanceScene 1.35s ease-in-out infinite alternate!important;
+        }
+        @keyframes ciChooserFinanceScene{
+          0%{transform:translate3d(-9px,5px,0) scale(.985)}
+          50%{transform:translate3d(8px,-7px,0) scale(1.025)}
+          100%{transform:translate3d(-3px,5px,0) scale(1.04)}
+        }
+      }
+      @media(max-width:760px){
+        #ciChooserBrandFixed{top:3px!important;right:9px!important;width:108px!important;max-width:108px!important}
+        #ciChooserBrandFixed img{width:108px!important;min-width:108px!important;max-width:108px!important;max-height:46px!important}
+        #ciChooserMovingBackground .ci-aurora-wave{filter:blur(20px) saturate(1.7)!important;opacity:.68!important;mix-blend-mode:screen!important}
+        #ciChooserMovingBackground .ci-aurora-wave.wave-one{animation-duration:1.35s!important}
+        #ciChooserMovingBackground .ci-aurora-wave.wave-two{animation-duration:1.65s!important}
+        #ciChooserMovingBackground .ci-aurora-wave.wave-three{animation-duration:1.48s!important}
+        #ciChooserMovingBackground::before{
+          filter:blur(23px) saturate(1.45);
+          animation-duration:1.04s!important;
+          opacity:.82;
+        }
+        #launchIntro.launch-intro.is-chooser .mini-finance-loop.laptop-loop-one{
+          transform-origin:center!important;will-change:transform!important;
+          animation:ciChooserMobileScene 1.08s ease-in-out infinite alternate!important;
+        }
+        @keyframes ciChooserMobileScene{
+          0%{transform:translate3d(-3px,4px,0) scale(.98)}
+          50%{transform:translate3d(4px,-4px,0) scale(1.035)}
+          100%{transform:translate3d(-2px,3px,0) scale(1.01)}
+        }
+      }
+      @media(prefers-reduced-motion:reduce){
+        #ciChooserMovingBackground::before,
+        #launchIntro.launch-intro.is-chooser .ci-right-redesign,
+        #launchIntro.launch-intro.is-chooser .mini-finance-loop.laptop-loop-one{animation:none!important}
+      }
+    `;
+    document.head.appendChild(css);
+
+    const movingBg=document.createElement("div");
+    movingBg.id="ciChooserMovingBackground";
+    movingBg.setAttribute("aria-hidden","true");
+    ["wave-one","wave-two","wave-three"].forEach(name=>{
+      const wave=document.createElement("span");
+      wave.className="ci-aurora-wave "+name;
+      wave.setAttribute("aria-hidden","true");
+      movingBg.appendChild(wave);
+    });
+    intro.insertBefore(movingBg,intro.firstChild);
+
+    function syncChooserState(){
+      const active=!!(intro.isConnected&&intro.classList.contains("is-chooser")&&
+        document.documentElement.classList.contains("currency-onboarding-active")&&
+        !intro.classList.contains("is-replaying"));
+      const brand=document.getElementById("ciChooserBrandFixed");
+      if(brand)brand.style.setProperty("display",active?"flex":"none","important");
+      movingBg.style.setProperty("display",active?"block":"none","important");
+      if(!intro.isConnected){
+        if(brand)brand.style.setProperty("display","none","important");
+        movingBg.remove();
+        observer.disconnect();
+      }
+    }
+    const observer=new MutationObserver(syncChooserState);
+    observer.observe(intro,{attributes:true,attributeFilter:["class"]});
+    observer.observe(document.documentElement,{attributes:true,attributeFilter:["class"]});
+    observer.observe(document.body,{childList:true});
+    syncChooserState();
+  }
+  if(document.readyState==="loading"){
+    document.addEventListener("DOMContentLoaded",initChooserVisualRepair,{once:true});
+  }else{
+    initChooserVisualRepair();
+  }
+})();
+</script>
 <style id="ci-chooser-wave-aurora-enhancement-v1">/* version marker only */</style>
 <style id="ci-aurora-wave-visibility-fix-v2">/* verified aurora wave visibility update */</style>
 </body>
@@ -9409,139 +9528,3 @@ document.addEventListener('click', function(event){
 
 
 
-
-
-<style id="ci-main-chooser-aurora-correction-20261212">
-/* MAIN homepage currency chooser only: one visible aurora on desktop, one compact glow on mobile. */
-#launchIntro.launch-intro.is-chooser{
-  isolation:isolate!important;
-  overflow:hidden!important;
-  background:linear-gradient(115deg,#f9fbff 0%,#f3f8ff 48%,#eef9fb 100%)!important;
-}
-#launchIntro.launch-intro.is-chooser>.ci-crazy-moving-aurora{
-  position:absolute!important;inset:0!important;z-index:1!important;
-  display:block!important;overflow:hidden!important;pointer-events:none!important;
-  opacity:1!important;
-}
-#launchIntro.launch-intro.is-chooser>.ci-crazy-moving-aurora::before{
-  content:""!important;position:absolute!important;
-  left:37%!important;right:-17%!important;top:-28%!important;bottom:-28%!important;
-  display:block!important;pointer-events:none!important;
-  background:
-    radial-gradient(ellipse at 34% 36%,rgba(50,151,255,.58) 0%,rgba(50,151,255,0) 43%),
-    radial-gradient(ellipse at 74% 26%,rgba(54,220,197,.58) 0%,rgba(54,220,197,0) 42%),
-    radial-gradient(ellipse at 78% 76%,rgba(145,105,255,.58) 0%,rgba(145,105,255,0) 45%),
-    radial-gradient(ellipse at 28% 82%,rgba(56,194,178,.44) 0%,rgba(56,194,178,0) 42%);
-  background-size:150% 150%;
-  filter:blur(48px) saturate(1.8);
-  opacity:.92;
-  transform:translate3d(0,0,0);
-  animation:ciMainChooserSingleAurora 4.2s cubic-bezier(.45,0,.25,1) infinite alternate!important;
-  will-change:transform,background-position;
-}
-#launchIntro.launch-intro.is-chooser>.ci-crazy-moving-aurora::after{
-  content:none!important;display:none!important;animation:none!important;
-}
-#launchIntro.launch-intro.is-chooser>.onboarding-v3-logo{
-  z-index:10020!important;
-}
-#launchIntro.launch-intro.is-chooser .ci-right-redesign{
-  animation:none!important;
-}
-@keyframes ciMainChooserSingleAurora{
-  0%{transform:translate3d(-3%,2%,0) scale(1);background-position:0% 35%}
-  35%{transform:translate3d(2%,-3%,0) scale(1.09);background-position:75% 0%}
-  70%{transform:translate3d(-1%,3%,0) scale(1.04);background-position:100% 80%}
-  100%{transform:translate3d(3%,-2%,0) scale(1.12);background-position:20% 100%}
-}
-@media(max-width:760px){
-  #launchIntro.launch-intro.is-chooser>.ci-crazy-moving-aurora::before{
-    left:34%!important;right:-24%!important;top:8%!important;bottom:18%!important;
-    filter:blur(30px) saturate(1.55);opacity:.52;
-    animation-duration:5.2s!important;
-  }
-  #launchIntro.launch-intro.is-chooser>.ci-right-redesign{animation:none!important}
-}
-@media(prefers-reduced-motion:reduce){
-  #launchIntro.launch-intro.is-chooser>.ci-crazy-moving-aurora::before{animation:none!important}
-}
-</style>
-
-
-<style id="ci-main-chooser-actual-fix-20261212">
-/* Main homepage chooser only. Hide the small chooser brand during the separate black logo-reveal stage. */
-#launchIntro.launch-intro:not(.is-chooser)>.onboarding-v3-logo{
-  display:none!important;
-}
-/* Keep the existing currency card, right-side illustration and top-right brand above the aura. */
-#launchIntro.launch-intro.is-chooser{
-  isolation:isolate!important;
-  overflow:hidden!important;
-  background:linear-gradient(120deg,#f9fbff 0%,#f3f8ff 48%,#eef9fb 100%)!important;
-}
-#launchIntro.launch-intro.is-chooser>.ci-crazy-moving-aurora{
-  position:absolute!important;
-  left:38%!important;right:-8%!important;top:-12%!important;bottom:-12%!important;
-  z-index:0!important;display:block!important;visibility:visible!important;
-  opacity:1!important;pointer-events:none!important;overflow:hidden!important;
-}
-#launchIntro.launch-intro.is-chooser>.ci-crazy-moving-aurora::before{
-  content:""!important;position:absolute!important;inset:-22%!important;display:block!important;
-  background:
-    radial-gradient(ellipse 48% 44% at 22% 24%,rgba(55,139,255,.58) 0%,rgba(55,139,255,0) 74%),
-    radial-gradient(ellipse 52% 48% at 78% 18%,rgba(48,220,194,.52) 0%,rgba(48,220,194,0) 73%),
-    radial-gradient(ellipse 54% 50% at 75% 78%,rgba(151,112,255,.72) 0%,rgba(151,112,255,0) 74%),
-    radial-gradient(ellipse 44% 46% at 18% 84%,rgba(72,183,230,.48) 0%,rgba(72,183,230,0) 75%),
-    linear-gradient(125deg,#eaf2ff 0%,#f7fbff 48%,#e7f8f5 76%,#e5ddff 100%)!important;
-  background-size:170% 170%,180% 180%,175% 175%,165% 165%,100% 100%!important;
-  filter:blur(34px) saturate(1.8)!important;
-  opacity:.96!important;transform:translate3d(0,0,0);
-  animation:ciMainChooserAuroraActuallyVisible 1.7s cubic-bezier(.45,0,.55,1) infinite alternate!important;
-  will-change:transform,background-position!important;
-}
-#launchIntro.launch-intro.is-chooser>.ci-crazy-moving-aurora::after{
-  content:none!important;display:none!important;animation:none!important;
-}
-@keyframes ciMainChooserAuroraActuallyVisible{
-  0%{transform:translate3d(-5%,3%,0) scale(1.02);background-position:0% 20%,100% 0%,100% 100%,0% 100%,50% 50%}
-  50%{transform:translate3d(4%,-3%,0) scale(1.10);background-position:85% 100%,0% 75%,20% 0%,100% 25%,30% 80%}
-  100%{transform:translate3d(-3%,-4%,0) scale(1.06);background-position:100% 0%,35% 100%,0% 35%,80% 0%,90% 15%}
-}
-#launchIntro.launch-intro.is-chooser>.onboarding-card-v3,
-#launchIntro.launch-intro.is-chooser .ci-right-redesign,
-#launchIntro.launch-intro.is-chooser .mini-finance-loop.laptop-loop-one{
-  position:relative!important;z-index:2!important;
-}
-#launchIntro.launch-intro.is-chooser>.onboarding-v3-logo{
-  position:absolute!important;top:8px!important;right:clamp(12px,1.8vw,28px)!important;
-  left:auto!important;bottom:auto!important;display:flex!important;
-  width:132px!important;min-width:132px!important;max-width:132px!important;
-  height:auto!important;min-height:0!important;margin:0!important;padding:0!important;
-  z-index:10!important;pointer-events:none!important;
-}
-#launchIntro.launch-intro.is-chooser>.onboarding-v3-logo img#onboardingLogo{
-  display:block!important;width:132px!important;min-width:132px!important;max-width:132px!important;
-  height:auto!important;max-height:48px!important;object-fit:contain!important;
-  object-position:right top!important;background:transparent!important;border:0!important;
-  border-radius:0!important;box-shadow:none!important;filter:none!important;animation:none!important;
-}
-@media(max-width:760px){
-  #launchIntro.launch-intro.is-chooser>.ci-crazy-moving-aurora{
-    left:30%!important;right:-18%!important;top:4%!important;bottom:2%!important;
-  }
-  #launchIntro.launch-intro.is-chooser>.ci-crazy-moving-aurora::before{
-    filter:blur(23px) saturate(1.55)!important;opacity:.68!important;
-    animation-duration:2.1s!important;
-  }
-  #launchIntro.launch-intro.is-chooser>.onboarding-v3-logo{
-    top:7px!important;right:9px!important;width:106px!important;
-    min-width:106px!important;max-width:106px!important;
-  }
-  #launchIntro.launch-intro.is-chooser>.onboarding-v3-logo img#onboardingLogo{
-    width:106px!important;min-width:106px!important;max-width:106px!important;max-height:40px!important;
-  }
-}
-@media(prefers-reduced-motion:reduce){
-  #launchIntro.launch-intro.is-chooser>.ci-crazy-moving-aurora::before{animation:none!important}
-}
-</style>
