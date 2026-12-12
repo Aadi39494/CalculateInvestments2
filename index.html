@@ -8289,3 +8289,63 @@ document.addEventListener('click', function(event){
   #launchIntro.launch-intro.is-chooser::after{animation:none!important}
 }
 </style>
+
+<style id="ci-chooser-logo-flow-fix-v2">
+/* Keep the brand in normal document flow: never float it over the heading. */
+#launchIntro.launch-intro.is-chooser .onboarding-v3-logo{
+  position:static!important;
+  inset:auto!important;
+  float:none!important;
+  transform:none!important;
+  display:flex!important;
+  width:100%!important;
+  height:auto!important;
+  min-width:0!important;
+  max-width:none!important;
+  align-items:center!important;
+  justify-content:flex-start!important;
+  margin:0 0 16px!important;
+  padding:0!important;
+  overflow:visible!important;
+  z-index:2!important;
+  background:transparent!important;
+  border:0!important;
+  box-shadow:none!important;
+}
+#launchIntro.launch-intro.is-chooser .onboarding-card-v3 .onboarding-logo{
+  position:static!important;
+  display:block!important;
+  flex:none!important;
+  width:116px!important;
+  max-width:116px!important;
+  height:auto!important;
+  max-height:29px!important;
+  margin:0!important;
+  padding:0!important;
+  object-fit:contain!important;
+  object-position:left center!important;
+  overflow:visible!important;
+  transform:none!important;
+  clip-path:none!important;
+  filter:none!important;
+  animation:none!important;
+}
+#launchIntro.launch-intro.is-chooser .onboarding-v3-heading{
+  position:relative!important;
+  clear:both!important;
+  margin-top:0!important;
+  z-index:2!important;
+}
+@media(max-width:760px){
+  #launchIntro.launch-intro.is-chooser .onboarding-v3-logo{
+    position:static!important;
+    margin:0 0 13px!important;
+    justify-content:flex-start!important;
+  }
+  #launchIntro.launch-intro.is-chooser .onboarding-card-v3 .onboarding-logo{
+    width:102px!important;
+    max-width:102px!important;
+    max-height:25px!important;
+  }
+}
+</style>
