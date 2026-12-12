@@ -8218,3 +8218,74 @@ document.addEventListener('click', function(event){
  #launchIntro.launch-intro.is-chooser .onboarding-card-v3 .onboarding-logo{width:96px!important;max-width:96px!important;max-height:36px!important}
 }
 </style>
+
+<style id="ci-chooser-luxury-top-left-motion-v1">
+/* R2: keep the currency chooser itself untouched; refine only the brand position and ambient backdrop. */
+#launchIntro.launch-intro.is-chooser{
+  isolation:isolate!important;
+  background:
+    radial-gradient(ellipse at 18% 78%,rgba(183,238,211,.34),transparent 42%),
+    radial-gradient(ellipse at 78% 24%,rgba(177,211,255,.42),transparent 46%),
+    linear-gradient(122deg,#fbfcff 0%,#f1f6fc 48%,#f8f7f2 100%)!important;
+  background-size:100% 100%!important;
+}
+#launchIntro.launch-intro.is-chooser::before{
+  content:"";position:fixed;inset:-32%;z-index:0;pointer-events:none;
+  background:
+    radial-gradient(ellipse at 18% 42%,rgba(76,139,255,.24) 0%,transparent 30%),
+    radial-gradient(ellipse at 76% 26%,rgba(91,218,190,.22) 0%,transparent 29%),
+    radial-gradient(ellipse at 68% 82%,rgba(173,151,255,.18) 0%,transparent 28%),
+    radial-gradient(ellipse at 28% 88%,rgba(255,220,157,.18) 0%,transparent 27%);
+  background-size:145% 145%;
+  filter:blur(34px) saturate(1.18);
+  opacity:.9;
+  transform:translate3d(-5%,2%,0) scale(1.04);
+  animation:ciLuxuryAurora 6.2s cubic-bezier(.45,0,.25,1) infinite alternate;
+  will-change:transform,background-position;
+}
+#launchIntro.launch-intro.is-chooser::after{
+  content:"";position:fixed;inset:-45% -70%;z-index:0;pointer-events:none;
+  background:linear-gradient(112deg,transparent 39%,rgba(255,255,255,0) 44%,rgba(255,255,255,.42) 49%,rgba(153,207,255,.12) 52%,transparent 59%);
+  opacity:.62;transform:translate3d(-38%,0,0) rotate(-7deg);
+  animation:ciLuxurySweep 4.6s cubic-bezier(.55,.05,.25,1) infinite;
+  will-change:transform;
+}
+#launchIntro.launch-intro.is-chooser .onboarding-card-v3{
+  position:relative;z-index:2;
+}
+#launchIntro.launch-intro.is-chooser .onboarding-v3-logo{
+  position:fixed!important;top:16px!important;left:22px!important;right:auto!important;bottom:auto!important;
+  width:94px!important;height:36px!important;min-width:0!important;max-width:94px!important;
+  margin:0!important;padding:0!important;display:flex!important;align-items:center!important;justify-content:flex-start!important;
+  overflow:visible!important;z-index:90!important;background:transparent!important;border:0!important;box-shadow:none!important;
+}
+#launchIntro.launch-intro.is-chooser .onboarding-card-v3 .onboarding-logo{
+  display:block!important;width:88px!important;max-width:88px!important;height:auto!important;max-height:32px!important;
+  object-fit:contain!important;object-position:left center!important;overflow:visible!important;
+  transform:none!important;clip-path:none!important;filter:none!important;animation:none!important;
+}
+@media(max-width:760px){
+  #launchIntro.launch-intro.is-chooser .onboarding-v3-logo{
+    top:10px!important;left:12px!important;right:auto!important;width:78px!important;height:30px!important;max-width:78px!important;
+  }
+  #launchIntro.launch-intro.is-chooser .onboarding-card-v3 .onboarding-logo{
+    width:72px!important;max-width:72px!important;max-height:27px!important;object-position:left center!important;
+  }
+}
+@keyframes ciLuxuryAurora{
+  0%{background-position:0% 40%;transform:translate3d(-5%,2%,0) scale(1.04)}
+  35%{background-position:65% 0%;transform:translate3d(3%,-3%,0) scale(1.09)}
+  70%{background-position:100% 78%;transform:translate3d(-2%,4%,0) scale(1.06)}
+  100%{background-position:12% 100%;transform:translate3d(5%,-2%,0) scale(1.1)}
+}
+@keyframes ciLuxurySweep{
+  0%{transform:translate3d(-42%,0,0) rotate(-7deg);opacity:0}
+  12%{opacity:.62}
+  82%{opacity:.38}
+  100%{transform:translate3d(42%,0,0) rotate(-7deg);opacity:0}
+}
+@media(prefers-reduced-motion:reduce){
+  #launchIntro.launch-intro.is-chooser::before,
+  #launchIntro.launch-intro.is-chooser::after{animation:none!important}
+}
+</style>
