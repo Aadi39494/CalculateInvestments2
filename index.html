@@ -3940,6 +3940,65 @@ html.currency-onboarding-active body{overflow:hidden}
   #launchIntro.launch-intro.is-chooser .ci-new-finance-scene{animation:none!important}
 }
 
+
+/* Final desktop polish: protect the heading descender and give each animation its own staggered area. */
+@media(min-width:1201px){
+  #launchIntro.launch-intro.is-chooser .onboarding-v3-heading{
+    overflow:visible!important;padding:0 0 .16em!important;
+    margin-bottom:clamp(24px,3.2vh,38px)!important;
+  }
+  #launchIntro.launch-intro.is-chooser .onboarding-card-v3 h2{
+    line-height:1.04!important;padding:0 0 .12em!important;
+    overflow:visible!important;max-width:760px!important;
+  }
+  #launchIntro.launch-intro.is-chooser .onboarding-v3-logo{
+    width:292px!important;min-width:292px!important;height:88px!important;
+    right:clamp(28px,3.2vw,62px)!important;
+  }
+  #launchIntro.launch-intro.is-chooser .onboarding-card-v3 .onboarding-logo{
+    width:268px!important;max-width:none!important;height:auto!important;
+    max-height:none!important;object-fit:contain!important;overflow:visible!important;
+  }
+  #launchIntro.launch-intro.is-chooser .mini-finance-loop.laptop-loop-one{
+    top:34%!important;right:40%!important;bottom:auto!important;
+    width:clamp(330px,21vw,390px)!important;height:clamp(190px,12vw,225px)!important;
+    transform:translateY(0)!important;
+  }
+  #launchIntro.launch-intro.is-chooser .ci-scene-wallet{
+    top:57%!important;right:19%!important;width:300px!important;height:230px!important;
+  }
+  #launchIntro.launch-intro.is-chooser .ci-scene-compound{
+    top:27%!important;right:1.5%!important;width:270px!important;height:236px!important;
+  }
+}
+@media(min-width:761px) and (max-width:1200px){
+  #launchIntro.launch-intro.is-chooser .onboarding-card-v3 h2{
+    line-height:1.05!important;padding-bottom:.12em!important;overflow:visible!important;
+  }
+  #launchIntro.launch-intro.is-chooser .onboarding-v3-heading{
+    overflow:visible!important;padding-bottom:.12em!important;
+  }
+  #launchIntro.launch-intro.is-chooser .onboarding-v3-logo{
+    width:250px!important;min-width:250px!important;height:82px!important;
+  }
+  #launchIntro.launch-intro.is-chooser .onboarding-card-v3 .onboarding-logo{
+    width:230px!important;max-width:none!important;max-height:none!important;height:auto!important;
+  }
+  #launchIntro.launch-intro.is-chooser .mini-finance-loop.laptop-loop-one{
+    top:34%!important;right:39%!important;width:clamp(250px,25vw,300px)!important;height:clamp(145px,14vw,175px)!important;
+  }
+  #launchIntro.launch-intro.is-chooser .ci-scene-wallet{
+    top:58%!important;right:17%!important;width:205px!important;height:158px!important;
+  }
+  #launchIntro.launch-intro.is-chooser .ci-scene-compound{
+    top:26%!important;right:0!important;width:190px!important;height:166px!important;
+  }
+}
+@media(max-width:760px){
+  /* Preserve the established mobile logo and single original animation exactly. */
+  #launchIntro.launch-intro.is-chooser .ci-new-finance-scene{display:none!important}
+}
+
 </style>
 
 </head>
