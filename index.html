@@ -3901,6 +3901,45 @@ html.currency-onboarding-active body{overflow:hidden}
   #launchIntro.launch-intro.is-chooser .ci-new-finance-scene,
   #launchIntro.launch-intro.is-chooser .ci-new-finance-scene *{animation:none!important}
 }
+
+/* Final, self-contained SVG scenes: explicit geometry prevents inherited card styles from turning them into blank boxes. */
+@media(min-width:761px){
+  #launchIntro.launch-intro.is-chooser .ci-new-finance-scene{
+    display:block!important;position:absolute!important;z-index:3!important;
+    height:auto!important;max-width:none!important;overflow:visible!important;
+    background:transparent!important;border:0!important;border-radius:0!important;
+    box-shadow:none!important;pointer-events:none!important;visibility:visible!important;opacity:1!important;
+  }
+  #launchIntro.launch-intro.is-chooser .ci-scene-wallet{
+    right:14.5%!important;top:43%!important;width:260px!important;height:200px!important;
+  }
+  #launchIntro.launch-intro.is-chooser .ci-scene-compound{
+    right:0.5%!important;top:39%!important;width:240px!important;height:210px!important;
+  }
+  #launchIntro.launch-intro.is-chooser .ci-wallet-float{transform-box:fill-box;transform-origin:center;animation:ciSvgWalletFloat 4.8s ease-in-out infinite}
+  #launchIntro.launch-intro.is-chooser .ci-wallet-coins{transform-box:fill-box;transform-origin:center;animation:ciSvgCoinDrift 4s ease-in-out infinite}
+  #launchIntro.launch-intro.is-chooser .ci-growth-rotor{transform-box:fill-box;transform-origin:50% 50%;animation:ciSvgGrowthRotate 22s linear infinite}
+  #launchIntro.launch-intro.is-chooser .ci-growth-arrow{transform-box:fill-box;transform-origin:center;animation:ciSvgArrowPulse 3s ease-in-out infinite}
+  #launchIntro.launch-intro.is-chooser .ci-growth-coin{transform-box:fill-box;transform-origin:center;animation:ciSvgCoinDrift 3.6s ease-in-out infinite}
+}
+@media(min-width:761px) and (max-width:1200px){
+  #launchIntro.launch-intro.is-chooser .mini-finance-loop.laptop-loop-one{right:40%!important;width:clamp(250px,25vw,300px)!important;height:clamp(145px,14vw,175px)!important}
+  #launchIntro.launch-intro.is-chooser .ci-scene-wallet{right:15%!important;width:205px!important}
+  #launchIntro.launch-intro.is-chooser .ci-scene-compound{right:0!important;width:190px!important}
+}
+@keyframes ciSvgWalletFloat{0%,100%{transform:translateY(3px) rotate(-1deg)}50%{transform:translateY(-9px) rotate(1deg)}}
+@keyframes ciSvgCoinDrift{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes ciSvgGrowthRotate{to{transform:rotate(360deg)}}
+@keyframes ciSvgArrowPulse{0%,100%{transform:translateY(2px) scale(.96)}50%{transform:translateY(-3px) scale(1.04)}}
+@media(max-width:760px){
+  #launchIntro.launch-intro.is-chooser .ci-new-finance-scene{display:none!important;visibility:hidden!important}
+  #launchIntro.launch-intro.is-chooser .mini-finance-loop.laptop-loop-one{display:block!important}
+}
+@media(prefers-reduced-motion:reduce){
+  #launchIntro.launch-intro.is-chooser .ci-new-finance-scene *,
+  #launchIntro.launch-intro.is-chooser .ci-new-finance-scene{animation:none!important}
+}
+
 </style>
 
 </head>
@@ -3934,15 +3973,41 @@ html.currency-onboarding-active body{overflow:hidden}
       <div class="mini-loop-coin coin-one">₹</div><div class="mini-loop-coin coin-two">$</div>
       <div class="mini-loop-coin coin-three">€</div><div class="mini-loop-stack"><i></i><i></i><i></i></div>
     </div>
-    <div class="ci-new-finance-scene ci-scene-wallet" aria-hidden="true">
-      <div class="ci-wallet-glow"></div>
-      <div class="ci-wallet-card"><span class="ci-wallet-chip"></span><span class="ci-wallet-slot"></span></div>
-      <span class="ci-wallet-coin one">£</span><span class="ci-wallet-coin two">€</span><span class="ci-wallet-coin three">$</span>
-    </div>
-    <div class="ci-new-finance-scene ci-scene-compound" aria-hidden="true">
-      <div class="ci-compound-halo"></div><div class="ci-compound-dial"></div>
-      <div class="ci-compound-center">↗</div><span class="ci-compound-coin">₹</span><span class="ci-compound-spark"></span>
-    </div>
+    <svg class="ci-new-finance-scene ci-scene-wallet" viewBox="0 0 260 200" role="img" aria-label="Animated savings wallet">
+      <defs>
+        <linearGradient id="ciWalletFill" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".58" stop-color="#eaf3fc"/><stop offset="1" stop-color="#cfe4f4"/></linearGradient>
+        <linearGradient id="ciWalletGold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff0b2"/><stop offset=".55" stop-color="#d9b45c"/><stop offset="1" stop-color="#fff1bc"/></linearGradient>
+        <filter id="ciWalletShadow" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="13" stdDeviation="10" flood-color="#527ba8" flood-opacity=".22"/></filter>
+      </defs>
+      <ellipse cx="128" cy="108" rx="104" ry="72" fill="#78b9c4" opacity=".12"/>
+      <g class="ci-wallet-float" filter="url(#ciWalletShadow)">
+        <rect x="38" y="56" width="180" height="112" rx="25" fill="url(#ciWalletFill)" stroke="#fff" stroke-width="3" transform="rotate(-8 128 112)"/>
+        <path d="M54 91 Q130 74 205 91" fill="none" stroke="#a9c9df" stroke-width="2" opacity=".8"/>
+        <rect x="68" y="116" width="45" height="31" rx="7" fill="url(#ciWalletGold)" stroke="#c9a54f" stroke-width="1.4"/>
+        <path d="M83 126h15M83 134h15" stroke="#9b7831" stroke-width="2" stroke-linecap="round"/>
+        <rect x="147" y="118" width="48" height="8" rx="4" fill="#78b9bd" opacity=".7"/>
+      </g>
+      <g class="ci-wallet-coins" filter="url(#ciWalletShadow)">
+        <circle cx="43" cy="48" r="18" fill="#fff" stroke="#d8e8f7" stroke-width="2"/><text x="43" y="55" text-anchor="middle" font-size="20" font-weight="700" fill="#3972c5">£</text>
+        <circle cx="215" cy="54" r="17" fill="#fff" stroke="#d8e8f7" stroke-width="2"/><text x="215" y="60" text-anchor="middle" font-size="18" font-weight="700" fill="#3972c5">€</text>
+        <circle cx="207" cy="166" r="16" fill="#fff" stroke="#d8e8f7" stroke-width="2"/><text x="207" y="172" text-anchor="middle" font-size="18" font-weight="700" fill="#3972c5">$</text>
+      </g>
+    </svg>
+    <svg class="ci-new-finance-scene ci-scene-compound" viewBox="0 0 240 210" role="img" aria-label="Animated compound growth dial">
+      <defs>
+        <radialGradient id="ciGrowthFill"><stop offset="0" stop-color="#ffffff"/><stop offset=".75" stop-color="#e5f3f5"/><stop offset="1" stop-color="#d5e8f4"/></radialGradient>
+        <filter id="ciGrowthShadow" x="-35%" y="-35%" width="170%" height="170%"><feDropShadow dx="0" dy="12" stdDeviation="9" flood-color="#527ba8" flood-opacity=".2"/></filter>
+      </defs>
+      <circle cx="118" cy="104" r="91" fill="#78b9c4" opacity=".11"/>
+      <g class="ci-growth-rotor" filter="url(#ciGrowthShadow)">
+        <circle cx="118" cy="101" r="70" fill="url(#ciGrowthFill)" stroke="#a9c7e4" stroke-width="3"/>
+        <circle cx="118" cy="101" r="54" fill="none" stroke="#78c9b5" stroke-width="3" stroke-dasharray="75 20 95 20" stroke-linecap="round"/>
+        <circle cx="118" cy="101" r="37" fill="none" stroke="#6e9ddd" stroke-width="3" stroke-dasharray="48 18" stroke-linecap="round"/>
+      </g>
+      <g class="ci-growth-arrow"><path d="M87 119 L119 78 L116 99 L143 91" fill="none" stroke="#299d83" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M126 79 L146 88 L139 108" fill="none" stroke="#299d83" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></g>
+      <g class="ci-growth-coin" filter="url(#ciGrowthShadow)"><circle cx="194" cy="36" r="20" fill="#fff" stroke="#d8e8f7" stroke-width="2"/><text x="194" y="43" text-anchor="middle" font-size="20" font-weight="700" fill="#3972c5">₹</text></g>
+      <circle cx="39" cy="163" r="5" fill="#72cbb2"><animate attributeName="r" values="4;7;4" dur="2.4s" repeatCount="indefinite"/></circle>
+    </svg>
 
   <div class="currency-finance-motion" aria-hidden="true">
     <svg class="finance-motion-svg" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
