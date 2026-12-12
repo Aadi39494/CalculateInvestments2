@@ -8038,38 +8038,73 @@ document.addEventListener('click', function(event){
 })();
 </script>
 <div class="site-copyright">Copyright &copy; 2026 Calculate Investments. All rights reserved.</div>
-<style id="ci-right-side-redesign-v1">
-/* Desktop-only redesign of the illustration area. Left-side chooser remains unchanged. */
-#launchIntro.launch-intro.is-chooser .ci-right-redesign{display:none;pointer-events:none}
-@media(min-width:761px){
-#launchIntro.launch-intro.is-chooser .ci-right-redesign{display:block!important;position:absolute!important;z-index:2!important;left:49.5%!important;right:1.5%!important;top:17%!important;bottom:3%!important;width:auto!important;height:auto!important;overflow:visible!important;pointer-events:none!important;isolation:isolate!important}
-#launchIntro.launch-intro.is-chooser .ci-right-redesign>svg{display:block!important;width:100%!important;height:100%!important;overflow:visible!important}
-#launchIntro.launch-intro.is-chooser .mini-finance-loop,#launchIntro.launch-intro.is-chooser .ci-new-finance-scene{display:none!important;visibility:hidden!important;opacity:0!important}
-#launchIntro.launch-intro.is-chooser .rd-chart{transform-origin:252px 350px;animation:rdFloat 6.5s ease-in-out infinite}
-#launchIntro.launch-intro.is-chooser .rd-bars rect{transform-box:fill-box;transform-origin:center bottom;animation:rdBars 2.6s ease-in-out infinite}
-#launchIntro.launch-intro.is-chooser .rd-bars rect:nth-child(2){animation-delay:-.3s}#launchIntro.launch-intro.is-chooser .rd-bars rect:nth-child(3){animation-delay:-.6s}#launchIntro.launch-intro.is-chooser .rd-bars rect:nth-child(4){animation-delay:-.9s}#launchIntro.launch-intro.is-chooser .rd-bars rect:nth-child(5){animation-delay:-1.2s}#launchIntro.launch-intro.is-chooser .rd-bars rect:nth-child(6){animation-delay:-1.5s}
-#launchIntro.launch-intro.is-chooser .rd-line{stroke-dasharray:520;stroke-dashoffset:520;animation:rdDraw 3.6s cubic-bezier(.55,.05,.2,1) infinite}
-#launchIntro.launch-intro.is-chooser .rd-orbit{transform-origin:680px 172px;animation:rdFloat 7s ease-in-out infinite}
-#launchIntro.launch-intro.is-chooser .rd-ring-a{transform-origin:680px 172px;animation:rdSpin 28s linear infinite}
-#launchIntro.launch-intro.is-chooser .rd-ring-b{transform-origin:680px 172px;animation:rdSpinBack 19s linear infinite}
-#launchIntro.launch-intro.is-chooser .rd-coins g{transform-box:fill-box;transform-origin:center;animation:rdCoin 3.8s ease-in-out infinite}
-#launchIntro.launch-intro.is-chooser .rd-coins g:nth-child(even){animation-delay:-1.9s}
-#launchIntro.launch-intro.is-chooser .rd-portfolio{transform-origin:655px 475px;animation:rdPortfolio 5.8s ease-in-out infinite}
-#launchIntro.launch-intro.is-chooser .rd-minibars rect{transform-box:fill-box;transform-origin:center bottom;animation:rdBars 2s ease-in-out infinite}
-#launchIntro.launch-intro.is-chooser .rd-minibars rect:nth-child(2){animation-delay:-.5s}#launchIntro.launch-intro.is-chooser .rd-minibars rect:nth-child(3){animation-delay:-1s}#launchIntro.launch-intro.is-chooser .rd-minibars rect:nth-child(4){animation-delay:-1.5s}
-#launchIntro.launch-intro.is-chooser .rd-gold{transform-box:fill-box;transform-origin:center;animation:rdGold 4.2s ease-in-out infinite}
-#launchIntro.launch-intro.is-chooser .rd-floats{transform-box:fill-box;transform-origin:center;animation:rdCoin 4.6s ease-in-out infinite}
+<style id="ci-right-side-redesign-v2">
+/* Right-side only: fixed to the viewport so parent grid/overflow rules cannot hide or distort it.
+   The left currency chooser markup and styles are intentionally untouched. */
+@media (min-width:761px){
+  #launchIntro .ci-right-redesign{
+    display:block!important;visibility:visible!important;opacity:1!important;
+    position:fixed!important;z-index:30!important;
+    left:48.5vw!important;right:1.5vw!important;
+    top:15vh!important;bottom:3vh!important;
+    width:auto!important;height:auto!important;max-width:none!important;max-height:none!important;
+    overflow:visible!important;pointer-events:none!important;
+    isolation:isolate!important;contain:layout style!important;
+  }
+  #launchIntro .ci-right-redesign>svg{
+    display:block!important;visibility:visible!important;opacity:1!important;
+    width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;
+    overflow:visible!important;
+  }
+  /* Retire the old overlapping desktop illustrations; the new SVG owns this side. */
+  #launchIntro .mini-finance-loop,
+  #launchIntro .ci-new-finance-scene{
+    display:none!important;visibility:hidden!important;opacity:0!important;
+  }
+  #launchIntro .rd-chart{transform-origin:252px 350px;animation:rdFloat 6.5s ease-in-out infinite}
+  #launchIntro .rd-bars rect{transform-box:fill-box;transform-origin:center bottom;animation:rdBars 2.6s ease-in-out infinite}
+  #launchIntro .rd-bars rect:nth-child(2){animation-delay:-.3s}
+  #launchIntro .rd-bars rect:nth-child(3){animation-delay:-.6s}
+  #launchIntro .rd-bars rect:nth-child(4){animation-delay:-.9s}
+  #launchIntro .rd-bars rect:nth-child(5){animation-delay:-1.2s}
+  #launchIntro .rd-bars rect:nth-child(6){animation-delay:-1.5s}
+  #launchIntro .rd-line{stroke-dasharray:520;stroke-dashoffset:520;animation:rdDraw 3.6s cubic-bezier(.55,.05,.2,1) infinite}
+  #launchIntro .rd-orbit{transform-origin:680px 172px;animation:rdFloat 7s ease-in-out infinite}
+  #launchIntro .rd-ring-a{transform-origin:680px 172px;animation:rdSpin 28s linear infinite}
+  #launchIntro .rd-ring-b{transform-origin:680px 172px;animation:rdSpinBack 19s linear infinite}
+  #launchIntro .rd-coins g{transform-box:fill-box;transform-origin:center;animation:rdCoin 3.8s ease-in-out infinite}
+  #launchIntro .rd-coins g:nth-child(even){animation-delay:-1.9s}
+  #launchIntro .rd-portfolio{transform-origin:655px 475px;animation:rdPortfolio 5.8s ease-in-out infinite}
+  #launchIntro .rd-minibars rect{transform-box:fill-box;transform-origin:center bottom;animation:rdBars 2s ease-in-out infinite}
+  #launchIntro .rd-minibars rect:nth-child(2){animation-delay:-.5s}
+  #launchIntro .rd-minibars rect:nth-child(3){animation-delay:-1s}
+  #launchIntro .rd-minibars rect:nth-child(4){animation-delay:-1.5s}
+  #launchIntro .rd-gold{transform-box:fill-box;transform-origin:center;animation:rdGold 4.2s ease-in-out infinite}
+  #launchIntro .rd-floats{transform-box:fill-box;transform-origin:center;animation:rdCoin 4.6s ease-in-out infinite}
 }
-@media(min-width:761px) and (max-width:1200px){#launchIntro.launch-intro.is-chooser .ci-right-redesign{left:52%!important;right:1%!important;top:23%!important;bottom:5%!important}}
-@media(max-width:760px){#launchIntro.launch-intro.is-chooser .ci-right-redesign{display:none!important}}
+@media(min-width:761px) and (max-width:1200px){
+  #launchIntro .ci-right-redesign{left:47vw!important;right:1vw!important;top:22vh!important;bottom:4vh!important}
+}
+@media(max-width:760px){
+  #launchIntro .ci-right-redesign{display:none!important;visibility:hidden!important}
+  /* Existing mobile animation remains the single original animation. */
+  #launchIntro .mini-finance-loop.laptop-loop-one{display:block!important;visibility:visible!important;opacity:.52!important}
+  #launchIntro .mini-finance-loop.laptop-loop-two,
+  #launchIntro .mini-finance-loop.laptop-loop-three,
+  #launchIntro .ci-new-finance-scene{display:none!important;visibility:hidden!important}
+}
 @keyframes rdFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
 @keyframes rdBars{0%,100%{transform:scaleY(.86);opacity:.76}50%{transform:scaleY(1);opacity:1}}
 @keyframes rdDraw{0%{stroke-dashoffset:520;opacity:.5}55%,85%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:-520;opacity:.55}}
-@keyframes rdSpin{to{transform:rotate(360deg)}}@keyframes rdSpinBack{to{transform:rotate(-360deg)}}
+@keyframes rdSpin{to{transform:rotate(360deg)}}
+@keyframes rdSpinBack{to{transform:rotate(-360deg)}}
 @keyframes rdCoin{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
 @keyframes rdPortfolio{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-8px) rotate(.6deg)}}
 @keyframes rdGold{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-10px) rotate(4deg)}}
-@media(prefers-reduced-motion:reduce){#launchIntro.launch-intro.is-chooser .ci-right-redesign *,#launchIntro.launch-intro.is-chooser .ci-right-redesign{animation:none!important}}
+@media(prefers-reduced-motion:reduce){
+  #launchIntro .ci-right-redesign *,
+  #launchIntro .ci-right-redesign{animation:none!important}
+}
 </style>
 </body>
 </html>
