@@ -8744,3 +8744,129 @@ document.addEventListener('click', function(event){
   #launchIntro.launch-intro.is-chooser .currency-choice-grid{row-gap:2px!important}
 }
 </style>
+
+
+<style id="ci-r2-chooser-real-layout-v7">
+/* Actual desktop repair: size the real left chooser and the existing right SVG independently.
+   Mobile rules and all calculator UI are deliberately outside this patch. */
+@media (min-width:761px){
+  #launchIntro.launch-intro.is-chooser{
+    position:fixed!important;inset:0!important;width:100vw!important;height:100vh!important;
+    min-height:0!important;max-height:100vh!important;overflow:hidden!important;
+  }
+  #launchIntro.launch-intro.is-chooser .currency-onboarding{
+    position:absolute!important;inset:0!important;width:100%!important;height:100%!important;
+    min-height:0!important;overflow:visible!important;pointer-events:none!important;
+  }
+  #launchIntro.launch-intro.is-chooser .onboarding-card-v3{
+    position:absolute!important;
+    left:clamp(56px,8.2vw,158px)!important;right:auto!important;
+    top:50%!important;bottom:auto!important;
+    transform:translateY(-50%)!important;
+    display:flex!important;flex-direction:column!important;
+    align-items:stretch!important;justify-content:center!important;
+    box-sizing:border-box!important;
+    width:min(690px,40.5vw)!important;max-width:690px!important;
+    height:auto!important;min-height:0!important;max-height:calc(100vh - 64px)!important;
+    margin:0!important;padding:0!important;gap:0!important;
+    overflow:visible!important;background:transparent!important;
+    border:0!important;box-shadow:none!important;z-index:8!important;
+  }
+  #launchIntro.launch-intro.is-chooser .onboarding-card-v3>.onboarding-v3-logo{
+    position:relative!important;inset:auto!important;order:0!important;
+    display:flex!important;flex:0 0 auto!important;align-self:flex-start!important;
+    width:auto!important;height:auto!important;min-height:0!important;max-width:100%!important;
+    margin:0 0 clamp(18px,2.8vh,30px)!important;padding:0!important;
+    align-items:flex-start!important;justify-content:flex-start!important;
+    overflow:visible!important;transform:none!important;z-index:9!important;
+  }
+  #launchIntro.launch-intro.is-chooser .onboarding-card-v3>.onboarding-v3-logo>.onboarding-logo{
+    display:block!important;position:static!important;flex:none!important;
+    width:104px!important;min-width:104px!important;max-width:104px!important;
+    height:auto!important;max-height:none!important;margin:0!important;padding:0!important;
+    object-fit:contain!important;object-position:left center!important;
+    overflow:visible!important;transform:none!important;clip-path:none!important;
+    filter:none!important;animation:none!important;
+  }
+  #launchIntro.launch-intro.is-chooser .onboarding-card-v3>.onboarding-v3-heading{
+    position:relative!important;inset:auto!important;order:1!important;
+    display:block!important;align-self:stretch!important;
+    width:100%!important;max-width:100%!important;
+    margin:0 0 clamp(18px,2.8vh,30px)!important;padding:0!important;
+    transform:none!important;z-index:8!important;
+  }
+  #launchIntro.launch-intro.is-chooser .onboarding-card-v3>.onboarding-v3-heading h2{
+    display:block!important;width:100%!important;max-width:100%!important;
+    margin:0!important;padding:.06em 0 .13em!important;
+    font-size:clamp(54px,5.1vw,78px)!important;
+    line-height:1.02!important;letter-spacing:-.065em!important;
+    white-space:normal!important;overflow:visible!important;
+  }
+  #launchIntro.launch-intro.is-chooser .onboarding-card-v3>.onboarding-v3-heading h2 span{
+    display:block!important;white-space:nowrap!important;
+  }
+  #launchIntro.launch-intro.is-chooser .onboarding-card-v3>.onboarding-v3-heading p{
+    margin:16px 0 0!important;font-size:clamp(15px,1.2vw,19px)!important;
+    line-height:1.45!important;
+  }
+  #launchIntro.launch-intro.is-chooser .onboarding-card-v3>.currency-choice-grid{
+    position:relative!important;inset:auto!important;order:2!important;
+    display:grid!important;align-self:stretch!important;
+    width:100%!important;max-width:100%!important;margin:0!important;padding:0!important;
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    column-gap:clamp(12px,1.8vw,28px)!important;
+    row-gap:clamp(2px,.6vh,8px)!important;
+    z-index:8!important;
+  }
+  #launchIntro.launch-intro.is-chooser .currency-choice-button{
+    min-width:0!important;min-height:clamp(58px,8.3vh,76px)!important;
+    padding:6px 5px!important;
+  }
+  /* This is the real SVG scene already present in index.html, not a fabricated selector. */
+  #launchIntro.launch-intro.is-chooser .ci-right-redesign{
+    display:block!important;visibility:visible!important;opacity:1!important;
+    position:fixed!important;left:49vw!important;right:2vw!important;
+    top:13vh!important;bottom:5vh!important;
+    width:auto!important;height:auto!important;max-width:none!important;max-height:none!important;
+    margin:0!important;padding:0!important;overflow:visible!important;
+    pointer-events:none!important;z-index:5!important;isolation:isolate!important;
+  }
+  #launchIntro.launch-intro.is-chooser .ci-right-redesign>svg{
+    display:block!important;visibility:visible!important;opacity:1!important;
+    width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;
+    object-fit:contain!important;overflow:visible!important;
+  }
+  /* Keep the old vignette and earlier scene experiments off desktop: one composed artwork only. */
+  #launchIntro.launch-intro.is-chooser .mini-finance-loop,
+  #launchIntro.launch-intro.is-chooser .ci-new-finance-scene,
+  #launchIntro.launch-intro.is-chooser .currency-finance-motion,
+  #launchIntro.launch-intro.is-chooser .currency-orbit-layer{
+    display:none!important;visibility:hidden!important;
+  }
+}
+@media (min-width:761px) and (max-width:1100px){
+  #launchIntro.launch-intro.is-chooser .onboarding-card-v3{
+    left:5vw!important;width:44vw!important;
+  }
+  #launchIntro.launch-intro.is-chooser .ci-right-redesign{
+    left:49vw!important;right:1vw!important;top:19vh!important;bottom:7vh!important;
+  }
+  #launchIntro.launch-intro.is-chooser .onboarding-card-v3>.onboarding-v3-heading h2{
+    font-size:clamp(48px,5vw,60px)!important;
+  }
+}
+@media (max-height:700px) and (min-width:761px){
+  #launchIntro.launch-intro.is-chooser .onboarding-card-v3{
+    max-height:calc(100vh - 34px)!important;
+  }
+  #launchIntro.launch-intro.is-chooser .onboarding-card-v3>.onboarding-v3-logo{
+    margin-bottom:12px!important;
+  }
+  #launchIntro.launch-intro.is-chooser .onboarding-card-v3>.onboarding-v3-heading{
+    margin-bottom:12px!important;
+  }
+  #launchIntro.launch-intro.is-chooser .onboarding-card-v3>.onboarding-v3-heading p{
+    margin-top:9px!important;
+  }
+}
+</style>
