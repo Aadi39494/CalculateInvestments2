@@ -8556,8 +8556,6 @@ document.addEventListener('click', function(event){
         background:transparent!important;border:0!important;outline:0!important;border-radius:0!important;
         box-shadow:none!important;mix-blend-mode:normal!important;filter:none!important;animation:none!important;
       }
-      #launchIntro.is-replaying #ciChooserMovingBackground,
-      #launchIntro:not(.is-chooser) #ciChooserMovingBackground{display:none!important}
       @media(min-width:761px){
         #launchIntro.launch-intro.is-chooser .ci-right-redesign{
           transform-origin:52% 50%!important;will-change:transform!important;
@@ -8589,12 +8587,12 @@ document.addEventListener('click', function(event){
         }
       }
       @media(prefers-reduced-motion:reduce){
-        #ciChooserMovingBackground::before,
+        #launchIntro.launch-intro.is-chooser .ci-right-redesign::before,
         #launchIntro.launch-intro.is-chooser .ci-right-redesign,
         #launchIntro.launch-intro.is-chooser .mini-finance-loop.laptop-loop-one{animation:none!important}
       }
     `;
-    document.head.appendChild(css);
+    document.body.appendChild(css);
 
     // Remove the obsolete full-screen aurora node; the new glow belongs only to the right artwork.
     intro.querySelector(":scope > .ci-crazy-moving-aurora")?.remove();
