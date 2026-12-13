@@ -8512,46 +8512,46 @@ document.addEventListener('click', function(event){
         background:transparent!important;
         isolation:isolate!important;
       }
-      /* Keep one flowing aurora on this chooser only; the separate intro scene stays untouched. */
+      /* One aurora, confined to the right-hand artwork so it cannot wash over the controls. */
       #launchIntro.launch-intro.is-chooser>.ci-crazy-moving-aurora{display:none!important}
-      #ciChooserMovingBackground{
-        position:absolute!important;inset:0!important;z-index:0!important;
-        display:block!important;overflow:hidden!important;pointer-events:none!important;
-        opacity:1!important;contain:paint!important;
+      #launchIntro.launch-intro.is-chooser .ci-right-redesign{
+        isolation:isolate!important;
       }
-      #ciChooserMovingBackground::before{
-        content:"";position:absolute!important;
-        left:38%!important;right:-18%!important;top:10%!important;bottom:2%!important;
-        display:block!important;pointer-events:none!important;border-radius:48%!important;
+      #launchIntro.launch-intro.is-chooser .ci-right-redesign::before{
+        content:""!important;display:block!important;position:absolute!important;
+        inset:1.5%!important;z-index:-1!important;pointer-events:none!important;
+        border-radius:46% 54% 44% 56% / 48% 42% 58% 52%!important;
         background:
-          radial-gradient(ellipse 46% 38% at 18% 24%,rgba(48,126,255,.60) 0%,rgba(48,126,255,0) 76%),
-          radial-gradient(ellipse 48% 42% at 80% 25%,rgba(35,211,181,.54) 0%,rgba(35,211,181,0) 74%),
+          radial-gradient(ellipse 46% 38% at 18% 24%,rgba(48,126,255,.62) 0%,rgba(48,126,255,0) 76%),
+          radial-gradient(ellipse 48% 42% at 80% 25%,rgba(35,211,181,.56) 0%,rgba(35,211,181,0) 74%),
           radial-gradient(ellipse 48% 45% at 74% 80%,rgba(151,112,255,.66) 0%,rgba(151,112,255,0) 76%),
-          radial-gradient(ellipse 42% 38% at 20% 84%,rgba(62,174,221,.46) 0%,rgba(62,174,221,0) 76%),
+          radial-gradient(ellipse 42% 38% at 20% 84%,rgba(62,174,221,.48) 0%,rgba(62,174,221,0) 76%),
           linear-gradient(125deg,#eaf2ff 0%,#f8fbff 44%,#e7faf4 72%,#e8e2ff 100%);
         background-size:165% 165%,175% 175%,170% 170%,160% 160%,100% 100%;
         background-position:0% 24%,100% 0%,100% 100%,0% 100%,50% 50%;
-        filter:blur(48px) saturate(1.72);
-        opacity:.94!important;will-change:transform,background-position;
-        animation:ciChooserAuroraFlow 7.4s cubic-bezier(.45,0,.55,1) infinite alternate!important;
+        filter:blur(42px) saturate(1.68)!important;
+        opacity:.78!important;will-change:transform,background-position;
+        animation:ciChooserRightAuroraFlow 7.2s cubic-bezier(.45,0,.55,1) infinite alternate!important;
       }
-      #ciChooserMovingBackground::after,
-      #ciChooserMovingBackground .ci-aurora-wave{display:none!important;content:none!important}
-      @keyframes ciChooserAuroraFlow{
-        0%{transform:translate3d(-4%,2%,0) scale(1.02);background-position:0% 24%,100% 0%,100% 100%,0% 100%,50% 50%}
-        48%{transform:translate3d(3%,-3%,0) scale(1.10);background-position:85% 100%,0% 72%,20% 0%,100% 25%,35% 75%}
-        100%{transform:translate3d(-2%,-4%,0) scale(1.07);background-position:100% 0%,30% 100%,0% 35%,80% 0%,90% 20%}
+      #launchIntro.launch-intro.is-chooser .ci-right-redesign>svg{
+        position:relative!important;z-index:1!important;
       }
-      #ciChooserBrandFixed{
-        position:fixed!important;top:2px!important;right:18px!important;left:auto!important;bottom:auto!important;
-        width:154px!important;height:auto!important;min-width:0!important;max-width:154px!important;
+      @keyframes ciChooserRightAuroraFlow{
+        0%{transform:translate3d(-2%,1%,0) scale(1.01);background-position:0% 24%,100% 0%,100% 100%,0% 100%,50% 50%}
+        48%{transform:translate3d(2%,-2%,0) scale(1.06);background-position:85% 100%,0% 72%,20% 0%,100% 25%,35% 75%}
+        100%{transform:translate3d(-1%,-2%,0) scale(1.04);background-position:100% 0%,30% 100%,0% 35%,80% 0%,90% 20%}
+      }
+      /* Match the actual fixed logo wrapper using the same specificity as the old overrides. */
+      #launchIntro.launch-intro.is-chooser>#ciChooserBrandFixed{
+        position:fixed!important;top:6px!important;right:18px!important;left:auto!important;bottom:auto!important;
+        width:190px!important;height:auto!important;min-width:0!important;max-width:190px!important;
         margin:0!important;padding:0!important;display:none;align-items:flex-start!important;
         justify-content:flex-end!important;z-index:100000!important;pointer-events:none!important;
         transform:none!important;background:transparent!important;border:0!important;box-shadow:none!important;
       }
-      #ciChooserBrandFixed img{
-        display:block!important;position:static!important;width:154px!important;min-width:154px!important;
-        max-width:154px!important;height:auto!important;max-height:52px!important;margin:0!important;
+      #launchIntro.launch-intro.is-chooser>#ciChooserBrandFixed img{
+        display:block!important;position:static!important;width:190px!important;min-width:190px!important;
+        max-width:190px!important;height:auto!important;max-height:none!important;margin:0!important;
         padding:0!important;object-fit:contain!important;object-position:right top!important;
         background:transparent!important;border:0!important;outline:0!important;border-radius:0!important;
         box-shadow:none!important;mix-blend-mode:normal!important;filter:none!important;animation:none!important;
@@ -8570,14 +8570,14 @@ document.addEventListener('click', function(event){
         }
       }
       @media(max-width:760px){
-        #ciChooserBrandFixed{top:3px!important;right:9px!important;width:120px!important;max-width:120px!important}
-        #ciChooserBrandFixed img{width:120px!important;min-width:120px!important;max-width:120px!important;max-height:48px!important}
-        #ciChooserMovingBackground::before{
-          left:16%!important;right:-24%!important;top:11%!important;bottom:13%!important;
-          filter:blur(32px) saturate(1.52)!important;
-          animation-duration:8.2s!important;
-          opacity:.76!important;
+        #launchIntro.launch-intro.is-chooser>#ciChooserBrandFixed{
+          top:4px!important;right:9px!important;width:150px!important;max-width:150px!important;
         }
+        #launchIntro.launch-intro.is-chooser>#ciChooserBrandFixed img{
+          width:150px!important;min-width:150px!important;max-width:150px!important;max-height:none!important;
+        }
+        #launchIntro.launch-intro.is-chooser>.onboarding-card-v3{padding-top:66px!important}
+        #launchIntro.launch-intro.is-chooser .ci-right-redesign::before{display:none!important}
         #launchIntro.launch-intro.is-chooser .mini-finance-loop.laptop-loop-one{
           transform-origin:center!important;will-change:transform!important;
           animation:ciChooserMobileScene 1.08s ease-in-out infinite alternate!important;
@@ -8596,10 +8596,8 @@ document.addEventListener('click', function(event){
     `;
     document.head.appendChild(css);
 
-    const movingBg=document.createElement("div");
-    movingBg.id="ciChooserMovingBackground";
-    movingBg.setAttribute("aria-hidden","true");
-    intro.insertBefore(movingBg,intro.firstChild);
+    // Remove the obsolete full-screen aurora node; the new glow belongs only to the right artwork.
+    intro.querySelector(":scope > .ci-crazy-moving-aurora")?.remove();
 
     function syncChooserState(){
       const active=!!(intro.isConnected&&intro.classList.contains("is-chooser")&&
@@ -8607,10 +8605,8 @@ document.addEventListener('click', function(event){
         !intro.classList.contains("is-replaying"));
       const brand=document.getElementById("ciChooserBrandFixed");
       if(brand)brand.style.setProperty("display",active?"flex":"none","important");
-      movingBg.style.setProperty("display",active?"block":"none","important");
       if(!intro.isConnected){
         if(brand)brand.style.setProperty("display","none","important");
-        movingBg.remove();
         observer.disconnect();
       }
     }
