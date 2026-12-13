@@ -4411,14 +4411,15 @@ html.currency-onboarding-active body{overflow:hidden}
       <feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#547ba6" flood-opacity=".12"/>
     </filter>
   </defs>
-  <g transform="translate(-175 -112) scale(1.35)">
+  <g transform="translate(-175 -112) scale(1.42)">
     <!-- Static aurora glass field and circular track. -->
     <ellipse cx="526" cy="322" rx="326" ry="250" fill="url(#ciSceneHalo)"/>
     <ellipse cx="526" cy="322" rx="254" ry="192" fill="#77cfc0" opacity=".12" filter="url(#ciSceneSoftGlow)"/>
     <ellipse cx="526" cy="322" rx="248" ry="184" fill="none" stroke="#fff" stroke-opacity=".72" stroke-width="2"/>
     <ellipse cx="526" cy="322" rx="215" ry="158" fill="none" stroke="#92b8e6" stroke-opacity=".28" stroke-width="2" stroke-dasharray="2 12"/>
 
-    <!-- The bars and chart path stay aligned; only the moving trace and arrow travel upward. -->
+        <!-- Bars and both graph lines rise and settle together. -->
+    <g class="ciGraphLift">
     <path d="M278 497H760" stroke="#7399b8" stroke-opacity=".22" stroke-width="2" stroke-linecap="round"/>
     <path d="M304 497H714" stroke="#75c8b3" stroke-opacity=".28" stroke-width="7" stroke-linecap="round" filter="url(#ciSceneSoftGlow)"/>
     <g fill="url(#ciSceneBars)" filter="url(#ciSceneShadow)">
@@ -4437,6 +4438,11 @@ html.currency-onboarding-active body{overflow:hidden}
       <path d="M-16 -12L2 0L-16 12L-11 0Z"/>
       <animateMotion path="M286 398C361 395 375 348 441 360S525 304 580 310 657 240 712 248 766 188 813 154"
                     dur="1.25s" repeatCount="indefinite" rotate="auto"/>
+    </g>
+      <animateTransform attributeName="transform" attributeType="XML" type="translate"
+        values="0 -11;0 11;0 -11" keyTimes="0;0.5;1"
+        keySplines=".42 0 .58 1;.42 0 .58 1" calcMode="spline"
+        dur="2s" repeatCount="indefinite" additive="sum"/>
     </g>
 
     <!-- Every selector currency follows the same circular route; badges remain upright. -->
@@ -8616,7 +8622,7 @@ document.addEventListener('click', function(event){
       }
       /* The actual logo is the direct child #ciChooserBrandFixed. Keep it in the extreme corner. */
       #launchIntro.launch-intro.is-chooser>#ciChooserBrandFixed{
-        position:fixed!important;top:0!important;right:-38px!important;left:auto!important;bottom:auto!important;
+        position:fixed!important;top:0!important;right:-22px!important;left:auto!important;bottom:auto!important;
         width:190px!important;height:auto!important;min-width:0!important;max-width:190px!important;
         margin:0!important;padding:0!important;display:none;align-items:flex-start!important;
         justify-content:flex-end!important;z-index:100000!important;pointer-events:none!important;
@@ -8650,7 +8656,7 @@ document.addEventListener('click', function(event){
           opacity:.7!important;animation-duration:6.2s!important;
         }
         #launchIntro.launch-intro.is-chooser>#ciChooserBrandFixed{
-          top:0!important;right:-30px!important;width:150px!important;max-width:150px!important;
+          top:0!important;right:-14px!important;width:150px!important;max-width:150px!important;
         }
         #launchIntro.launch-intro.is-chooser>#ciChooserBrandFixed img{
           width:150px!important;min-width:150px!important;max-width:150px!important;max-height:none!important;
@@ -8724,6 +8730,22 @@ document.addEventListener('click', function(event){
         }
         #launchIntro#launchIntro.launch-intro.is-chooser .ciMovingArrow animateMotion,
         #launchIntro#launchIntro.launch-intro.is-chooser .ciCurrencyOrbit animateMotion{display:none!important}
+      }
+      /* Final sizing and motion rules apply after this stylesheet is injected. */
+      @media(min-width:761px){
+        #launchIntro.launch-intro.is-chooser .ci-right-redesign{
+          left:47vw!important;right:1vw!important;
+        }
+      }
+      @media(max-width:760px) and (min-height:840px){
+        #launchIntro.launch-intro.is-chooser .ci-right-redesign{
+          width:min(228px,62vw)!important;
+        }
+      }
+      @media(prefers-reduced-motion:reduce){
+        #launchIntro.launch-intro.is-chooser .ci-right-redesign .ciGraphLift animateTransform{
+          display:none!important;
+        }
       }
     `;
     // Retain one full-screen background layer as a direct child of the chooser.
@@ -9527,7 +9549,7 @@ document.addEventListener('click', function(event){
 <style id="ci-root-final-currency-motion">
 /* Keep motion limited to the rising graph and the selector currency orbit. */
 #launchIntro.launch-intro.is-chooser>#ciChooserBrandFixed{
-  position:fixed!important;top:0!important;right:-38px!important;left:auto!important;bottom:auto!important;
+  position:fixed!important;top:0!important;right:-22px!important;left:auto!important;bottom:auto!important;
   width:190px!important;height:auto!important;min-width:0!important;max-width:190px!important;
   margin:0!important;padding:0!important;display:flex!important;align-items:flex-start!important;
   justify-content:flex-end!important;z-index:100000!important;pointer-events:none!important;
@@ -9564,7 +9586,7 @@ document.addEventListener('click', function(event){
 }
 @media(max-width:760px){
   #launchIntro.launch-intro.is-chooser>#ciChooserBrandFixed{
-    right:-30px!important;width:150px!important;max-width:150px!important;
+    right:-14px!important;width:150px!important;max-width:150px!important;
   }
   #launchIntro.launch-intro.is-chooser>#ciChooserBrandFixed img{
     width:150px!important;min-width:150px!important;max-width:150px!important;
@@ -9574,7 +9596,8 @@ document.addEventListener('click', function(event){
   #launchIntro.launch-intro.is-chooser .ci-right-redesign .ciGraphFlow{
     animation:none!important;
   }
-  #launchIntro.launch-intro.is-chooser .ci-right-redesign animateMotion{
+  #launchIntro.launch-intro.is-chooser .ci-right-redesign animateMotion,
+  #launchIntro.launch-intro.is-chooser .ci-right-redesign .ciGraphLift animateTransform{
     display:none!important;
   }
 }
