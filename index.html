@@ -8687,10 +8687,9 @@ document.addEventListener('click', function(event){
         78%{transform:translate3d(0,var(--ci-rise-mid,-24px),0) scale(1);opacity:1}
         100%{transform:translate3d(0,var(--ci-rise-end,-42px),0) scale(1);opacity:0}
       }
-      @media(max-width:760px){
-        #launchIntro.launch-intro.is-chooser .mini-finance-loop.laptop-loop-one{
-          display:none!important;visibility:hidden!important;
-        }
+      /* Retire the legacy loop at every size so the new composition is the only right-side art. */
+      #launchIntro.launch-intro.is-chooser .mini-finance-loop.laptop-loop-one{
+        display:none!important;visibility:hidden!important;opacity:0!important;
       }
       @media(max-width:760px) and (min-height:840px){
         #launchIntro.launch-intro.is-chooser .ci-right-redesign{
