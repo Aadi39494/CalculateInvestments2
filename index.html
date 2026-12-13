@@ -8616,7 +8616,7 @@ document.addEventListener('click', function(event){
       }
       /* The actual logo is the direct child #ciChooserBrandFixed. Keep it in the extreme corner. */
       #launchIntro.launch-intro.is-chooser>#ciChooserBrandFixed{
-        position:fixed!important;top:0!important;right:-32px!important;left:auto!important;bottom:auto!important;
+        position:fixed!important;top:0!important;right:-38px!important;left:auto!important;bottom:auto!important;
         width:190px!important;height:auto!important;min-width:0!important;max-width:190px!important;
         margin:0!important;padding:0!important;display:none;align-items:flex-start!important;
         justify-content:flex-end!important;z-index:100000!important;pointer-events:none!important;
@@ -8650,7 +8650,7 @@ document.addEventListener('click', function(event){
           opacity:.7!important;animation-duration:6.2s!important;
         }
         #launchIntro.launch-intro.is-chooser>#ciChooserBrandFixed{
-          top:0!important;right:-24px!important;width:150px!important;max-width:150px!important;
+          top:0!important;right:-30px!important;width:150px!important;max-width:150px!important;
         }
         #launchIntro.launch-intro.is-chooser>#ciChooserBrandFixed img{
           width:150px!important;min-width:150px!important;max-width:150px!important;max-height:none!important;
@@ -8707,6 +8707,23 @@ document.addEventListener('click', function(event){
         #launchIntro.launch-intro.is-chooser .ci-right-redesign .ciGraphFlow{animation:none!important;stroke-dasharray:none!important}
         #launchIntro.launch-intro.is-chooser .ciMovingArrow animateMotion,
         #launchIntro.launch-intro.is-chooser .ciCurrencyOrbit animateMotion{display:none!important}
+      }
+      /* Final chooser motion rule: keep only the growth trace and currency orbit moving. */
+      #launchIntro#launchIntro.launch-intro.is-chooser{animation:none!important}
+      #launchIntro#launchIntro.launch-intro.is-chooser *{animation:none!important}
+      #launchIntro#launchIntro.launch-intro.is-chooser::before,
+      #launchIntro#launchIntro.launch-intro.is-chooser::after,
+      #launchIntro#launchIntro.launch-intro.is-chooser *::before,
+      #launchIntro#launchIntro.launch-intro.is-chooser *::after{animation:none!important}
+      #launchIntro#launchIntro.launch-intro.is-chooser .ci-right-redesign .ciGraphFlow{
+        animation:ciGraphDashFast 1.25s linear infinite!important;will-change:stroke-dashoffset!important;
+      }
+      @media(prefers-reduced-motion:reduce){
+        #launchIntro#launchIntro.launch-intro.is-chooser .ci-right-redesign .ciGraphFlow{
+          animation:none!important;stroke-dasharray:none!important;
+        }
+        #launchIntro#launchIntro.launch-intro.is-chooser .ciMovingArrow animateMotion,
+        #launchIntro#launchIntro.launch-intro.is-chooser .ciCurrencyOrbit animateMotion{display:none!important}
       }
     `;
     // Retain one full-screen background layer as a direct child of the chooser.
