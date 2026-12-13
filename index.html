@@ -9641,6 +9641,165 @@ document.addEventListener('click', function(event){
 }
 </style>
 
-
-
-
+<style id="ci-three-display-restore">
+/* Restore the three separate finance displays in the chooser's open right side. */
+#launchIntro#launchIntro.launch-intro.is-chooser .currency-onboarding{
+  position:absolute!important;inset:0!important;
+}
+#launchIntro#launchIntro.launch-intro.is-chooser .ci-right-redesign{
+  display:none!important;visibility:hidden!important;opacity:0!important;animation:none!important;
+}
+#launchIntro#launchIntro.launch-intro.is-chooser .mini-finance-loop.laptop-loop-two,
+#launchIntro#launchIntro.launch-intro.is-chooser .mini-finance-loop.laptop-loop-three{
+  display:none!important;visibility:hidden!important;opacity:0!important;
+}
+#launchIntro#launchIntro.launch-intro.is-chooser .mini-finance-loop.laptop-loop-one{
+  display:block!important;visibility:visible!important;opacity:1!important;
+  position:absolute!important;z-index:4!important;left:calc(50% + 18px)!important;right:auto!important;
+  top:18%!important;bottom:auto!important;width:clamp(300px,25vw,390px)!important;
+  height:clamp(180px,15vw,210px)!important;overflow:visible!important;
+  pointer-events:none!important;transform:none!important;
+}
+#launchIntro#launchIntro.launch-intro.is-chooser .ci-new-finance-scene{
+  display:block!important;visibility:visible!important;opacity:1!important;position:absolute!important;
+  z-index:4!important;max-width:none!important;overflow:visible!important;background:transparent!important;
+  border:0!important;box-shadow:none!important;pointer-events:none!important;
+}
+#launchIntro#launchIntro.launch-intro.is-chooser .ci-scene-compound{
+  left:auto!important;right:2.5%!important;top:16%!important;bottom:auto!important;
+  width:clamp(200px,18vw,250px)!important;height:auto!important;transform:none!important;
+}
+#launchIntro#launchIntro.launch-intro.is-chooser .ci-scene-wallet{
+  left:auto!important;right:3.5%!important;top:55%!important;bottom:auto!important;
+  width:clamp(240px,21vw,300px)!important;height:auto!important;transform:none!important;
+}
+#launchIntro#launchIntro.launch-intro.is-chooser .mini-finance-loop.laptop-loop-one .mini-loop-aura{
+  animation:miniAuraPulse 5s ease-in-out infinite alternate!important;
+}
+#launchIntro#launchIntro.launch-intro.is-chooser .mini-finance-loop.laptop-loop-one .mini-loop-orbit{
+  animation:miniOrbitSpin 17s linear infinite!important;
+}
+#launchIntro#launchIntro.launch-intro.is-chooser .mini-finance-loop.laptop-loop-one .mini-loop-ring{
+  animation:miniRingTurn 12s linear infinite!important;
+}
+#launchIntro#launchIntro.launch-intro.is-chooser .mini-finance-loop.laptop-loop-one .mini-loop-ring span{
+  animation:miniArrowLift 2.8s ease-in-out infinite!important;
+}
+#launchIntro#launchIntro.launch-intro.is-chooser .mini-finance-loop.laptop-loop-one .mini-loop-bars i{
+  animation:miniBarDance 1.75s ease-in-out infinite alternate!important;
+}
+#launchIntro#launchIntro.launch-intro.is-chooser .mini-finance-loop.laptop-loop-one .mini-loop-bars i:nth-child(2){animation-delay:-.3s!important}
+#launchIntro#launchIntro.launch-intro.is-chooser .mini-finance-loop.laptop-loop-one .mini-loop-bars i:nth-child(3){animation-delay:-.6s!important}
+#launchIntro#launchIntro.launch-intro.is-chooser .mini-finance-loop.laptop-loop-one .mini-loop-bars i:nth-child(4){animation-delay:-.9s!important}
+#launchIntro#launchIntro.launch-intro.is-chooser .mini-finance-loop.laptop-loop-one .mini-loop-bars i:nth-child(5){animation-delay:-1.2s!important}
+#launchIntro#launchIntro.launch-intro.is-chooser .mini-finance-loop.laptop-loop-one .mini-loop-bars i:nth-child(6){animation-delay:-1.5s!important}
+#launchIntro#launchIntro.launch-intro.is-chooser .mini-finance-loop.laptop-loop-one .mini-loop-bars i:nth-child(7){animation-delay:-.45s!important}
+#launchIntro#launchIntro.launch-intro.is-chooser .mini-finance-loop.laptop-loop-one .mini-loop-coin{
+  animation:miniCoinHover 2.7s ease-in-out infinite alternate!important;
+}
+#launchIntro#launchIntro.launch-intro.is-chooser .mini-finance-loop.laptop-loop-one .coin-two{animation-delay:-.6s!important}
+#launchIntro#launchIntro.launch-intro.is-chooser .mini-finance-loop.laptop-loop-one .coin-three{animation-delay:-1.05s!important}
+#launchIntro#launchIntro.launch-intro.is-chooser .mini-finance-loop.laptop-loop-one .coin-four{animation-delay:-.35s!important}
+#launchIntro#launchIntro.launch-intro.is-chooser .mini-finance-loop.laptop-loop-one .coin-five{animation-delay:-.75s!important}
+#launchIntro#launchIntro.launch-intro.is-chooser .mini-finance-loop.laptop-loop-one .coin-six{animation-delay:-1.2s!important}
+#launchIntro#launchIntro.launch-intro.is-chooser .mini-finance-loop.laptop-loop-one .coin-seven{animation-delay:-.5s!important}
+#launchIntro#launchIntro.launch-intro.is-chooser .mini-finance-loop.laptop-loop-one .coin-eight{animation-delay:-1.4s!important}
+#launchIntro#launchIntro.launch-intro.is-chooser .mini-finance-loop.laptop-loop-one .mini-loop-stack i:nth-child(2),
+#launchIntro#launchIntro.launch-intro.is-chooser .mini-finance-loop.laptop-loop-one .mini-loop-stack i:nth-child(3){
+  animation:miniStackBob 2.1s ease-in-out infinite alternate!important;
+}
+#launchIntro#launchIntro.launch-intro.is-chooser .mini-finance-loop.laptop-loop-one .mini-loop-stack i:nth-child(3){animation-delay:-.8s!important}
+#launchIntro#launchIntro.launch-intro.is-chooser .ci-scene-wallet .ci-wallet-float{
+  transform-box:fill-box!important;transform-origin:center!important;
+  animation:ciSvgWalletFloat 4.8s ease-in-out infinite!important;
+}
+#launchIntro#launchIntro.launch-intro.is-chooser .ci-scene-wallet .ci-wallet-coins g{
+  transform-box:fill-box!important;transform-origin:center!important;
+  animation:ciSvgCoinDrift 3.8s ease-in-out infinite!important;
+}
+#launchIntro#launchIntro.launch-intro.is-chooser .ci-scene-wallet .ci-wallet-coins g:nth-child(even){animation-delay:-1.9s!important}
+#launchIntro#launchIntro.launch-intro.is-chooser .ci-scene-compound .ci-growth-rotor{
+  transform-box:fill-box!important;transform-origin:50% 50%!important;
+  animation:ciSvgGrowthRotate 22s linear infinite!important;
+}
+#launchIntro#launchIntro.launch-intro.is-chooser .ci-scene-compound .ci-growth-arrow{
+  transform-box:fill-box!important;transform-origin:center!important;
+  animation:ciSvgArrowPulse 3s ease-in-out infinite!important;
+}
+#launchIntro#launchIntro.launch-intro.is-chooser .ci-scene-compound .ci-growth-coins g{
+  transform-box:fill-box!important;transform-origin:center!important;
+  animation:ciSvgCoinDrift 3.6s ease-in-out infinite!important;
+}
+#launchIntro#launchIntro.launch-intro.is-chooser .ci-scene-compound .ci-growth-coins g:nth-child(even){animation-delay:-1.8s!important}
+@media (min-width:761px) and (max-width:1200px){
+  #launchIntro#launchIntro.launch-intro.is-chooser .mini-finance-loop.laptop-loop-one{
+    left:calc(50% + 18px)!important;top:18%!important;width:clamp(180px,27vw,315px)!important;
+    height:clamp(130px,17vw,185px)!important;
+  }
+  #launchIntro#launchIntro.launch-intro.is-chooser .ci-scene-compound{
+    right:2%!important;top:16%!important;width:clamp(125px,17vw,195px)!important;
+  }
+  #launchIntro#launchIntro.launch-intro.is-chooser .ci-scene-wallet{
+    right:3%!important;top:55%!important;width:clamp(170px,20vw,230px)!important;
+  }
+}
+@media (max-width:760px){
+  #launchIntro#launchIntro.launch-intro.is-chooser .ci-right-redesign{
+    display:none!important;visibility:hidden!important;
+  }
+  #launchIntro#launchIntro.launch-intro.is-chooser .mini-finance-loop.laptop-loop-one{
+    left:12px!important;right:auto!important;top:auto!important;bottom:12px!important;
+    width:min(124px,29vw)!important;height:76px!important;z-index:5!important;opacity:1!important;
+  }
+  #launchIntro#launchIntro.launch-intro.is-chooser .ci-scene-wallet{
+    left:50%!important;right:auto!important;top:auto!important;bottom:12px!important;
+    width:min(124px,29vw)!important;height:auto!important;transform:translateX(-50%)!important;
+  }
+  #launchIntro#launchIntro.launch-intro.is-chooser .ci-scene-compound{
+    left:auto!important;right:12px!important;top:auto!important;bottom:12px!important;
+    width:min(124px,29vw)!important;height:auto!important;transform:none!important;
+  }
+  #launchIntro#launchIntro.launch-intro.is-chooser .mini-finance-loop.laptop-loop-one .mini-loop-ring{
+    left:5%!important;top:24%!important;width:40px!important;height:40px!important;
+  }
+  #launchIntro#launchIntro.launch-intro.is-chooser .mini-finance-loop.laptop-loop-one .mini-loop-ring::before{inset:5px!important}
+  #launchIntro#launchIntro.launch-intro.is-chooser .mini-finance-loop.laptop-loop-one .mini-loop-ring span{font-size:18px!important}
+  #launchIntro#launchIntro.launch-intro.is-chooser .mini-finance-loop.laptop-loop-one .mini-loop-bars{
+    right:3%!important;bottom:8%!important;width:calc(100% - 54px)!important;height:50px!important;gap:3px!important;
+  }
+  #launchIntro#launchIntro.launch-intro.is-chooser .mini-finance-loop.laptop-loop-one .mini-loop-coin{
+    width:20px!important;height:20px!important;font-size:9px!important;
+  }
+}
+@media (max-width:760px) and (max-height:650px){
+  #launchIntro#launchIntro.launch-intro.is-chooser .onboarding-card-v3{
+    top:calc(50% - 38px)!important;transform:translateY(-50%)!important;
+  }
+  #launchIntro#launchIntro.launch-intro.is-chooser .currency-choice-button{
+    box-sizing:border-box!important;height:50px!important;min-height:50px!important;padding:4px 5px!important;
+  }
+  #launchIntro#launchIntro.launch-intro.is-chooser .mini-finance-loop.laptop-loop-one{
+    bottom:8px!important;width:min(104px,26.5vw)!important;height:66px!important;
+  }
+  #launchIntro#launchIntro.launch-intro.is-chooser .ci-scene-wallet{
+    bottom:8px!important;width:min(104px,26.5vw)!important;
+  }
+  #launchIntro#launchIntro.launch-intro.is-chooser .ci-scene-compound{
+    bottom:8px!important;width:min(104px,26.5vw)!important;
+  }
+}
+@media (prefers-reduced-motion:reduce){
+  #launchIntro#launchIntro.launch-intro.is-chooser .mini-finance-loop.laptop-loop-one *,
+  #launchIntro#launchIntro.launch-intro.is-chooser .ci-scene-wallet *,
+  #launchIntro#launchIntro.launch-intro.is-chooser .ci-scene-compound *{
+    animation:none!important;
+  }
+  #launchIntro#launchIntro.launch-intro.is-chooser .mini-finance-loop.laptop-loop-one .mini-loop-aura,
+  #launchIntro#launchIntro.launch-intro.is-chooser .mini-finance-loop.laptop-loop-one .mini-loop-orbit,
+  #launchIntro#launchIntro.launch-intro.is-chooser .mini-finance-loop.laptop-loop-one .mini-loop-ring{
+    animation:none!important;
+  }
+  #launchIntro#launchIntro.launch-intro.is-chooser .ci-scene-wallet animate,
+  #launchIntro#launchIntro.launch-intro.is-chooser .ci-scene-compound animate{display:none!important}
+}
+</style>
