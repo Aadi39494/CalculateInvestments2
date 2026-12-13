@@ -6554,7 +6554,9 @@ document.getElementById('swpInflationEnabled').addEventListener('change', update
 
 installChartTooltipInteractions();
 installCardHoverGlow();
-setActiveTool(activeTool, true);
+// Keep the root entry URL intact so a refresh reopens this main currency selector.
+// Calculator tabs update the route after the user enters the dashboard.
+setActiveTool(activeTool, false);
 setResponsivePageState();
 refreshInputPresentation();
 updateSwpToggleInputs();
