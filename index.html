@@ -2742,7 +2742,7 @@ html.currency-onboarding-active body{overflow:hidden}
   const hasRememberedTool = validTools.includes(rememberedTool);
   // Keep normal visits on the main root selector. This legacy calculator path
   // serves the separate centered selector after a refresh.
-  if (!hasSharedPlan && !hasExplicitTool && window.location.pathname.replace(/\\/+$/, '') === '/investment-calculator') {
+  if (!hasSharedPlan && !hasExplicitTool && (window.location.pathname === '/investment-calculator' || window.location.pathname === '/investment-calculator/')) {
     window.history.replaceState(null, '', '/' + window.location.search + window.location.hash);
   }
   if (!hasSharedPlan && !hasExplicitTool && !hasRememberedTool) {
@@ -5614,8 +5614,8 @@ const CURRENCIES = {
   INR: { code:'INR', locale:'en-IN', symbol:'₹', name:'Indian Rupee' },
   GBP: { code:'GBP', locale:'en-GB', symbol:'£', name:'British Pound' },
   CAD: { code:'CAD', locale:'en-CA', symbol:'C$', name:'Canadian Dollar' },
-  AUD: { code:'AUD', locale:'en-AU', symbol:'A, name:'Australian Dollar' },
-  SGD: { code:'SGD', locale:'en-SG', symbol:'S, name:'Singapore Dollar' },
+  AUD: { code:'AUD', locale:'en-AU', symbol:'A$', name:'Australian Dollar' },
+  SGD: { code:'SGD', locale:'en-SG', symbol:'S$', name:'Singapore Dollar' },
   KRW: { code:'KRW', locale:'ko-KR', symbol:'₩', name:'South Korean Won' }
 };
 
@@ -6804,10 +6804,8 @@ const NEW_TOOL_CURRENCIES = {
   EUR:{code:'EUR',locale:'en-IE',symbol:'€',living:3000,corpus:25000,loan:300000,interest:6.5},
   GBP:{code:'GBP',locale:'en-GB',symbol:'£',living:3000,corpus:25000,loan:300000,interest:6.5},
   CAD:{code:'CAD',locale:'en-CA',symbol:'C$',living:3000,corpus:25000,loan:300000,interest:6.5},
-  AUD:{code:'AUD',locale:'en-AU',symbol:'A
-  JPY:{code:'JPY',locale:'ja-JP',symbol:'¥',living:3000,corpus:25000,loan:300000,interest:6.5},,living:3000,corpus:25000,loan:300000,interest:6.5},
-  SGD:{code:'SGD',locale:'en-SG',symbol:'S
-  JPY:{code:'JPY',locale:'ja-JP',symbol:'¥',living:3000,corpus:25000,loan:300000,interest:6.5},,living:3000,corpus:25000,loan:300000,interest:6.5},
+  AUD:{code:'AUD',locale:'en-AU',symbol:'A$',living:3000,corpus:25000,loan:300000,interest:6.5},
+  SGD:{code:'SGD',locale:'en-SG',symbol:'S$',living:3000,corpus:25000,loan:300000,interest:6.5},
   KRW:{code:'KRW',locale:'ko-KR',symbol:'₩',living:3000000,corpus:25000000,loan:300000000,interest:6.5},
   JPY:{code:'JPY',locale:'ja-JP',symbol:'¥',living:3000,corpus:25000,loan:300000,interest:6.5},
 };
