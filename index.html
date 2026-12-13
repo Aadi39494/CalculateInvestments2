@@ -2740,8 +2740,11 @@ html.currency-onboarding-active body{overflow:hidden}
   const hasSharedPlan = ['mode','amt','extra','step','return','inf','duration','time','unit','currency','tax','taxEnabled'].some(key => params.has(key));
   const hasExplicitTool = validTools.includes(queryTool);
   const hasRememberedTool = validTools.includes(rememberedTool);
-  // A direct URL or the last tool selected in this browser tab should reopen that
-  // calculator immediately, without showing the first-visit currency chooser again.
+  // Keep normal visits on the main root selector. This legacy calculator path
+  // serves the separate centered selector after a refresh.
+  if (!hasSharedPlan && !hasExplicitTool && window.location.pathname.replace(/\\/+$/, '') === '/investment-calculator') {
+    window.history.replaceState(null, '', '/' + window.location.search + window.location.hash);
+  }
   if (!hasSharedPlan && !hasExplicitTool && !hasRememberedTool) {
     document.documentElement.classList.add('currency-onboarding-active');
   }
