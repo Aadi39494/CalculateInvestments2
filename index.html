@@ -8664,14 +8664,14 @@ document.addEventListener('click', function(event){
         animation:none!important;
       }
       #launchIntro.launch-intro.is-chooser .ci-right-redesign>svg{
-        transform-origin:center center!important;
-        will-change:transform,opacity!important;
+        --ci-rise-from:18px;--ci-rise-mid:-15px;--ci-rise-end:-20px;
+        transform-origin:center center!important;will-change:transform,opacity!important;
         animation:ciUnifiedFinanceRise 9s cubic-bezier(.42,0,.28,1) infinite alternate!important;
       }
       @keyframes ciUnifiedFinanceRise{
-        0%{transform:translate3d(0,18px,0) scale(.99);opacity:.94}
-        72%{transform:translate3d(0,-15px,0) scale(1);opacity:1}
-        100%{transform:translate3d(0,-20px,0) scale(1);opacity:.98}
+        0%{transform:translate3d(0,var(--ci-rise-from,18px),0) scale(.99);opacity:.94}
+        72%{transform:translate3d(0,var(--ci-rise-mid,-15px),0) scale(1);opacity:1}
+        100%{transform:translate3d(0,var(--ci-rise-end,-20px),0) scale(1);opacity:.98}
       }
       @media(max-width:760px){
         #launchIntro.launch-intro.is-chooser .mini-finance-loop.laptop-loop-one{
@@ -8681,13 +8681,14 @@ document.addEventListener('click', function(event){
       @media(max-width:760px) and (min-height:840px){
         #launchIntro.launch-intro.is-chooser .ci-right-redesign{
           display:block!important;visibility:visible!important;opacity:1!important;
-          position:absolute!important;left:50%!important;right:auto!important;top:auto!important;bottom:14px!important;
+          position:absolute!important;left:50%!important;right:auto!important;top:auto!important;bottom:20px!important;
           width:min(210px,60vw)!important;height:auto!important;aspect-ratio:1000/640!important;
           margin:0!important;padding:0!important;z-index:3!important;overflow:visible!important;
           pointer-events:none!important;transform:translateX(-50%)!important;animation:none!important;
         }
         #launchIntro.launch-intro.is-chooser .ci-right-redesign>svg{
           display:block!important;width:100%!important;height:100%!important;
+          --ci-rise-from:8px;--ci-rise-mid:-7px;--ci-rise-end:-10px;
           animation:ciUnifiedFinanceRise 9s cubic-bezier(.42,0,.28,1) infinite alternate!important;
         }
       }
