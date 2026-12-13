@@ -8517,9 +8517,10 @@ document.addEventListener('click', function(event){
       #launchIntro.launch-intro.is-chooser::after{
         display:none!important;content:none!important;animation:none!important;
       }
-      #currencyOnboarding{
+      #launchIntro.launch-intro.is-chooser #currencyOnboarding{
         position:absolute!important;inset:0!important;z-index:2!important;
-        background:transparent!important;isolation:isolate!important;
+        background:transparent!important;background-color:transparent!important;
+        background-image:none!important;isolation:isolate!important;
       }
       /* One full-viewport wind aurora. Soft bands drift behind the entire chooser. */
       #launchIntro.launch-intro.is-chooser>.ci-wind-aurora{
