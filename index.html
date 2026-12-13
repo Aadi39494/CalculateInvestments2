@@ -4412,41 +4412,47 @@ html.currency-onboarding-active body{overflow:hidden}
     </filter>
   </defs>
   <g transform="translate(-175 -112) scale(1.35)">
+    <!-- Static aurora glass field and circular track. -->
+    <ellipse cx="526" cy="322" rx="326" ry="250" fill="url(#ciSceneHalo)"/>
+    <ellipse cx="526" cy="322" rx="254" ry="192" fill="#77cfc0" opacity=".12" filter="url(#ciSceneSoftGlow)"/>
+    <ellipse cx="526" cy="322" rx="248" ry="184" fill="none" stroke="#fff" stroke-opacity=".72" stroke-width="2"/>
+    <ellipse cx="526" cy="322" rx="215" ry="158" fill="none" stroke="#92b8e6" stroke-opacity=".28" stroke-width="2" stroke-dasharray="2 12"/>
 
-  <!-- One continuous growth field and orbit: no floating panels. -->
-  <ellipse cx="526" cy="322" rx="326" ry="250" fill="url(#ciSceneHalo)"/>
-  <ellipse cx="526" cy="322" rx="254" ry="192" fill="#77cfc0" opacity=".12" filter="url(#ciSceneSoftGlow)"/>
-  <ellipse cx="526" cy="322" rx="248" ry="184" fill="none" stroke="#fff" stroke-opacity=".72" stroke-width="2"/>
-  <ellipse cx="526" cy="322" rx="215" ry="158" fill="none" stroke="#92b8e6" stroke-opacity=".28" stroke-width="2" stroke-dasharray="2 12"/>
+    <!-- The bars and chart path stay aligned; only the moving trace and arrow travel upward. -->
+    <path d="M278 497H760" stroke="#7399b8" stroke-opacity=".22" stroke-width="2" stroke-linecap="round"/>
+    <path d="M304 497H714" stroke="#75c8b3" stroke-opacity=".28" stroke-width="7" stroke-linecap="round" filter="url(#ciSceneSoftGlow)"/>
+    <g fill="url(#ciSceneBars)" filter="url(#ciSceneShadow)">
+      <rect x="320" y="414" width="42" height="83" rx="15" opacity=".62"/>
+      <rect x="389" y="384" width="42" height="113" rx="15" opacity=".7"/>
+      <rect x="458" y="348" width="42" height="149" rx="15" opacity=".78"/>
+      <rect x="527" y="307" width="42" height="190" rx="15" opacity=".84"/>
+      <rect x="596" y="260" width="42" height="237" rx="15" opacity=".92"/>
+      <rect x="665" y="214" width="42" height="283" rx="15"/>
+    </g>
+    <path d="M286 398C361 395 375 348 441 360S525 304 580 310 657 240 712 248 766 188 813 154"
+          fill="none" stroke="#74b9d9" stroke-opacity=".28" stroke-width="8" stroke-linecap="round"/>
+    <path class="ciGraphFlow" pathLength="1000" d="M286 398C361 395 375 348 441 360S525 304 580 310 657 240 712 248 766 188 813 154"
+          fill="none" stroke="url(#ciSceneGrowth)" stroke-width="9" stroke-linecap="round" stroke-dasharray="70 930"/>
+    <g class="ciMovingArrow" fill="#348f95">
+      <path d="M-16 -12L2 0L-16 12L-11 0Z"/>
+      <animateMotion path="M286 398C361 395 375 348 441 360S525 304 580 310 657 240 712 248 766 188 813 154"
+                    dur="1.6s" repeatCount="indefinite" rotate="auto"/>
+    </g>
 
-  <!-- Rising columns share one baseline and one gradient. -->
-  <path d="M278 497H760" stroke="#7399b8" stroke-opacity=".22" stroke-width="2" stroke-linecap="round"/>
-  <path d="M304 497H714" stroke="#75c8b3" stroke-opacity=".28" stroke-width="7" stroke-linecap="round" filter="url(#ciSceneSoftGlow)"/>
-  <g fill="url(#ciSceneBars)" filter="url(#ciSceneShadow)">
-    <rect x="320" y="414" width="42" height="83" rx="15" opacity=".62"/>
-    <rect x="389" y="384" width="42" height="113" rx="15" opacity=".7"/>
-    <rect x="458" y="348" width="42" height="149" rx="15" opacity=".78"/>
-    <rect x="527" y="307" width="42" height="190" rx="15" opacity=".84"/>
-    <rect x="596" y="260" width="42" height="237" rx="15" opacity=".92"/>
-    <rect x="665" y="214" width="42" height="283" rx="15"/>
-  </g>
-
-  <!-- The rising line connects the columns to the destination above. -->
-  <path d="M286 398C361 395 375 348 441 360S525 304 580 310 657 240 712 248 766 188 813 154"
-        fill="none" stroke="#74b9d9" stroke-opacity=".2" stroke-width="22" stroke-linecap="round" filter="url(#ciSceneSoftGlow)"/>
-  <path d="M286 398C361 395 375 348 441 360S525 304 580 310 657 240 712 248 766 188 813 154"
-        fill="none" stroke="url(#ciSceneGrowth)" stroke-width="8" stroke-linecap="round"/>
-  <path d="M781 157l34-9-7 35" fill="none" stroke="#398f9a" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
-  <circle cx="813" cy="154" r="10" fill="#fff" stroke="#598fcd" stroke-width="5"/>
-
-  <!-- Small currency markers sit on the same orbit as the rising path. -->
-  <g font-family="system-ui,-apple-system,'Segoe UI',sans-serif" font-weight="800" text-anchor="middle" fill="#3473c5" filter="url(#ciSceneShadow)">
-    <g><circle cx="526" cy="126" r="25" fill="#fff" fill-opacity=".9" stroke="#fff" stroke-width="3"/><text x="526" y="134" font-size="23">£</text></g>
-    <g><circle cx="776" cy="319" r="25" fill="#fff" fill-opacity=".9" stroke="#fff" stroke-width="3"/><text x="776" y="327" font-size="23">$</text></g>
-    <g><circle cx="666" cy="514" r="25" fill="#fff" fill-opacity=".9" stroke="#fff" stroke-width="3"/><text x="666" y="522" font-size="22">S$</text></g>
-    <g><circle cx="348" cy="270" r="25" fill="#fff" fill-opacity=".9" stroke="#fff" stroke-width="3"/><text x="348" y="278" font-size="21">₩</text></g>
-    <g><circle cx="385" cy="505" r="25" fill="#fff" fill-opacity=".9" stroke="#fff" stroke-width="3"/><text x="385" y="513" font-size="23">€</text></g>
-  </g>
+    <!-- Every selector currency follows the same circular route; badges remain upright. -->
+    <g class="ciCurrencyOrbit" font-family="system-ui,-apple-system,'Segoe UI',sans-serif"
+       font-weight="800" text-anchor="middle" fill="#3473c5" filter="url(#ciSceneShadow)">
+      <g><circle cx="0" cy="0" r="25" fill="#fff" fill-opacity=".94" stroke="#fff" stroke-width="3"/><text x="0" y="8" font-size="23">£</text><animateMotion path="M526 138 A248 184 0 0 1 526 506 A248 184 0 0 1 526 138" dur="18s" begin="0s" repeatCount="indefinite" rotate="0"/></g>
+      <g><circle cx="0" cy="0" r="25" fill="#fff" fill-opacity=".94" stroke="#fff" stroke-width="3"/><text x="0" y="8" font-size="23">$</text><animateMotion path="M526 138 A248 184 0 0 1 526 506 A248 184 0 0 1 526 138" dur="18s" begin="-1.8s" repeatCount="indefinite" rotate="0"/></g>
+      <g><circle cx="0" cy="0" r="25" fill="#fff" fill-opacity=".94" stroke="#fff" stroke-width="3"/><text x="0" y="8" font-size="23">€</text><animateMotion path="M526 138 A248 184 0 0 1 526 506 A248 184 0 0 1 526 138" dur="18s" begin="-3.6s" repeatCount="indefinite" rotate="0"/></g>
+      <g><circle cx="0" cy="0" r="25" fill="#fff" fill-opacity=".94" stroke="#fff" stroke-width="3"/><text x="0" y="8" font-size="20">₽</text><animateMotion path="M526 138 A248 184 0 0 1 526 506 A248 184 0 0 1 526 138" dur="18s" begin="-5.4s" repeatCount="indefinite" rotate="0"/></g>
+      <g><circle cx="0" cy="0" r="25" fill="#fff" fill-opacity=".94" stroke="#fff" stroke-width="3"/><text x="0" y="8" font-size="22">¥</text><animateMotion path="M526 138 A248 184 0 0 1 526 506 A248 184 0 0 1 526 138" dur="18s" begin="-7.2s" repeatCount="indefinite" rotate="0"/></g>
+      <g><circle cx="0" cy="0" r="25" fill="#fff" fill-opacity=".94" stroke="#fff" stroke-width="3"/><text x="0" y="8" font-size="21">₹</text><animateMotion path="M526 138 A248 184 0 0 1 526 506 A248 184 0 0 1 526 138" dur="18s" begin="-9s" repeatCount="indefinite" rotate="0"/></g>
+      <g><circle cx="0" cy="0" r="25" fill="#fff" fill-opacity=".94" stroke="#fff" stroke-width="3"/><text x="0" y="8" font-size="16">C$</text><animateMotion path="M526 138 A248 184 0 0 1 526 506 A248 184 0 0 1 526 138" dur="18s" begin="-10.8s" repeatCount="indefinite" rotate="0"/></g>
+      <g><circle cx="0" cy="0" r="25" fill="#fff" fill-opacity=".94" stroke="#fff" stroke-width="3"/><text x="0" y="8" font-size="16">A$</text><animateMotion path="M526 138 A248 184 0 0 1 526 506 A248 184 0 0 1 526 138" dur="18s" begin="-12.6s" repeatCount="indefinite" rotate="0"/></g>
+      <g><circle cx="0" cy="0" r="25" fill="#fff" fill-opacity=".94" stroke="#fff" stroke-width="3"/><text x="0" y="8" font-size="16">S$</text><animateMotion path="M526 138 A248 184 0 0 1 526 506 A248 184 0 0 1 526 138" dur="18s" begin="-14.4s" repeatCount="indefinite" rotate="0"/></g>
+      <g><circle cx="0" cy="0" r="25" fill="#fff" fill-opacity=".94" stroke="#fff" stroke-width="3"/><text x="0" y="8" font-size="19">₩</text><animateMotion path="M526 138 A248 184 0 0 1 526 506 A248 184 0 0 1 526 138" dur="18s" begin="-16.2s" repeatCount="indefinite" rotate="0"/></g>
+    </g>
   </g>
 </svg></div>
   <div class="currency-finance-motion" aria-hidden="true">
@@ -8610,7 +8616,7 @@ document.addEventListener('click', function(event){
       }
       /* The actual logo is the direct child #ciChooserBrandFixed. Keep it in the extreme corner. */
       #launchIntro.launch-intro.is-chooser>#ciChooserBrandFixed{
-        position:fixed!important;top:0!important;right:0!important;left:auto!important;bottom:auto!important;
+        position:fixed!important;top:0!important;right:-16px!important;left:auto!important;bottom:auto!important;
         width:190px!important;height:auto!important;min-width:0!important;max-width:190px!important;
         margin:0!important;padding:0!important;display:none;align-items:flex-start!important;
         justify-content:flex-end!important;z-index:100000!important;pointer-events:none!important;
@@ -8644,7 +8650,7 @@ document.addEventListener('click', function(event){
           opacity:.7!important;animation-duration:6.2s!important;
         }
         #launchIntro.launch-intro.is-chooser>#ciChooserBrandFixed{
-          top:0!important;right:0!important;width:150px!important;max-width:150px!important;
+          top:0!important;right:-16px!important;width:150px!important;max-width:150px!important;
         }
         #launchIntro.launch-intro.is-chooser>#ciChooserBrandFixed img{
           width:150px!important;min-width:150px!important;max-width:150px!important;max-height:none!important;
@@ -8667,26 +8673,20 @@ document.addEventListener('click', function(event){
         #launchIntro.launch-intro.is-chooser .mini-finance-loop.laptop-loop-one{animation:none!important}
       }
 
-      /* One composed finance illustration with one calm upward motion. */
+      /* Keep the scene still except for its rising graph and orbiting currency marks. */
+      #launchIntro.launch-intro.is-chooser{animation:none!important}
+      #launchIntro.launch-intro.is-chooser>.ci-wind-aurora::before,
+      #launchIntro.launch-intro.is-chooser>.ci-wind-aurora::after{animation:none!important}
       #launchIntro.launch-intro.is-chooser .ci-right-redesign{
-        animation:none!important;transform:none!important;
-        will-change:auto!important;
+        animation:none!important;transform:none!important;will-change:auto!important;
       }
       #launchIntro.launch-intro.is-chooser .ci-right-redesign>svg,
-      #launchIntro.launch-intro.is-chooser .ci-right-redesign>svg *{
-        animation:none!important;
+      #launchIntro.launch-intro.is-chooser .ci-right-redesign>svg *{animation:none!important}
+      #launchIntro.launch-intro.is-chooser .ci-right-redesign>svg{will-change:auto!important}
+      #launchIntro.launch-intro.is-chooser .ci-right-redesign .ciGraphFlow{
+        animation:ciGraphDashFast 1.6s linear infinite!important;will-change:stroke-dashoffset!important;
       }
-      #launchIntro.launch-intro.is-chooser .ci-right-redesign>svg{
-        --ci-rise-from:24px;--ci-rise-in:14px;--ci-rise-mid:-24px;--ci-rise-end:-42px;
-        transform-origin:center center!important;will-change:transform,opacity!important;
-        animation:ciUnifiedFinanceRise 10s cubic-bezier(.42,0,.28,1) infinite!important;
-      }
-      @keyframes ciUnifiedFinanceRise{
-        0%{transform:translate3d(0,var(--ci-rise-from,24px),0) scale(.985);opacity:0}
-        14%{transform:translate3d(0,var(--ci-rise-in,14px),0) scale(.995);opacity:.96}
-        78%{transform:translate3d(0,var(--ci-rise-mid,-24px),0) scale(1);opacity:1}
-        100%{transform:translate3d(0,var(--ci-rise-end,-42px),0) scale(1);opacity:0}
-      }
+      @keyframes ciGraphDashFast{to{stroke-dashoffset:-1000}}
       /* Retire the legacy loop at every size so the new composition is the only right-side art. */
       #launchIntro.launch-intro.is-chooser .mini-finance-loop.laptop-loop-one{
         display:none!important;visibility:hidden!important;opacity:0!important;
@@ -8701,12 +8701,12 @@ document.addEventListener('click', function(event){
         }
         #launchIntro.launch-intro.is-chooser .ci-right-redesign>svg{
           display:block!important;width:100%!important;height:100%!important;
-          --ci-rise-from:8px;--ci-rise-in:4px;--ci-rise-mid:-6px;--ci-rise-end:-12px;
-          animation:ciUnifiedFinanceRise 10s cubic-bezier(.42,0,.28,1) infinite!important;
         }
       }
       @media(prefers-reduced-motion:reduce){
-        #launchIntro.launch-intro.is-chooser .ci-right-redesign>svg{animation:none!important;will-change:auto!important}
+        #launchIntro.launch-intro.is-chooser .ci-right-redesign .ciGraphFlow{animation:none!important;stroke-dasharray:none!important}
+        #launchIntro.launch-intro.is-chooser .ciMovingArrow animateMotion,
+        #launchIntro.launch-intro.is-chooser .ciCurrencyOrbit animateMotion{display:none!important}
       }
     `;
     // Retain one full-screen background layer as a direct child of the chooser.
