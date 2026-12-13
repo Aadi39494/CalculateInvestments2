@@ -8483,12 +8483,13 @@ document.addEventListener('click', function(event){
   function initChooserVisualRepair(){
     const intro=document.getElementById("launchIntro");
     const onboarding=document.getElementById("currencyOnboarding");
-    if(!intro||!onboarding||document.getElementById("ciChooserBrandFixed"))return;
+    if(!intro||!onboarding)return;
 
     const oldBrand=intro.querySelector(".onboarding-v3-logo");
     const logo=intro.querySelector("#onboardingLogo");
-    if(logo){
-      const brand=document.createElement("div");
+    let brand=document.getElementById("ciChooserBrandFixed");
+    if(!brand&&logo){
+      brand=document.createElement("div");
       brand.id="ciChooserBrandFixed";
       brand.setAttribute("aria-label","Calculate Investments");
       brand.appendChild(logo);
@@ -8496,8 +8497,12 @@ document.addEventListener('click', function(event){
       if(oldBrand)oldBrand.remove();
     }
 
-    const css=document.createElement("style");
-    css.id="ciChooserVisualRepairStyles";
+    let css=document.getElementById("ciChooserVisualRepairStyles");
+    if(!css){
+      css=document.createElement("style");
+      css.id="ciChooserVisualRepairStyles";
+      document.body.appendChild(css);
+    }
     css.textContent=`
       #launchIntro.launch-intro.is-chooser{
         background:linear-gradient(135deg,#f4f8ff 0%,#eef5ff 48%,#edf8f5 100%)!important;
@@ -8556,7 +8561,7 @@ document.addEventListener('click', function(event){
       }
       /* The actual logo is the direct child #ciChooserBrandFixed. Keep it in the extreme corner. */
       #launchIntro.launch-intro.is-chooser>#ciChooserBrandFixed{
-        position:fixed!important;top:2px!important;right:14px!important;left:auto!important;bottom:auto!important;
+        position:fixed!important;top:2px!important;right:30px!important;left:auto!important;bottom:auto!important;
         width:190px!important;height:auto!important;min-width:0!important;max-width:190px!important;
         margin:0!important;padding:0!important;display:none;align-items:flex-start!important;
         justify-content:flex-end!important;z-index:100000!important;pointer-events:none!important;
@@ -8590,7 +8595,7 @@ document.addEventListener('click', function(event){
           opacity:.66!important;animation-duration:17.5s!important;
         }
         #launchIntro.launch-intro.is-chooser>#ciChooserBrandFixed{
-          top:2px!important;right:10px!important;width:150px!important;max-width:150px!important;
+          top:2px!important;right:24px!important;width:150px!important;max-width:150px!important;
         }
         #launchIntro.launch-intro.is-chooser>#ciChooserBrandFixed img{
           width:150px!important;min-width:150px!important;max-width:150px!important;max-height:none!important;
@@ -8613,8 +8618,6 @@ document.addEventListener('click', function(event){
         #launchIntro.launch-intro.is-chooser .mini-finance-loop.laptop-loop-one{animation:none!important}
       }
     `;
-    document.body.appendChild(css);
-
     // Retain one full-screen background layer as a direct child of the chooser.
     intro.querySelector(":scope > .ci-crazy-moving-aurora")?.remove();
     let wind=intro.querySelector(":scope > .ci-wind-aurora");
