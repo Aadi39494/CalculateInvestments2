@@ -4387,7 +4387,7 @@ html.currency-onboarding-active body{overflow:hidden}
     </svg>
 
   <div class="ci-right-redesign" aria-hidden="true">
-<svg viewBox="0 0 1000 640" preserveAspectRatio="xMidYMid meet" role="presentation">
+<svg viewBox="80 0 870 640" preserveAspectRatio="xMidYMid meet" role="presentation">
   <defs>
     <radialGradient id="ciSceneHalo" cx="52%" cy="47%" r="56%">
       <stop offset="0" stop-color="#ffffff" stop-opacity=".92"/>
@@ -4411,38 +4411,58 @@ html.currency-onboarding-active body{overflow:hidden}
       <feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#547ba6" flood-opacity=".12"/>
     </filter>
   </defs>
-  <g transform="translate(-175 -112) scale(1.42)">
+  <g transform="translate(-300 -157) scale(1.50)">
     <!-- Static aurora glass field and circular track. -->
     <ellipse cx="526" cy="322" rx="326" ry="250" fill="url(#ciSceneHalo)"/>
     <ellipse cx="526" cy="322" rx="254" ry="192" fill="#77cfc0" opacity=".12" filter="url(#ciSceneSoftGlow)"/>
     <ellipse cx="526" cy="322" rx="248" ry="184" fill="none" stroke="#fff" stroke-opacity=".72" stroke-width="2"/>
     <ellipse cx="526" cy="322" rx="215" ry="158" fill="none" stroke="#92b8e6" stroke-opacity=".28" stroke-width="2" stroke-dasharray="2 12"/>
 
-        <!-- Bars and both graph lines rise and settle together. -->
+            <!-- Each bar breathes on its own; the growth line has a small independent lift. -->
     <g class="ciGraphLift">
-    <path d="M278 497H760" stroke="#7399b8" stroke-opacity=".22" stroke-width="2" stroke-linecap="round"/>
-    <path d="M304 497H714" stroke="#75c8b3" stroke-opacity=".28" stroke-width="7" stroke-linecap="round" filter="url(#ciSceneSoftGlow)"/>
-    <g fill="url(#ciSceneBars)" filter="url(#ciSceneShadow)">
-      <rect x="320" y="414" width="42" height="83" rx="15" opacity=".62"/>
-      <rect x="389" y="384" width="42" height="113" rx="15" opacity=".7"/>
-      <rect x="458" y="348" width="42" height="149" rx="15" opacity=".78"/>
-      <rect x="527" y="307" width="42" height="190" rx="15" opacity=".84"/>
-      <rect x="596" y="260" width="42" height="237" rx="15" opacity=".92"/>
-      <rect x="665" y="214" width="42" height="283" rx="15"/>
-    </g>
-    <path d="M286 398C361 395 375 348 441 360S525 304 580 310 657 240 712 248 766 188 813 154"
-          fill="none" stroke="#74b9d9" stroke-opacity=".46" stroke-width="8" stroke-linecap="round"/>
-    <path class="ciGraphFlow" pathLength="1000" d="M286 398C361 395 375 348 441 360S525 304 580 310 657 240 712 248 766 188 813 154"
-          fill="none" stroke="url(#ciSceneGrowth)" stroke-width="9" stroke-linecap="round" stroke-dasharray="170 830"/>
-    <g class="ciMovingArrow" fill="#348f95">
-      <path d="M-16 -12L2 0L-16 12L-11 0Z"/>
-      <animateMotion path="M286 398C361 395 375 348 441 360S525 304 580 310 657 240 712 248 766 188 813 154"
-                    dur="1.25s" repeatCount="indefinite" rotate="auto"/>
-    </g>
-      <animateTransform attributeName="transform" attributeType="XML" type="translate"
-        values="0 -30;0 30;0 -30" keyTimes="0;0.5;1"
-        keySplines=".42 0 .58 1;.42 0 .58 1" calcMode="spline"
-        dur="0.9s" repeatCount="indefinite" additive="sum"/>
+      <path d="M278 497H760" stroke="#7399b8" stroke-opacity=".22" stroke-width="2" stroke-linecap="round"/>
+      <path d="M304 497H714" stroke="#75c8b3" stroke-opacity=".28" stroke-width="7" stroke-linecap="round" filter="url(#ciSceneSoftGlow)"/>
+      <g fill="url(#ciSceneBars)" filter="url(#ciSceneShadow)">
+        <rect x="320" y="414" width="42" height="83" rx="15" opacity=".62">
+          <animate attributeName="y" values="414;402;414;426;414" keyTimes="0;0.25;0.5;0.75;1" keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1" calcMode="spline" dur="1.6s" begin="0s" repeatCount="indefinite"/>
+          <animate attributeName="height" values="83;95;83;71;83" keyTimes="0;0.25;0.5;0.75;1" keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1" calcMode="spline" dur="1.6s" begin="0s" repeatCount="indefinite"/>
+        </rect>
+        <rect x="389" y="384" width="42" height="113" rx="15" opacity=".7">
+          <animate attributeName="y" values="384;372;384;396;384" keyTimes="0;0.25;0.5;0.75;1" keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1" calcMode="spline" dur="1.6s" begin="-.24s" repeatCount="indefinite"/>
+          <animate attributeName="height" values="113;125;113;101;113" keyTimes="0;0.25;0.5;0.75;1" keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1" calcMode="spline" dur="1.6s" begin="-.24s" repeatCount="indefinite"/>
+        </rect>
+        <rect x="458" y="348" width="42" height="149" rx="15" opacity=".78">
+          <animate attributeName="y" values="348;336;348;360;348" keyTimes="0;0.25;0.5;0.75;1" keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1" calcMode="spline" dur="1.6s" begin="-.48s" repeatCount="indefinite"/>
+          <animate attributeName="height" values="149;161;149;137;149" keyTimes="0;0.25;0.5;0.75;1" keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1" calcMode="spline" dur="1.6s" begin="-.48s" repeatCount="indefinite"/>
+        </rect>
+        <rect x="527" y="307" width="42" height="190" rx="15" opacity=".84">
+          <animate attributeName="y" values="307;295;307;319;307" keyTimes="0;0.25;0.5;0.75;1" keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1" calcMode="spline" dur="1.6s" begin="-.72s" repeatCount="indefinite"/>
+          <animate attributeName="height" values="190;202;190;178;190" keyTimes="0;0.25;0.5;0.75;1" keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1" calcMode="spline" dur="1.6s" begin="-.72s" repeatCount="indefinite"/>
+        </rect>
+        <rect x="596" y="260" width="42" height="237" rx="15" opacity=".92">
+          <animate attributeName="y" values="260;248;260;272;260" keyTimes="0;0.25;0.5;0.75;1" keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1" calcMode="spline" dur="1.6s" begin="-.96s" repeatCount="indefinite"/>
+          <animate attributeName="height" values="237;249;237;225;237" keyTimes="0;0.25;0.5;0.75;1" keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1" calcMode="spline" dur="1.6s" begin="-.96s" repeatCount="indefinite"/>
+        </rect>
+        <rect x="665" y="214" width="42" height="283" rx="15">
+          <animate attributeName="y" values="214;202;214;226;214" keyTimes="0;0.25;0.5;0.75;1" keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1" calcMode="spline" dur="1.6s" begin="-1.2s" repeatCount="indefinite"/>
+          <animate attributeName="height" values="283;295;283;271;283" keyTimes="0;0.25;0.5;0.75;1" keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1" calcMode="spline" dur="1.6s" begin="-1.2s" repeatCount="indefinite"/>
+        </rect>
+      </g>
+      <g class="ciGraphLineLift">
+        <path d="M286 398C361 395 375 348 441 360S525 304 580 310 657 240 712 248 766 188 813 154"
+              fill="none" stroke="#74b9d9" stroke-opacity=".46" stroke-width="8" stroke-linecap="round"/>
+        <path class="ciGraphFlow" pathLength="1000" d="M286 398C361 395 375 348 441 360S525 304 580 310 657 240 712 248 766 188 813 154"
+              fill="none" stroke="url(#ciSceneGrowth)" stroke-width="9" stroke-linecap="round" stroke-dasharray="170 830"/>
+        <g class="ciMovingArrow" fill="#348f95">
+          <path d="M-16 -12L2 0L-16 12L-11 0Z"/>
+          <animateMotion path="M286 398C361 395 375 348 441 360S525 304 580 310 657 240 712 248 766 188 813 154"
+                        dur="1.25s" repeatCount="indefinite" rotate="auto"/>
+        </g>
+        <animateTransform attributeName="transform" attributeType="XML" type="translate"
+          values="0 -8;0 8;0 -8" keyTimes="0;0.5;1"
+          keySplines=".42 0 .58 1;.42 0 .58 1" calcMode="spline"
+          dur="1.4s" repeatCount="indefinite" additive="sum"/>
+      </g>
     </g>
 
     <!-- Every selector currency follows the same circular route; badges remain upright. -->
@@ -8731,21 +8751,36 @@ document.addEventListener('click', function(event){
         #launchIntro#launchIntro.launch-intro.is-chooser .ciMovingArrow animateMotion,
         #launchIntro#launchIntro.launch-intro.is-chooser .ciCurrencyOrbit animateMotion{display:none!important}
       }
-      /* Final sizing and motion rules apply after this stylesheet is injected. */
+      /* Fill the right half while keeping the chart clear of the currency grid. */
       @media(min-width:761px){
         #launchIntro.launch-intro.is-chooser .ci-right-redesign{
-          left:47vw!important;right:1vw!important;
+          left:50vw!important;right:.5vw!important;
+        }
+      }
+      @media(min-width:761px) and (max-width:1100px){
+        #launchIntro.launch-intro.is-chooser .ci-right-redesign{
+          left:50vw!important;right:1vw!important;
         }
       }
       @media(max-width:760px) and (min-height:840px){
         #launchIntro.launch-intro.is-chooser .ci-right-redesign{
-          width:min(228px,62vw)!important;
+          width:min(260px,68vw)!important;bottom:0!important;
         }
       }
+      /* Soft, full-screen aurora motion behind the still selector content. */
+      #launchIntro#launchIntro.launch-intro.is-chooser>.ci-wind-aurora::before{
+        animation:ciFullScreenWindFlow 4.8s ease-in-out infinite alternate!important;
+      }
+      #launchIntro#launchIntro.launch-intro.is-chooser>.ci-wind-aurora::after{
+        animation:ciFullScreenWindRibbon 3.8s ease-in-out infinite alternate!important;
+      }
       @media(prefers-reduced-motion:reduce){
-        #launchIntro.launch-intro.is-chooser .ci-right-redesign .ciGraphLift animateTransform{
-          display:none!important;
-        }
+        #launchIntro#launchIntro.launch-intro.is-chooser>.ci-wind-aurora::before,
+        #launchIntro#launchIntro.launch-intro.is-chooser>.ci-wind-aurora::after{animation:none!important}
+        #launchIntro#launchIntro.launch-intro.is-chooser .ci-right-redesign .ciGraphFlow{animation:none!important}
+        #launchIntro#launchIntro.launch-intro.is-chooser .ci-right-redesign animateMotion,
+        #launchIntro#launchIntro.launch-intro.is-chooser .ci-right-redesign .ciGraphLift animate,
+        #launchIntro#launchIntro.launch-intro.is-chooser .ci-right-redesign .ciGraphLineLift animateTransform{display:none!important}
       }
     `;
     // Retain one full-screen background layer as a direct child of the chooser.
@@ -9597,9 +9632,12 @@ document.addEventListener('click', function(event){
     animation:none!important;
   }
   #launchIntro.launch-intro.is-chooser .ci-right-redesign animateMotion,
-  #launchIntro.launch-intro.is-chooser .ci-right-redesign .ciGraphLift animateTransform{
+  #launchIntro.launch-intro.is-chooser .ci-right-redesign .ciGraphLift animate,
+  #launchIntro.launch-intro.is-chooser .ci-right-redesign .ciGraphLineLift animateTransform{
     display:none!important;
   }
+  #launchIntro.launch-intro.is-chooser>.ci-wind-aurora::before,
+  #launchIntro.launch-intro.is-chooser>.ci-wind-aurora::after{animation:none!important;}
 }
 </style>
 
