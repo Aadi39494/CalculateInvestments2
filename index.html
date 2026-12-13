@@ -10535,5 +10535,112 @@ document.addEventListener('click', function(event){
   }
 </style>
 
+<style id="ci-chooser-hover-green-clean-scene-20261213">
+  /* Currency tile: show the green highlight immediately on mouse hover, keyboard focus or touch press. */
+  #launchIntro#launchIntro.launch-intro.is-chooser .currency-choice-button {
+    position:relative!important;
+    transition:transform .26s cubic-bezier(.2,.78,.24,1),background .26s ease,
+      border-color .26s ease,box-shadow .26s ease!important;
+  }
+  #launchIntro#launchIntro.launch-intro.is-chooser .currency-choice-button:hover,
+  #launchIntro#launchIntro.launch-intro.is-chooser .currency-choice-button:focus-visible,
+  #launchIntro#launchIntro.launch-intro.is-chooser .currency-choice-button:active {
+    z-index:13!important;
+    border:2px solid rgba(42,169,105,.92)!important;
+    background:linear-gradient(135deg,rgba(231,255,240,.98),rgba(244,255,249,.94))!important;
+    box-shadow:0 0 0 3px rgba(46,184,112,.17),0 11px 28px rgba(30,145,86,.19),
+      inset 0 1px 0 rgba(255,255,255,.98)!important;
+    transform:translateY(-3px) scale(1.018)!important;
+    outline:none!important;
+  }
+  #launchIntro#launchIntro.launch-intro.is-chooser .currency-choice-button:hover::before,
+  #launchIntro#launchIntro.launch-intro.is-chooser .currency-choice-button:focus-visible::before,
+  #launchIntro#launchIntro.launch-intro.is-chooser .currency-choice-button:active::before {
+    opacity:1!important;transform:scale(1)!important;
+    background:linear-gradient(110deg,rgba(210,255,226,.9),rgba(255,255,255,.62),rgba(220,250,233,.88))!important;
+  }
+  #launchIntro#launchIntro.launch-intro.is-chooser .currency-choice-button:hover::after,
+  #launchIntro#launchIntro.launch-intro.is-chooser .currency-choice-button:focus-visible::after {
+    content:"✓"!important;position:absolute!important;right:12px!important;top:50%!important;
+    display:grid!important;place-items:center!important;width:24px!important;height:24px!important;
+    border-radius:50%!important;background:#dcfce8!important;color:#16834d!important;
+    font-size:15px!important;font-weight:950!important;line-height:1!important;
+    opacity:1!important;transform:translateY(-50%) scale(1)!important;
+    box-shadow:0 2px 8px rgba(22,131,77,.15)!important;
+  }
+  #launchIntro#launchIntro.launch-intro.is-chooser .currency-choice-button:hover .currency-v2-symbol,
+  #launchIntro#launchIntro.launch-intro.is-chooser .currency-choice-button:focus-visible .currency-v2-symbol,
+  #launchIntro#launchIntro.launch-intro.is-chooser .currency-choice-button:active .currency-v2-symbol {
+    color:#117b49!important;background:linear-gradient(145deg,#f4fff7,#d7f8e4)!important;
+    box-shadow:0 5px 14px rgba(30,145,86,.14),inset 0 1px 0 #fff!important;
+    transform:scale(1.06)!important;
+  }
+  #launchIntro#launchIntro.launch-intro.is-chooser .currency-choice-button:hover .currency-copy strong,
+  #launchIntro#launchIntro.launch-intro.is-chooser .currency-choice-button:focus-visible .currency-copy strong {
+    color:#167747!important;
+  }
+  /* Keep the clicked choice green after the pointer moves away. */
+  #launchIntro#launchIntro.launch-intro.is-chooser .currency-choice-button.is-selected {
+    z-index:12!important;border:2px solid rgba(42,169,105,.9)!important;
+    background:linear-gradient(135deg,rgba(233,255,242,.98),rgba(238,250,255,.94))!important;
+    box-shadow:0 0 0 3px rgba(46,184,112,.18),0 12px 30px rgba(30,145,86,.2),
+      inset 0 1px 0 rgba(255,255,255,.98)!important;
+  }
+
+  /* Remove every decorative finance illustration, circle/orbit and graph from the chooser.
+     Only the small drawn flag SVGs are allowed to remain visible. */
+  #launchIntro#launchIntro.launch-intro.is-chooser .mini-finance-loop,
+  #launchIntro#launchIntro.launch-intro.is-chooser .mini-finance-loop *,
+  #launchIntro#launchIntro.launch-intro.is-chooser .ci-new-finance-scene,
+  #launchIntro#launchIntro.launch-intro.is-chooser .ci-right-redesign,
+  #launchIntro#launchIntro.launch-intro.is-chooser .currency-finance-motion,
+  #launchIntro#launchIntro.launch-intro.is-chooser .currency-orbit-layer,
+  #launchIntro#launchIntro.launch-intro.is-chooser .finance-quantum-orbits,
+  #launchIntro#launchIntro.launch-intro.is-chooser .currency-orbit,
+  #launchIntro#launchIntro.launch-intro.is-chooser .floating-cash,
+  #launchIntro#launchIntro.launch-intro.is-chooser .ciGraphLift,
+  #launchIntro#launchIntro.launch-intro.is-chooser .ciGraphLineLift,
+  #launchIntro#launchIntro.launch-intro.is-chooser .ciGraphFlow,
+  #launchIntro#launchIntro.launch-intro.is-chooser .ciMovingArrow,
+  #launchIntro#launchIntro.launch-intro.is-chooser .finance-bars,
+  #launchIntro#launchIntro.launch-intro.is-chooser .finance-chart-line,
+  #launchIntro#launchIntro.launch-intro.is-chooser .finance-chart-glow,
+  #launchIntro#launchIntro.launch-intro.is-chooser .finance-coins,
+  #launchIntro#launchIntro.launch-intro.is-chooser .finance-sparkles,
+  #launchIntro#launchIntro.launch-intro.is-chooser .finance-extra-graphics,
+  #launchIntro#launchIntro.launch-intro.is-chooser .finance-data-points {
+    display:none!important;visibility:hidden!important;opacity:0!important;
+    animation:none!important;transition:none!important;
+  }
+  #launchIntro#launchIntro.launch-intro.is-chooser svg:not(.currency-flag-svg) {
+    display:none!important;visibility:hidden!important;opacity:0!important;
+    animation:none!important;
+  }
+  #launchIntro#launchIntro.launch-intro.is-chooser .currency-finance-motion::before,
+  #launchIntro#launchIntro.launch-intro.is-chooser .currency-finance-motion::after,
+  #launchIntro#launchIntro.launch-intro.is-chooser .mini-finance-loop::before,
+  #launchIntro#launchIntro.launch-intro.is-chooser .mini-finance-loop::after {
+    content:none!important;display:none!important;animation:none!important;
+  }
+  #launchIntro#launchIntro.launch-intro.is-chooser>.ci-wind-aurora {
+    display:block!important;visibility:visible!important;opacity:1!important;
+    position:absolute!important;inset:-10%!important;z-index:0!important;
+    pointer-events:none!important;overflow:hidden!important;
+  }
+  @media(hover:none) {
+    #launchIntro#launchIntro.launch-intro.is-chooser .currency-choice-button:active {
+      transform:scale(.985)!important;
+    }
+  }
+  @media(prefers-reduced-motion:reduce) {
+    #launchIntro#launchIntro.launch-intro.is-chooser .currency-choice-button,
+    #launchIntro#launchIntro.launch-intro.is-chooser .currency-choice-button:hover,
+    #launchIntro#launchIntro.launch-intro.is-chooser .currency-choice-button:focus-visible,
+    #launchIntro#launchIntro.launch-intro.is-chooser .currency-choice-button:active {
+      transition:none!important;animation:none!important;
+    }
+  }
+</style>
+
 </body>
 </html>
