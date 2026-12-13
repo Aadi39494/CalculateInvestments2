@@ -8597,7 +8597,7 @@ document.addEventListener('click', function(event){
       }
       /* The actual logo is the direct child #ciChooserBrandFixed. Keep it in the extreme corner. */
       #launchIntro.launch-intro.is-chooser>#ciChooserBrandFixed{
-        position:fixed!important;top:2px!important;right:12px!important;left:auto!important;bottom:auto!important;
+        position:fixed!important;top:0!important;right:6px!important;left:auto!important;bottom:auto!important;
         width:190px!important;height:auto!important;min-width:0!important;max-width:190px!important;
         margin:0!important;padding:0!important;display:none;align-items:flex-start!important;
         justify-content:flex-end!important;z-index:100000!important;pointer-events:none!important;
@@ -8631,7 +8631,7 @@ document.addEventListener('click', function(event){
           opacity:.7!important;animation-duration:6.2s!important;
         }
         #launchIntro.launch-intro.is-chooser>#ciChooserBrandFixed{
-          top:2px!important;right:8px!important;width:150px!important;max-width:150px!important;
+          top:0!important;right:4px!important;width:150px!important;max-width:150px!important;
         }
         #launchIntro.launch-intro.is-chooser>#ciChooserBrandFixed img{
           width:150px!important;min-width:150px!important;max-width:150px!important;max-height:none!important;
@@ -8652,6 +8652,47 @@ document.addEventListener('click', function(event){
         #launchIntro.launch-intro.is-chooser>.ci-wind-aurora::after,
         #launchIntro.launch-intro.is-chooser .ci-right-redesign,
         #launchIntro.launch-intro.is-chooser .mini-finance-loop.laptop-loop-one{animation:none!important}
+      }
+
+      /* One composed finance illustration with one calm upward motion. */
+      #launchIntro.launch-intro.is-chooser .ci-right-redesign{
+        animation:none!important;transform:none!important;
+        will-change:auto!important;
+      }
+      #launchIntro.launch-intro.is-chooser .ci-right-redesign>svg,
+      #launchIntro.launch-intro.is-chooser .ci-right-redesign>svg *{
+        animation:none!important;
+      }
+      #launchIntro.launch-intro.is-chooser .ci-right-redesign>svg{
+        transform-origin:center center!important;
+        will-change:transform,opacity!important;
+        animation:ciUnifiedFinanceRise 9s cubic-bezier(.42,0,.28,1) infinite alternate!important;
+      }
+      @keyframes ciUnifiedFinanceRise{
+        0%{transform:translate3d(0,18px,0) scale(.99);opacity:.94}
+        72%{transform:translate3d(0,-15px,0) scale(1);opacity:1}
+        100%{transform:translate3d(0,-20px,0) scale(1);opacity:.98}
+      }
+      @media(max-width:760px){
+        #launchIntro.launch-intro.is-chooser .mini-finance-loop.laptop-loop-one{
+          display:none!important;visibility:hidden!important;
+        }
+      }
+      @media(max-width:760px) and (min-height:840px){
+        #launchIntro.launch-intro.is-chooser .ci-right-redesign{
+          display:block!important;visibility:visible!important;opacity:1!important;
+          position:absolute!important;left:50%!important;right:auto!important;top:auto!important;bottom:14px!important;
+          width:min(210px,60vw)!important;height:auto!important;aspect-ratio:1000/640!important;
+          margin:0!important;padding:0!important;z-index:3!important;overflow:visible!important;
+          pointer-events:none!important;transform:translateX(-50%)!important;animation:none!important;
+        }
+        #launchIntro.launch-intro.is-chooser .ci-right-redesign>svg{
+          display:block!important;width:100%!important;height:100%!important;
+          animation:ciUnifiedFinanceRise 9s cubic-bezier(.42,0,.28,1) infinite alternate!important;
+        }
+      }
+      @media(prefers-reduced-motion:reduce){
+        #launchIntro.launch-intro.is-chooser .ci-right-redesign>svg{animation:none!important;will-change:auto!important}
       }
     `;
     // Retain one full-screen background layer as a direct child of the chooser.
