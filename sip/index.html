@@ -5539,7 +5539,7 @@ document.addEventListener('click', function(event){
     css.id="ciChooserVisualRepairStyles";
     css.textContent=`
       #launchIntro.launch-intro.is-chooser{
-        background:linear-gradient(135deg,#071321 0%,#101a35 52%,#082421 100%)!important;
+        background:rgba(244,248,255,.12)!important;
         isolation:isolate!important;
       }
       #launchIntro.launch-intro.is-chooser::before,
@@ -5555,54 +5555,52 @@ document.addEventListener('click', function(event){
         position:absolute!important;inset:0!important;z-index:0!important;
         display:block!important;overflow:hidden!important;pointer-events:none!important;
         opacity:1!important;contain:paint!important;
-        background:linear-gradient(135deg,#071321 0%,#101a35 52%,#082421 100%)!important;
       }
       #ciChooserMovingBackground::before{
         content:"";position:absolute;inset:-34%!important;display:block;
         background:
-          radial-gradient(ellipse 42% 36% at 18% 30%,rgba(54,110,255,.36) 0%,rgba(54,110,255,0) 76%),
-          radial-gradient(ellipse 40% 35% at 82% 24%,rgba(35,210,177,.30) 0%,rgba(35,210,177,0) 74%),
-          radial-gradient(ellipse 42% 37% at 76% 82%,rgba(133,104,255,.29) 0%,rgba(133,104,255,0) 76%),
-          radial-gradient(ellipse 34% 32% at 20% 82%,rgba(48,166,225,.28) 0%,rgba(48,166,225,0) 76%),
-          linear-gradient(125deg,#071321 0%,#111d39 48%,#082925 100%);
+          radial-gradient(ellipse 38% 33% at 18% 30%,rgba(42,126,255,.52) 0%,rgba(42,126,255,0) 76%),
+          radial-gradient(ellipse 40% 35% at 82% 24%,rgba(28,204,174,.43) 0%,rgba(28,204,174,0) 74%),
+          radial-gradient(ellipse 42% 37% at 76% 82%,rgba(131,101,255,.37) 0%,rgba(131,101,255,0) 76%),
+          radial-gradient(ellipse 34% 32% at 20% 82%,rgba(62,174,221,.38) 0%,rgba(62,174,221,0) 76%),
+          linear-gradient(125deg,#edf4ff 0%,#f8fbff 46%,#eaf9f4 100%);
         background-size:160% 160%,170% 170%,165% 165%,160% 160%,100% 100%;
         background-position:0% 25%,100% 0%,100% 100%,0% 100%,50% 50%;
-        filter:blur(38px) saturate(1.38);
+        filter:blur(29px) saturate(1.65);
         opacity:.96;will-change:transform,background-position;
-        animation:ciChooserCrazyBackdrop 24s cubic-bezier(.42,0,.58,1) infinite!important;
+        animation:ciChooserCrazyBackdrop .86s linear infinite!important;
       }
       #ciChooserMovingBackground::after{
         content:"";position:absolute;inset:-60% -25%;display:block;
-        background:linear-gradient(112deg,transparent 34%,rgba(255,255,255,.13) 44%,rgba(255,255,255,.035) 49%,transparent 59%);
-        opacity:.42;pointer-events:none;mix-blend-mode:screen;
-        animation:ciChooserSheen 20s ease-in-out infinite alternate;
+        background:linear-gradient(112deg,transparent 34%,rgba(255,255,255,.17) 44%,rgba(255,255,255,.06) 49%,transparent 59%);
+        opacity:.8;pointer-events:none;mix-blend-mode:screen;
       }
       /* Three broad aurora ribbons create visible, fluid wave movement behind the UI. */
       #ciChooserMovingBackground .ci-aurora-wave{
         position:absolute!important;display:block!important;pointer-events:none!important;
         width:178vw!important;height:66vh!important;min-height:320px!important;
-        border-radius:50%!important;filter:blur(32px) saturate(1.42)!important;
-        opacity:.48!important;mix-blend-mode:screen!important;will-change:transform!important;z-index:1!important;
+        border-radius:50%!important;filter:blur(24px) saturate(1.9)!important;
+        opacity:.62!important;mix-blend-mode:multiply!important;will-change:transform!important;z-index:1!important;
         background-repeat:no-repeat!important;
       }
       #ciChooserMovingBackground .ci-aurora-wave.wave-one{
         left:-34%!important;top:2%!important;
         background:linear-gradient(112deg,transparent 0%,rgba(59,130,246,.08) 9%,rgba(59,130,246,.68) 24%,rgba(45,212,191,.66) 43%,rgba(139,112,255,.56) 61%,rgba(59,130,246,.34) 75%,transparent 91%)!important;
-        animation:ciAuroraRibbonOne 19s cubic-bezier(.45,0,.55,1) infinite alternate!important;
+        animation:ciAuroraRibbonOne 1.42s cubic-bezier(.45,0,.55,1) infinite alternate!important;
       }
       #ciChooserMovingBackground .ci-aurora-wave.wave-two{
         left:-15%!important;bottom:-31%!important;top:auto!important;
         width:190vw!important;height:60vh!important;min-height:290px!important;
-        opacity:.4!important;
+        opacity:.5!important;
         background:linear-gradient(108deg,transparent 0%,rgba(35,190,174,.08) 8%,rgba(35,190,174,.64) 25%,rgba(80,157,242,.54) 43%,rgba(139,112,255,.58) 59%,rgba(35,190,174,.32) 76%,transparent 92%)!important;
-        animation:ciAuroraRibbonTwo 24s cubic-bezier(.42,0,.58,1) infinite alternate!important;
+        animation:ciAuroraRibbonTwo 1.78s cubic-bezier(.42,0,.58,1) infinite alternate!important;
       }
       #ciChooserMovingBackground .ci-aurora-wave.wave-three{
         right:-44%!important;left:auto!important;top:20%!important;
         width:158vw!important;height:56vh!important;min-height:270px!important;
-        opacity:.36!important;
+        opacity:.44!important;
         background:linear-gradient(116deg,transparent 0%,rgba(79,145,255,.08) 10%,rgba(79,145,255,.58) 28%,rgba(70,224,190,.62) 45%,rgba(139,112,255,.5) 64%,rgba(79,145,255,.28) 80%,transparent 94%)!important;
-        animation:ciAuroraRibbonThree 21s cubic-bezier(.44,0,.56,1) infinite alternate!important;
+        animation:ciAuroraRibbonThree 1.5s cubic-bezier(.44,0,.56,1) infinite alternate!important;
       }
       @keyframes ciAuroraRibbonOne{
         0%{transform:translate3d(-24%,-9%,0) rotate(-11deg) scale(1,.8)}
@@ -5619,10 +5617,6 @@ document.addEventListener('click', function(event){
         50%{transform:translate3d(-2%,7%,0) rotate(-1deg) scale(1.1,1.12)}
         100%{transform:translate3d(-25%,-6%,0) rotate(-11deg) scale(1.06,.86)}
       }
-      @keyframes ciChooserSheen{
-        0%{transform:translate3d(-9%,-2%,0) rotate(-4deg)}
-        100%{transform:translate3d(9%,2%,0) rotate(4deg)}
-      }
       @keyframes ciChooserCrazyBackdrop{
         0%{transform:translate3d(-6%,3%,0) scale(1.04) rotate(-2deg);background-position:0% 25%,100% 0%,100% 100%,0% 100%,50% 50%}
         22%{transform:translate3d(5%,-4%,0) scale(1.12) rotate(1.6deg);background-position:85% 100%,0% 75%,20% 0%,100% 25%,20% 80%}
@@ -5631,7 +5625,7 @@ document.addEventListener('click', function(event){
         100%{transform:translate3d(-6%,3%,0) scale(1.04) rotate(-2deg);background-position:0% 25%,100% 0%,100% 100%,0% 100%,50% 50%}
       }
       #ciChooserBrandFixed{
-        position:fixed!important;top:1px!important;right:8px!important;left:auto!important;bottom:auto!important;
+        position:fixed!important;top:2px!important;right:18px!important;left:auto!important;bottom:auto!important;
         width:118px!important;height:auto!important;min-width:0!important;max-width:118px!important;
         margin:0!important;padding:0!important;display:none;align-items:flex-start!important;
         justify-content:flex-end!important;z-index:100000!important;pointer-events:none!important;
@@ -5658,15 +5652,15 @@ document.addEventListener('click', function(event){
         }
       }
       @media(max-width:760px){
-        #ciChooserBrandFixed{top:1px!important;right:5px!important;width:92px!important;max-width:92px!important}
+        #ciChooserBrandFixed{top:3px!important;right:9px!important;width:92px!important;max-width:92px!important}
         #ciChooserBrandFixed img{width:92px!important;min-width:92px!important;max-width:92px!important;max-height:40px!important}
-        #ciChooserMovingBackground .ci-aurora-wave{filter:blur(22px) saturate(1.35)!important;opacity:.36!important;mix-blend-mode:screen!important}
-        #ciChooserMovingBackground .ci-aurora-wave.wave-one{animation-duration:22s!important}
-        #ciChooserMovingBackground .ci-aurora-wave.wave-two{animation-duration:27s!important}
-        #ciChooserMovingBackground .ci-aurora-wave.wave-three{animation-duration:24s!important}
+        #ciChooserMovingBackground .ci-aurora-wave{filter:blur(20px) saturate(1.7)!important;opacity:.36!important;mix-blend-mode:multiply!important}
+        #ciChooserMovingBackground .ci-aurora-wave.wave-one{animation-duration:1.68s!important}
+        #ciChooserMovingBackground .ci-aurora-wave.wave-two{animation-duration:2.05s!important}
+        #ciChooserMovingBackground .ci-aurora-wave.wave-three{animation-duration:1.82s!important}
         #ciChooserMovingBackground::before{
           filter:blur(23px) saturate(1.45);
-          animation-duration:29s!important;
+          animation-duration:1.04s!important;
           opacity:.82;
         }
         #launchIntro.launch-intro.is-chooser .mini-finance-loop.laptop-loop-one{
@@ -5681,8 +5675,6 @@ document.addEventListener('click', function(event){
       }
       @media(prefers-reduced-motion:reduce){
         #ciChooserMovingBackground::before,
-        #ciChooserMovingBackground::after,
-        #ciChooserMovingBackground .ci-aurora-wave,
         #launchIntro.launch-intro.is-chooser .ci-right-redesign,
         #launchIntro.launch-intro.is-chooser .mini-finance-loop.laptop-loop-one{animation:none!important}
       }
