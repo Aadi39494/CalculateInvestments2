@@ -5552,6 +5552,12 @@ html.currency-onboarding-active body{overflow:hidden}
             <option value="IE">Ireland</option>
             <option value="NL">Netherlands</option>
             <option value="ES">Spain</option>
+            <option value="CN">China</option><option value="CH">Switzerland</option><option value="HK">Hong Kong</option>
+            <option value="KR">South Korea</option><option value="SE">Sweden</option><option value="MX">Mexico</option>
+            <option value="NZ">New Zealand</option><option value="NO">Norway</option><option value="TW">Taiwan</option>
+            <option value="BR">Brazil</option><option value="ZA">South Africa</option><option value="PL">Poland</option>
+            <option value="DK">Denmark</option><option value="ID">Indonesia</option><option value="TR">Türkiye</option>
+            <option value="TH">Thailand</option><option value="IL">Israel</option>
             <option value="OTHER">Other country / manual estimate</option>
           </select>
           <p class="salary-hint">Choose where you are tax-resident. Tax rules and currency update to match your selection; currency alone cannot identify a country.</p>
@@ -5559,7 +5565,7 @@ html.currency-onboarding-active body{overflow:hidden}
 
         <div class="field">
           <label for="salaryAnnualPay"><span id="salaryAnnualPayLabel">Annual CTC / Salary</span> <span class="hint" id="salaryAnnualPayHint">₹ / year</span></label>
-          <div class="suffix"><input id="salaryAnnualPay" type="number" inputmode="decimal" min="0" step="10000" value="1200000"><span id="salaryAnnualPaySymbol">₹</span></div>
+          <div class="suffix"><input id="salaryAnnualPay" type="text" inputmode="decimal" autocomplete="off" data-salary-money="1" value="1200000"><span id="salaryAnnualPaySymbol">₹</span></div>
         </div>
         <div class="field">
           <label for="salaryPayBasis">Salary figure represents</label>
@@ -5615,7 +5621,7 @@ html.currency-onboarding-active body{overflow:hidden}
               </div>
               <div class="field" style="margin-bottom:0">
                 <label for="salaryOldDeductions">Eligible deductions / exemptions <span class="hint">annual</span></label>
-                <div class="suffix"><input id="salaryOldDeductions" type="number" inputmode="decimal" min="0" step="10000" value="0"><span id="salaryOldDeductionsSymbol">₹</span></div>
+                <div class="suffix"><input id="salaryOldDeductions" type="text" inputmode="decimal" autocomplete="off" data-salary-money="1" value="0"><span id="salaryOldDeductionsSymbol">₹</span></div>
               </div>
             </div>
           </div>
@@ -5728,17 +5734,37 @@ html.currency-onboarding-active body{overflow:hidden}
             </div>
           </div>
 
+          <div id="salaryNewCountryFields" hidden>
+            <div class="salary-group-title">Local payroll and personal tax adjustments</div>
+            <p class="salary-hint" style="margin-bottom:12px">Applies only to the 17 new country models. Local or canton tax and extra employee schemes vary by location and employer. Enter only deductions or contributions that apply to your own payroll. Existing country models do not use these inputs.</p>
+            <div class="field" id="salaryNewCountryRegionRateField" hidden>
+              <label for="salaryNewCountryRegionRate">Local / canton / municipal income-tax rate</label>
+              <div class="suffix"><input id="salaryNewCountryRegionRate" type="number" inputmode="decimal" min="0" max="60" step="0.01" value="0"><span>%</span></div>
+            </div>
+            <div class="field">
+              <label for="salaryNewCountryExtraPayrollRate">Additional employee pension / payroll contribution <span class="hint">optional effective rate</span></label>
+              <div class="suffix"><input id="salaryNewCountryExtraPayrollRate" type="number" inputmode="decimal" min="0" max="30" step="0.1" value="0"><span>%</span></div>
+            </div>
+            <div class="field">
+              <label for="salaryNewCountryAnnualDeduction">Additional eligible annual deduction / relief <span class="hint" id="salaryNewCountryAnnualDeductionHint">₹ / year</span></label>
+              <div class="suffix"><input id="salaryNewCountryAnnualDeduction" type="text" inputmode="decimal" autocomplete="off" data-salary-money="1" value="0"><span id="salaryNewCountryAnnualDeductionSymbol">₹</span></div>
+            </div>
+            <div class="field" id="salaryNewCountryCreditPointsField" hidden>
+              <label for="salaryNewCountryCreditPoints">Israeli tax credit points</label>
+              <div class="suffix"><input id="salaryNewCountryCreditPoints" type="number" inputmode="decimal" min="0" max="20" step="0.25" value="2.25"><span>points</span></div>
+            </div>
+          </div>
           <p class="salary-tax-note" id="salaryTaxNote">Choose your tax-residence country to load its salary-tax rules and currency.</p>
         </div>
 
         <div class="new-two-field-row">
           <div class="field">
             <label for="salaryProfessionalTax"><span id="salaryProfessionalTaxLabel">Professional / Payroll Tax</span> <span class="hint" id="salaryProfessionalTaxHint">₹ / month</span></label>
-            <div class="suffix"><input id="salaryProfessionalTax" type="number" inputmode="decimal" min="0" step="50" value="200"><span id="salaryProfessionalTaxSymbol">₹</span></div>
+            <div class="suffix"><input id="salaryProfessionalTax" type="text" inputmode="decimal" autocomplete="off" data-salary-money="1" value="200"><span id="salaryProfessionalTaxSymbol">₹</span></div>
           </div>
           <div class="field">
             <label for="salaryOtherDeductions">Other Monthly Deductions <span class="hint" id="salaryOtherDeductionsHint">₹ / month</span></label>
-            <div class="suffix"><input id="salaryOtherDeductions" type="number" inputmode="decimal" min="0" step="100" value="0"><span id="salaryOtherDeductionsSymbol">₹</span></div>
+            <div class="suffix"><input id="salaryOtherDeductions" type="text" inputmode="decimal" autocomplete="off" data-salary-money="1" value="0"><span id="salaryOtherDeductionsSymbol">₹</span></div>
           </div>
         </div>
 
@@ -7694,10 +7720,39 @@ const SALARY_DEFAULTS={
   IE:{currency:'EUR',annualPay:60000,basis:'gross',professionalTax:0},
   NL:{currency:'EUR',annualPay:60000,basis:'gross',professionalTax:0},
   ES:{currency:'EUR',annualPay:45000,basis:'gross',professionalTax:0},
+  CN:{currency:'CNY',annualPay:240000,basis:'gross',professionalTax:0},
+  CH:{currency:'CHF',annualPay:100000,basis:'gross',professionalTax:0},
+  HK:{currency:'HKD',annualPay:360000,basis:'gross',professionalTax:0},
+  KR:{currency:'KRW',annualPay:50000000,basis:'gross',professionalTax:0},
+  SE:{currency:'SEK',annualPay:480000,basis:'gross',professionalTax:0},
+  MX:{currency:'MXN',annualPay:360000,basis:'gross',professionalTax:0},
+  NZ:{currency:'NZD',annualPay:80000,basis:'gross',professionalTax:0},
+  NO:{currency:'NOK',annualPay:650000,basis:'gross',professionalTax:0},
+  TW:{currency:'TWD',annualPay:900000,basis:'gross',professionalTax:0},
+  BR:{currency:'BRL',annualPay:90000,basis:'gross',professionalTax:0},
+  ZA:{currency:'ZAR',annualPay:360000,basis:'gross',professionalTax:0},
+  PL:{currency:'PLN',annualPay:120000,basis:'gross',professionalTax:0},
+  DK:{currency:'DKK',annualPay:500000,basis:'gross',professionalTax:0},
+  ID:{currency:'IDR',annualPay:120000000,basis:'gross',professionalTax:0},
+  TR:{currency:'TRY',annualPay:600000,basis:'gross',professionalTax:0},
+  TH:{currency:'THB',annualPay:600000,basis:'gross',professionalTax:0},
+  IL:{currency:'ILS',annualPay:180000,basis:'gross',professionalTax:0},
   OTHER:{currency:'USD',annualPay:60000,basis:'gross',professionalTax:0}
 };
 let salaryCurrencyConversionError=false;
-const SALARY_COUNTRY_NAMES={IN:'India',US:'United States',UK:'United Kingdom',CA:'Canada',AU:'Australia',JP:'Japan',SG:'Singapore',DE:'Germany',FR:'France',IE:'Ireland',NL:'Netherlands',ES:'Spain',OTHER:'Other country / manual estimate'};
+const SALARY_COUNTRY_NAMES={IN:'India',US:'United States',UK:'United Kingdom',CA:'Canada',AU:'Australia',JP:'Japan',SG:'Singapore',DE:'Germany',FR:'France',IE:'Ireland',NL:'Netherlands',ES:'Spain',CN:'China',CH:'Switzerland',HK:'Hong Kong',KR:'South Korea',SE:'Sweden',MX:'Mexico',NZ:'New Zealand',NO:'Norway',TW:'Taiwan',BR:'Brazil',ZA:'South Africa',PL:'Poland',DK:'Denmark',ID:'Indonesia',TR:'Türkiye',TH:'Thailand',IL:'Israel',OTHER:'Other country / manual estimate'};
+const SALARY_NEW_COUNTRY_KEYS=['CN','CH','HK','KR','SE','MX','NZ','NO','TW','BR','ZA','PL','DK','ID','TR','TH','IL'];
+const SALARY_NEW_COUNTRY_SETTINGS={
+ CN:{regionRate:0,extraPayrollRate:0,annualDeduction:0,creditPoints:0},CH:{regionRate:0,extraPayrollRate:0,annualDeduction:0,creditPoints:0},
+ HK:{regionRate:0,extraPayrollRate:0,annualDeduction:0,creditPoints:0},KR:{regionRate:0,extraPayrollRate:0,annualDeduction:0,creditPoints:0},
+ SE:{regionRate:32.38,extraPayrollRate:0,annualDeduction:0,creditPoints:0},MX:{regionRate:0,extraPayrollRate:0,annualDeduction:0,creditPoints:0},
+ NZ:{regionRate:0,extraPayrollRate:0,annualDeduction:0,creditPoints:0},NO:{regionRate:0,extraPayrollRate:0,annualDeduction:0,creditPoints:0},
+ TW:{regionRate:0,extraPayrollRate:0,annualDeduction:0,creditPoints:0},BR:{regionRate:0,extraPayrollRate:0,annualDeduction:0,creditPoints:0},
+ ZA:{regionRate:0,extraPayrollRate:0,annualDeduction:0,creditPoints:0},PL:{regionRate:0,extraPayrollRate:0,annualDeduction:0,creditPoints:0},
+ DK:{regionRate:25,extraPayrollRate:0,annualDeduction:0,creditPoints:0},ID:{regionRate:0,extraPayrollRate:0,annualDeduction:0,creditPoints:0},
+ TR:{regionRate:0,extraPayrollRate:0,annualDeduction:0,creditPoints:0},TH:{regionRate:0,extraPayrollRate:0,annualDeduction:0,creditPoints:0},
+ IL:{regionRate:0,extraPayrollRate:0,annualDeduction:0,creditPoints:2.25}
+};
 const SALARY_COUNTRY_STORAGE_KEY='calculateInvestments.salaryTaxResidence.v2';
 function readSavedSalaryCountry(){try{return localStorage.getItem(SALARY_COUNTRY_STORAGE_KEY)||null;}catch(error){return null;}}
 function saveSalaryCountry(country){try{localStorage.setItem(SALARY_COUNTRY_STORAGE_KEY,country);}catch(error){}}
@@ -7714,7 +7769,24 @@ const SALARY_SOURCE_URLS={
   FR:'https://www.service-public.fr/particuliers/actualites/A18045?lang=en',
   IE:'https://www.revenue.ie/en/personal-tax-credits-reliefs-and-exemptions/tax-relief-charts/index.aspx?year=2026',
   NL:'https://www.belastingdienst.nl/wps/wcm/connect/bldcontenten/belastingdienst/business/payroll_taxes/you_are_not_established_in_the_netherlands_are_you_required_to_withhold_payroll_taxes/when_you_are_going_to_withhold_payroll_taxes/calculating_payroll_taxes/rates/rates-2026/table-1-brackets-wage-tax-national-insurance-contributions-2026',
-  ES:'https://www.seg-social.es/wps/portal/wss/internet/Trabajadores/CotizacionRecaudacionTrabajadores/10721/10957/583/582'
+  ES:'https://www.seg-social.es/wps/portal/wss/internet/Trabajadores/CotizacionRecaudacionTrabajadores/10721/10957/583/582',
+  CN:'https://english.shanghai.gov.cn/en-Individuals-TaxandSocialSecurity-Individualincometax/20260805/20f3bf3f0da247b3b5dc7b27f88beebc.html',
+  CH:'https://www.estv.admin.ch/dam/de/sd-web/vFK3ntWLQ4s4/2-215-D-2025-d.pdf',
+  HK:'https://www.ird.gov.hk/eng/faq/budget2026_27.htm',
+  KR:'https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=7888&mi=2312',
+  SE:'https://www.skatteverket.se/download/18.1522bf3f19aea8075ba3285/1767885159120/belopp-och-procentsatser-for-inkomstar-2026.pdf',
+  MX:'https://sat.gob.mx/minisitio/NormatividadRMFyRGCE/documentos2026/rmf/anexos/Anexo-8-RMF-2026_DOF-28122025.pdf',
+  NZ:'https://www.ird.govt.nz/income-tax/income-tax-for-individuals/tax-codes-and-tax-rates-for-individuals/tax-rates-for-individuals',
+  NO:'https://www.skatteetaten.no/en/Rates/bracket-tax/?year=2026',
+  TW:'https://www.etax.nat.gov.tw/etwmain/en/announcement/alien-individual-income-tax/exemption-deduction-table',
+  BR:'https://www.gov.br/receitafederal/pt-br/assuntos/meu-imposto-de-renda/tabelas/2026',
+  ZA:'https://www.sars.gov.za/tax-rates/income-tax/rates-of-tax-for-individuals/',
+  PL:'https://www.podatki.gov.pl/en/residents',
+  DK:'https://skat.dk/en-us/help/botton-bracket-middle-bracket-top-bracket-and-additional-top-bracket-tax',
+  ID:'https://www.pajak.go.id/',
+  TR:'https://cdn.gib.gov.tr/api/gibportal-file/file/getFileResources?objectKey=arsiv%2Fyardim-kaynaklar%2Fyararli-bilgiler%2Fgelir-vergisi-tarifeleri%2Fgelir-vergisi-tarifesi-2026.pdf',
+  TH:'https://www.rd.go.th/english/6045.html',
+  IL:'https://www.btl.gov.il/English%20Homepage/Insurance/Ratesandamount/Pages/forSalaried.aspx'
 };
 // Worldwide 2026 bracket reference. TaxAtlas publishes a CC BY 4.0 dataset for
 // 203 countries/territories; country-specific models above remain the preferred
@@ -7807,10 +7879,12 @@ function salarySafeTaxSource(value,worldSource=false){
     return url.href;
   }catch(error){return '';}
 }
-function salaryInput(id,fallback=0){
-  const node=document.getElementById(id);const value=Number(node?.value);
-  return Number.isFinite(value)?value:fallback;
-}
+
+function salaryLocaleNumberInfo2026(){const locale=newToolCurrency(salaryGlobalCurrency()).locale;const parts=new Intl.NumberFormat(locale).formatToParts(1234567.8);return {locale,group:parts.find(p=>p.type==='group')?.value||',',decimal:parts.find(p=>p.type==='decimal')?.value||'.'};}
+function salaryParseLocalizedNumber2026(value){if(typeof value==='number')return value;let text=String(value??'').trim();if(!text)return 0;const info=salaryLocaleNumberInfo2026();if(info.group)text=text.split(info.group).join('');text=text.replace(/[\s\u00a0\u202f']/g,'');if(info.decimal!=='.')text=text.replace(info.decimal,'.');text=text.replace(/[^0-9+\-.]/g,'');const parsed=Number(text);return Number.isFinite(parsed)?parsed:NaN;}
+function salaryFormatMoneyInputs2026(){const info=salaryLocaleNumberInfo2026();const formatter=new Intl.NumberFormat(info.locale,{useGrouping:true,maximumFractionDigits:2});document.querySelectorAll('[data-salary-money="1"]').forEach(node=>{if(document.activeElement===node)return;const value=salaryParseLocalizedNumber2026(node.value);if(Number.isFinite(value)&&String(node.value??'').trim()!=='')node.value=formatter.format(value);});}
+function salaryBindMoneyInputs2026(){document.querySelectorAll('[data-salary-money="1"]').forEach(node=>{if(node.dataset.salaryMoneyBound==='1')return;node.dataset.salaryMoneyBound='1';node.addEventListener('focus',()=>{const value=salaryParseLocalizedNumber2026(node.value);if(Number.isFinite(value))node.value=String(value);});node.addEventListener('blur',()=>salaryFormatMoneyInputs2026());});}
+function salaryInput(id,fallback=0){const node=document.getElementById(id);const value=node?.dataset?.salaryMoney==='1'?salaryParseLocalizedNumber2026(node.value):Number(node?.value);return Number.isFinite(value)?value:fallback;}
 function salarySetProgressiveTax(income,bands){
   const amount=Math.max(0,Number(income)||0);let lower=0,tax=0,marginal=0,current=bands[0]||{upTo:Infinity,rate:0};
   for(const band of bands){
@@ -7846,7 +7920,8 @@ function salarySetCurrency(code){
   const labels=[
     ['salaryAnnualPayHint',format.symbol+' / year'],['salaryAnnualPaySymbol',format.symbol],['salaryOldDeductionsSymbol',format.symbol],
     ['salaryProfessionalTaxHint',format.symbol+' / month'],['salaryProfessionalTaxSymbol',format.symbol],
-    ['salaryOtherDeductionsHint',format.symbol+' / month'],['salaryOtherDeductionsSymbol',format.symbol]
+    ['salaryOtherDeductionsHint',format.symbol+' / month'],['salaryOtherDeductionsSymbol',format.symbol],
+    ['salaryNewCountryAnnualDeductionHint',format.symbol+' / year'],['salaryNewCountryAnnualDeductionSymbol',format.symbol]
   ];
   labels.forEach(([id,text])=>{const el=document.getElementById(id);if(el)el.textContent=text;});
   if(salaryGetCountry()==='IN'){
@@ -7862,7 +7937,10 @@ function salaryShowCountryFields(country){
   const sections={IN:'salaryIndiaFields',US:'salaryUSFields',UK:'salaryUKFields',CA:'salaryCanadaFields',SG:'salarySingaporeFields',FR:'salaryFranceFields',JP:'salaryJapanFields',DE:'salaryGermanyFields',IE:'salaryIrelandFields',ES:'salarySpainFields',OTHER:'salaryOtherFields'};
   Object.values(sections).forEach(id=>{const el=document.getElementById(id);if(el)el.hidden=true;});
   if(sections[country])document.getElementById(sections[country]).hidden=false;
-  const otherFields=document.getElementById('salaryOtherFields');if(otherFields&&isWorld)otherFields.hidden=true;
+  const otherFields=document.getElementById('salaryOtherFields');if(otherFields&&(isWorld||SALARY_NEW_COUNTRY_KEYS.includes(country)))otherFields.hidden=true;
+  const newCountryFields=document.getElementById('salaryNewCountryFields');if(newCountryFields)newCountryFields.hidden=!SALARY_NEW_COUNTRY_KEYS.includes(country);
+  const regionField=document.getElementById('salaryNewCountryRegionRateField');if(regionField)regionField.hidden=!['CH','SE','DK'].includes(country);
+  const creditPointsField=document.getElementById('salaryNewCountryCreditPointsField');if(creditPointsField)creditPointsField.hidden=country!=='IL';
   const euroField=document.getElementById('salaryEuroAdjustmentField');if(euroField)euroField.hidden=salaryGlobalCurrency()!=='EUR';
   const structure=document.getElementById('salaryIndiaStructure');if(structure)structure.hidden=country!=='IN';
   const basis=document.getElementById('salaryPayBasis');
@@ -7909,6 +7987,11 @@ function salarySetCountry(country,resetAmounts=true,preferredCurrency=null){
     document.getElementById('salaryManualTaxRate').value=0;
     document.getElementById('salaryOtherPayrollRate').value=0;
     document.getElementById('salaryEuroTaxOverride').value=0;
+    const newSettings=SALARY_NEW_COUNTRY_SETTINGS[key]||{regionRate:0,extraPayrollRate:0,annualDeduction:0,creditPoints:0};
+    document.getElementById('salaryNewCountryRegionRate').value=newSettings.regionRate;
+    document.getElementById('salaryNewCountryExtraPayrollRate').value=newSettings.extraPayrollRate;
+    document.getElementById('salaryNewCountryAnnualDeduction').value=newSettings.annualDeduction;
+    document.getElementById('salaryNewCountryCreditPoints').value=newSettings.creditPoints;
   }
   updateSalaryTaxNote();
 }
@@ -7958,7 +8041,7 @@ function salaryGermanyTax(x){
   if(income<=277825)return .42*income-11135.63;
   return .45*income-19470.38;
 }
-function salaryBuildTaxLocal(country,gross,professionalTaxAnnual,oldDeductionsAnnual=salaryInput('salaryOldDeductions')){
+function salaryBuildTaxLocal(country,gross,professionalTaxAnnual,oldDeductionsAnnual=salaryInput('salaryOldDeductions'),newCountryDeductionAnnual=0){
   const info={tax:0,payroll:0,payrollLabel:'Employee statutory payroll contributions',taxableIncome:gross,standardDeduction:0,bands:[],bandGroups:[],marginalRate:0,taxYear:'2026',summary:'',source:SALARY_SOURCE_URLS[country]||'',warnings:[]};
   const progressive=(income,limits,rates)=>{const bands=salaryMakeBands(limits,rates);const result=salarySetProgressiveTax(income,bands);return {...result,bands};};
   if(country==='IN'){
@@ -8057,6 +8140,137 @@ function salaryBuildTaxLocal(country,gross,professionalTaxAnnual,oldDeductionsAn
   if(country==='ES'){
     const limits=[12450,20200,35200,60000,300000,Infinity],rates=[.19,.24,.30,.37,.45,.47];const r=progressive(gross,limits,rates);const minimumCredit=salarySetProgressiveTax(5550,r.bands).tax;const regionalRate=Math.max(0,Math.min(20,salaryInput('salarySpainRegionalRate')))/100;info.tax=Math.max(0,r.tax-minimumCredit)+gross*regionalRate;info.taxableIncome=gross;info.bands=r.bands;info.marginalRate=r.marginalRate+regionalRate;info.bandGroups=[{label:'Spain reference schedule',bands:r.bands,activeIncome:gross,schedule:'Simplified combined IRPF reference'}];info.payrollLabel='Employee Social Security';info.payroll=Math.min(gross,5101.20*12)*Math.max(0,Math.min(20,salaryInput('salarySpainSocialRate',6.5)))/100;info.taxYear='Tax Year 2026';info.summary='Simplified reference IRPF schedule and 2026 employee Social Security contribution estimate, capped at the 2026 maximum monthly contribution base. Autonomous Community rates, family minimums and many deductions differ; regional adjustment can be entered.';info.warnings.push('Spain has regional IRPF differences. The displayed salary-tax bands are a simplified reference schedule, not a full autonomous-community payroll calculation.');return info;
   }
+
+  if(country==='CN'){
+    const social=gross*.105+gross*Math.max(0,Math.min(30,salaryInput('salaryNewCountryExtraPayrollRate')))/100;
+    const taxable=Math.max(0,gross-social-60000-Math.max(0,newCountryDeductionAnnual));
+    const r=progressive(taxable,[36000,144000,300000,420000,660000,960000,Infinity],[.03,.10,.20,.25,.30,.35,.45]);
+    info.tax=r.tax;info.payroll=social;info.payrollLabel='Employee social insurance + optional housing provident fund';info.taxableIncome=taxable;info.standardDeduction=60000+social+Math.max(0,newCountryDeductionAnnual);info.bands=r.bands;info.marginalRate=r.marginalRate;
+    info.bandGroups=[{label:'China resident comprehensive income',bands:r.bands,activeIncome:taxable,schedule:'Annual individual income tax'}];info.taxYear='Calendar Year 2026';info.summary='Resident comprehensive-income schedule, CNY 60,000 annual basic deduction and progressive annual rates. Employee social insurance is estimated; local housing provident-fund contributions can be entered separately.';info.warnings.push('Contribution bases and housing-fund rates vary by city. Special deductions, non-resident treatment and annual reconciliation are not fully modeled.');return info;
+  }
+  if(country==='CH'){
+    const social=Math.min(gross,148200)*.064+gross*Math.max(0,Math.min(30,salaryInput('salaryNewCountryExtraPayrollRate')))/100;
+    const taxable=Math.max(0,gross-social-Math.max(0,newCountryDeductionAnnual));
+    const federal=progressive(taxable,[15200,33200,43500,58000,76200,82100,108900,141500,185100,793900,Infinity],[0,.0077,.0088,.0264,.0297,.0594,.066,.088,.11,.132,.115]);
+    const localRate=Math.max(0,Math.min(60,salaryInput('salaryNewCountryRegionRate')))/100;
+    info.tax=federal.tax+taxable*localRate;info.payroll=social;info.payrollLabel='Employee AVS / AI / APG + unemployment insurance + optional pension';info.taxableIncome=taxable;info.standardDeduction=social+Math.max(0,newCountryDeductionAnnual);info.bands=federal.bands;info.marginalRate=federal.marginalRate+localRate;
+    info.bandGroups=[{label:'Swiss direct federal tax',bands:federal.bands,activeIncome:taxable,schedule:'2026 single tariff'},{label:'Canton / commune estimate',bands:[{upTo:Infinity,rate:localRate}],activeIncome:taxable,schedule:'User-entered effective local rate'}];info.taxYear='Tax Year 2026';info.summary='2026 single-person direct federal tariff plus adjustable canton / commune rate. Employee AVS / AI / APG and unemployment insurance are estimated at 6.4% up to CHF 148,200; occupational pension can be entered separately.';info.warnings.push('Cantonal and communal tax, church tax, marital status, deductions and occupational pension depend on canton, commune, age and pension plan.');return info;
+  }
+  if(country==='HK'){
+    const monthly=gross/12,mpf=monthly<7100?0:Math.min(monthly,30000)*.05*12;
+    const deductions=mpf+Math.max(0,newCountryDeductionAnnual),taxable=Math.max(0,gross-deductions-145000);
+    const r=progressive(taxable,[50000,100000,150000,200000,Infinity],[.02,.06,.10,.14,.17]);
+    const standardBase=Math.max(0,gross-deductions),standardTax=Math.min(standardBase,5000000)*.15+Math.max(0,standardBase-5000000)*.16;
+    const extra=gross*Math.max(0,Math.min(30,salaryInput('salaryNewCountryExtraPayrollRate')))/100;
+    info.tax=Math.min(r.tax,standardTax);info.payroll=mpf+extra;info.payrollLabel='Mandatory Provident Fund + optional payroll deductions';info.taxableIncome=taxable;info.standardDeduction=145000+deductions;info.bands=r.bands;info.marginalRate=r.marginalRate;
+    info.bandGroups=[{label:'Hong Kong salaries tax',bands:r.bands,activeIncome:taxable,schedule:'Progressive rates; lower of progressive or standard-rate method'}];info.taxYear='Year of Assessment 2026/27';info.summary='HKD 145,000 basic allowance, progressive salaries-tax bands and lower-of progressive / standard-rate comparison. Employee MPF is 5% of relevant monthly income from HKD 7,100 to HKD 30,000, capped at HKD 1,500 monthly.';info.warnings.push('Married, child and dependant allowances, charitable deductions and non-resident exemptions are not included.');return info;
+  }
+  if(country==='KR'){
+    const employmentDeduction=gross<=5000000?gross*.70:gross<=15000000?3500000+(gross-5000000)*.40:gross<=45000000?7500000+(gross-15000000)*.15:gross<=100000000?12000000+(gross-45000000)*.05:Math.min(20000000,14750000+(gross-100000000)*.02);
+    const taxable=Math.max(0,gross-employmentDeduction-1500000-Math.max(0,newCountryDeductionAnnual));
+    const r=progressive(taxable,[14000000,50000000,88000000,150000000,300000000,500000000,1000000000,Infinity],[.06,.15,.24,.35,.38,.40,.42,.45]);
+    const pension=Math.min(gross,6590000*12)*.0475,health=gross*.03595,care=health*.1314,employment=gross*.009;
+    const extra=gross*Math.max(0,Math.min(30,salaryInput('salaryNewCountryExtraPayrollRate')))/100;
+    info.tax=r.tax*1.10;info.payroll=pension+health+care+employment+extra;info.payrollLabel='National pension + health / long-term care + employment insurance';info.taxableIncome=taxable;info.standardDeduction=employmentDeduction+1500000+Math.max(0,newCountryDeductionAnnual);info.bands=r.bands;info.marginalRate=r.marginalRate*1.10;
+    info.bandGroups=[{label:'South Korea national income tax',bands:r.bands,activeIncome:taxable,schedule:'Annual progressive income tax'}];info.taxYear='Calendar Year 2026';info.summary='Employment-income deduction, KRW 1.5 million basic personal deduction, national tax bands and 10% local tax surcharge. Employee pension, health, long-term-care and employment-insurance contributions use 2026 rates.';info.warnings.push('Personal deductions, earned-income credits, non-taxable benefits and special employment categories are not modeled.');return info;
+  }
+  if(country==='SE'){
+    const local=Math.max(0,Math.min(60,salaryInput('salaryNewCountryRegionRate',32.38)))/100;
+    const taxable=Math.max(0,gross-17400-Math.max(0,newCountryDeductionAnnual)),state=Math.max(0,taxable-643000)*.20;
+    const extra=gross*Math.max(0,Math.min(30,salaryInput('salaryNewCountryExtraPayrollRate')))/100;
+    const bands=salaryMakeBands([643000,Infinity],[local,local+.20]);
+    info.tax=taxable*local+state;info.payroll=extra;info.payrollLabel='Optional employee pension / payroll contribution';info.taxableIncome=taxable;info.standardDeduction=17400+Math.max(0,newCountryDeductionAnnual);info.bands=bands;info.marginalRate=local+(taxable>643000?.20:0);
+    info.bandGroups=[{label:'Sweden municipal / regional tax',bands:[{upTo:Infinity,rate:local}],activeIncome:taxable,schedule:'2026 national-average local rate 32.38%'},{label:'Sweden state income tax',bands:[{upTo:643000,rate:0},{upTo:Infinity,rate:.20}],activeIncome:taxable,schedule:'20% above taxable SEK 643,000'}];info.taxYear='Income Year 2026';info.summary='2026 national-average combined municipal and regional tax defaults to 32.38%, plus 20% state tax above taxable SEK 643,000. Change the local rate to your municipality / region.';info.warnings.push('Basic allowance, earned-income tax credit, church fee and municipality-specific adjustments are simplified; actual tax may be lower because of personal credits.');return info;
+  }
+  if(country==='MX'){
+    const taxable=Math.max(0,gross-Math.max(0,newCountryDeductionAnnual));
+    const r=progressive(taxable,[10135.11,86022.11,151176.19,175735.66,210403.69,424353.97,668840.14,1276925.98,1702567.97,5107703.92,Infinity],[.0192,.064,.1088,.16,.1792,.2136,.2352,.30,.32,.34,.35]);
+    const imss=gross*.02375,extra=gross*Math.max(0,Math.min(30,salaryInput('salaryNewCountryExtraPayrollRate')))/100;
+    info.tax=r.tax;info.payroll=imss+extra;info.payrollLabel='Estimated employee IMSS social-security contributions';info.taxableIncome=taxable;info.standardDeduction=Math.max(0,newCountryDeductionAnnual);info.bands=r.bands;info.marginalRate=r.marginalRate;
+    info.bandGroups=[{label:'Mexico ISR annual salary tariff',bands:r.bands,activeIncome:taxable,schedule:'2026 annual progressive tariff'}];info.taxYear='Calendar Year 2026';info.summary='2026 annual ISR salary tariff with employee IMSS contributions estimated at 2.375% of gross pay. Additional eligible annual relief can be entered above.';info.warnings.push('Payroll withholding also depends on pay period, employment subsidy, UMA, IMSS salary base and contribution caps. This is not a full CFDI payroll calculation.');return info;
+  }
+  if(country==='NZ'){
+    const r=progressive(gross,[15600,53500,78100,180000,Infinity],[.105,.175,.30,.33,.39]);
+    const acc=Math.min(gross,156641)*.0175,extra=gross*Math.max(0,Math.min(30,salaryInput('salaryNewCountryExtraPayrollRate')))/100;
+    info.tax=r.tax;info.payroll=acc+extra;info.payrollLabel='ACC earners’ levy + optional KiwiSaver / payroll deduction';info.taxableIncome=gross;info.bands=r.bands;info.marginalRate=r.marginalRate;
+    info.bandGroups=[{label:'New Zealand individual income tax',bands:r.bands,activeIncome:gross,schedule:'PAYE annual rates'}];info.taxYear='1 April 2026 – 31 March 2027';info.summary='New Zealand progressive PAYE income-tax rates and 2026/27 ACC levy of 1.75% on earnings up to NZD 156,641. Optional KiwiSaver is not assumed unless entered.';info.warnings.push('Tax code, secondary income, tax credits, student-loan deductions, KiwiSaver membership and pay frequency affect payroll withholding.');return info;
+  }
+  if(country==='NO'){
+    const minDeduction=Math.min(gross*.46,95700),personalAllowance=114540;
+    const ordinaryBase=Math.max(0,gross-minDeduction-personalAllowance-Math.max(0,newCountryDeductionAnnual)),ordinaryTax=ordinaryBase*.22;
+    const bracket=progressive(gross,[226100,318300,725050,980100,1467200,Infinity],[0,.017,.04,.137,.168,.178]);
+    const ni=Math.max(0,gross-99650)*.076,extra=gross*Math.max(0,Math.min(30,salaryInput('salaryNewCountryExtraPayrollRate')))/100;
+    info.tax=ordinaryTax+bracket.tax;info.payroll=ni+extra;info.payrollLabel='Employee national insurance contribution + optional pension';info.taxableIncome=ordinaryBase;info.standardDeduction=minDeduction+personalAllowance+Math.max(0,newCountryDeductionAnnual);info.bands=bracket.bands;info.marginalRate=.22+bracket.marginalRate;
+    info.bandGroups=[{label:'Norway ordinary income tax',bands:[{upTo:Infinity,rate:.22}],activeIncome:ordinaryBase,schedule:'22% after deductions'},{label:'Norway bracket tax',bands:bracket.bands,activeIncome:gross,schedule:'2026 personal-income steps'}];info.taxYear='Income Year 2026';info.summary='2026 ordinary income tax at 22% after estimated employment and personal deductions, plus bracket tax and estimated employee national insurance.';info.warnings.push('Northern Norway reduced rates, age-specific rules, deductions and lower-limit calculations can change the final result.');return info;
+  }
+  if(country==='TW'){
+    const employment=Math.min(gross,227000),taxable=Math.max(0,gross-101000-136000-employment-Math.max(0,newCountryDeductionAnnual));
+    const r=progressive(taxable,[610000,1380000,2770000,5190000,Infinity],[.05,.12,.20,.30,.40]);
+    const insured=Math.min(gross,45800*12),extra=gross*Math.max(0,Math.min(30,salaryInput('salaryNewCountryExtraPayrollRate')))/100;
+    info.tax=r.tax;info.payroll=insured*(.023+.002+.01551)+extra;info.payrollLabel='Labour / employment insurance + employee NHI estimate';info.taxableIncome=taxable;info.standardDeduction=101000+136000+employment+Math.max(0,newCountryDeductionAnnual);info.bands=r.bands;info.marginalRate=r.marginalRate;
+    info.bandGroups=[{label:'Taiwan resident income tax',bands:r.bands,activeIncome:taxable,schedule:'2026 progressive tax rates'}];info.taxYear='Income Year 2026';info.summary='2026 resident tax brackets, taxpayer exemption, single-person standard deduction and employment-income deduction. Employee insurance and NHI are estimates.';info.warnings.push('Spouse / dependant exemptions, rent and special deductions, NHI dependants and insured-salary rounding are not included.');return info;
+  }
+  if(country==='BR'){
+    const monthly=gross/12,inssMonth=progressive(monthly,[1621,2902.84,4354.27,8475.55,Infinity],[.075,.09,.12,.14,.14]).tax,inss=Math.min(inssMonth,8475.55*.14)*12;
+    const taxable=Math.max(0,gross-inss-17640-Math.max(0,newCountryDeductionAnnual));
+    const r=progressive(taxable,[29145.60,33919.80,45012.60,55976.16,Infinity],[0,.075,.15,.225,.275]);
+    let reduction=0;if(gross<=60000)reduction=r.tax;else if(gross<=88200)reduction=Math.min(r.tax,Math.max(0,8429.73-.095575*gross));
+    const extra=gross*Math.max(0,Math.min(30,salaryInput('salaryNewCountryExtraPayrollRate')))/100;
+    info.tax=Math.max(0,r.tax-reduction);info.payroll=inss+extra;info.payrollLabel='Employee INSS social-security contribution';info.taxableIncome=taxable;info.standardDeduction=inss+17640+Math.max(0,newCountryDeductionAnnual);info.bands=r.bands;info.marginalRate=r.marginalRate;
+    info.bandGroups=[{label:'Brazil annual IRPF',bands:r.bands,activeIncome:taxable,schedule:'2026 annual progressive table'}];info.taxYear='Calendar Year 2026 (2027 annual return)';info.summary='2026 annual IRPF brackets after estimated employee INSS and annual simplified deduction capped at BRL 17,640, including annual tax reduction phasing out between BRL 60,000 and BRL 88,200.';info.warnings.push('Simplified deduction is used rather than itemized deductions. Monthly withholding, 13th salary, dependants and pension contributions may affect the annual return.');return info;
+  }
+  if(country==='ZA'){
+    const r=progressive(gross,[245100,383100,530200,695800,887000,1878600,Infinity],[.18,.26,.31,.36,.39,.41,.45]);
+    const extra=gross*Math.max(0,Math.min(30,salaryInput('salaryNewCountryExtraPayrollRate')))/100,uif=Math.min(gross,17712*12)*.01;
+    info.tax=Math.max(0,r.tax-17820);info.payroll=uif+extra;info.payrollLabel='Unemployment Insurance Fund (employee) + optional payroll deduction';info.taxableIncome=gross;info.bands=r.bands;info.marginalRate=r.marginalRate;
+    info.bandGroups=[{label:'South Africa individual income tax',bands:r.bands,activeIncome:gross,schedule:'2027 tax year (1 Mar 2026 – 28 Feb 2027)'}];info.taxYear='2027 tax year';info.summary='SARS 2027 tax-year brackets and primary rebate ZAR 17,820. Employee UIF is 1% of remuneration capped at ZAR 17,712 per month.';info.warnings.push('Assumes employee under 65 and primary rebate only. Medical credits, retirement contributions, fringe benefits and age rebates are not included.');return info;
+  }
+  if(country==='PL'){
+    const social=Math.min(gross,282600)*.1371,health=Math.max(0,gross-social)*.09;
+    const taxable=Math.max(0,gross-social-3000-Math.max(0,newCountryDeductionAnnual)),r=progressive(taxable,[120000,Infinity],[.12,.32]);
+    const extra=gross*Math.max(0,Math.min(30,salaryInput('salaryNewCountryExtraPayrollRate')))/100;
+    info.tax=Math.max(0,r.tax-3600);info.payroll=social+health+extra;info.payrollLabel='Employee ZUS social contributions + 9% health contribution';info.taxableIncome=taxable;info.standardDeduction=social+3000+Math.max(0,newCountryDeductionAnnual);info.bands=r.bands;info.marginalRate=r.marginalRate;
+    info.bandGroups=[{label:'Poland PIT scale',bands:r.bands,activeIncome:taxable,schedule:'12% to PLN 120,000 less PLN 3,600; 32% above'}];info.taxYear='Tax Year 2026';info.summary='Polish employment estimate using 2026 tax scale, PLN 3,600 annual tax reduction, employee ZUS contributions of 13.71% up to cap and 9% health insurance on the post-ZUS base.';info.warnings.push('Assumes standard PLN 250/month employment costs, no youth exemption, joint filing, child relief or PPK contribution.');return info;
+  }
+  if(country==='DK'){
+    const am=gross*.08,personal=Math.max(0,gross-am),allowance=54100,employmentAllowance=Math.min(personal*.1275,63300);
+    const taxable=Math.max(0,personal-allowance-employmentAllowance-Math.max(0,newCountryDeductionAnnual)),municipality=Math.max(0,Math.min(60,salaryInput('salaryNewCountryRegionRate',25)))/100;
+    const bottom=taxable*.1201,local=taxable*municipality,middle=Math.max(0,personal-641200)*.075,top=Math.max(0,personal-777900)*.075,topExtra=Math.max(0,personal-2592700)*.05;
+    const extra=gross*Math.max(0,Math.min(30,salaryInput('salaryNewCountryExtraPayrollRate')))/100;
+    const bands=salaryMakeBands([641200,777900,2592700,Infinity],[municipality+.1201,municipality+.1951,municipality+.2701,municipality+.3201]);
+    info.tax=bottom+local+middle+top+topExtra;info.payroll=am+Math.min(gross,99*12)+extra;info.payrollLabel='8% AM-bidrag + estimated ATP employee share';
+    info.taxableIncome=taxable;info.standardDeduction=allowance+employmentAllowance+Math.max(0,newCountryDeductionAnnual);info.bands=bands;info.marginalRate=municipality+.1201+(personal>641200?.075:0)+(personal>777900?.075:0)+(personal>2592700?.05:0);
+    info.bandGroups=[{label:'Denmark municipal + bottom-bracket tax',bands:[{upTo:Infinity,rate:municipality+.1201}],activeIncome:taxable,schedule:'2026 local rate (25% default) + 12.01% bottom tax'},{label:'Denmark national upper brackets',bands:[{upTo:641200,rate:0},{upTo:777900,rate:.075},{upTo:2592700,rate:.15},{upTo:Infinity,rate:.20}],activeIncome:personal,schedule:'2026 middle / top / additional top tax'}];
+    info.taxYear='Income Year 2026';info.summary='2026 AM-bidrag, personal allowance, employment allowance, 12.01% bottom tax and upper-bracket taxes. Municipal rate is adjustable; ATP is a small estimate.';info.warnings.push('Municipal tax, church tax, deductions, ATP hours and pension arrangements vary. Replace the illustrative rate with your municipality rate.');return info;
+  }
+  if(country==='ID'){
+    const jobExpense=Math.min(gross*.05,6000000),taxable=Math.max(0,gross-jobExpense-54000000-Math.max(0,newCountryDeductionAnnual));
+    const r=progressive(taxable,[60000000,250000000,500000000,5000000000,Infinity],[.05,.15,.25,.30,.35]);
+    const extra=gross*Math.max(0,Math.min(30,salaryInput('salaryNewCountryExtraPayrollRate')))/100,jht=gross*.02,pension=Math.min(gross,10042300*12)*.01,health=Math.min(gross,12000000*12)*.01;
+    info.tax=r.tax;info.payroll=jht+pension+health+extra;info.payrollLabel='BPJS employment and health employee contributions';info.taxableIncome=taxable;info.standardDeduction=jobExpense+54000000+Math.max(0,newCountryDeductionAnnual);info.bands=r.bands;info.marginalRate=r.marginalRate;
+    info.bandGroups=[{label:'Indonesia annual PPh 21',bands:r.bands,activeIncome:taxable,schedule:'Resident progressive income tax'}];info.taxYear='Tax Year 2026';info.summary='Annualized resident PPh 21 using progressive rates, IDR 54 million PTKP and 5% job-expense deduction capped at IDR 6 million. Employee BPJS contributions are estimated.';info.warnings.push('PTKP depends on marital / dependant status. Monthly TER withholding is reconciled at year end; BPJS ceilings and eligibility should be checked against employment records.');return info;
+  }
+  if(country==='TR'){
+    const minimumWage=33030*12,social=Math.min(gross,33030*7.5*12)*.15,taxable=Math.max(0,gross-social-Math.max(0,newCountryDeductionAnnual));
+    const limits=[190000,400000,1500000,5300000,Infinity],rates=[.15,.20,.27,.35,.40],r=progressive(taxable,limits,rates);
+    const exemption=progressive(Math.max(0,minimumWage-minimumWage*.15),limits,rates).tax,extra=gross*Math.max(0,Math.min(30,salaryInput('salaryNewCountryExtraPayrollRate')))/100;
+    info.tax=Math.max(0,r.tax-exemption);info.payroll=social+extra;info.payrollLabel='Employee SGK + unemployment insurance';info.taxableIncome=taxable;info.standardDeduction=social+Math.max(0,newCountryDeductionAnnual);info.bands=r.bands;info.marginalRate=r.marginalRate;
+    info.bandGroups=[{label:'Türkiye employment income tax',bands:r.bands,activeIncome:taxable,schedule:'2026 employment-income tariff'}];info.taxYear='Calendar Year 2026';info.summary='2026 employment-income tariff and estimated minimum-wage income-tax exemption, with employee SGK and unemployment insurance estimated at 15% up to contribution ceiling.';info.warnings.push('Minimum-wage exemption is calculated monthly in payroll and includes stamp duty. SGK bases, cumulative withholding, deductions and expatriate treatment can change results.');return info;
+  }
+  if(country==='TH'){
+    const expense=Math.min(gross*.5,100000),taxable=Math.max(0,gross-expense-60000-Math.max(0,newCountryDeductionAnnual));
+    const r=progressive(taxable,[150000,300000,500000,750000,1000000,2000000,5000000,Infinity],[0,.05,.10,.15,.20,.25,.30,.35]);
+    const social=Math.min(gross,17500*12)*.05,extra=gross*Math.max(0,Math.min(30,salaryInput('salaryNewCountryExtraPayrollRate')))/100;
+    info.tax=r.tax;info.payroll=social+extra;info.payrollLabel='Social Security Fund employee contribution + optional payroll savings';info.taxableIncome=taxable;info.standardDeduction=expense+60000+Math.max(0,newCountryDeductionAnnual);info.bands=r.bands;info.marginalRate=r.marginalRate;
+    info.bandGroups=[{label:'Thailand personal income tax',bands:r.bands,activeIncome:taxable,schedule:'2026 annual progressive income tax'}];info.taxYear='Calendar Year 2026';info.summary='Thai progressive personal income tax, 50% employment expense deduction capped at THB 100,000, THB 60,000 allowance, and 2026 employee Social Security estimated at 5% up to THB 17,500 per month.';info.warnings.push('Spouse / child / parent / insurance / retirement allowances, tax-residency exemptions and social-security exceptions are not fully modeled.');return info;
+  }
+  if(country==='IL'){
+    const taxable=Math.max(0,gross-Math.max(0,newCountryDeductionAnnual)),r=progressive(taxable,[84120,120720,228000,301200,560280,721560,Infinity],[.10,.14,.20,.31,.35,.47,.50]);
+    const monthly=gross/12,social=(Math.min(monthly,7703)*.0427+Math.max(0,Math.min(monthly,51910)-7703)*.1217)*12;
+    const points=Math.max(0,Math.min(20,salaryInput('salaryNewCountryCreditPoints',2.25))),extra=gross*Math.max(0,Math.min(30,salaryInput('salaryNewCountryExtraPayrollRate')))/100;
+    info.tax=Math.max(0,r.tax-points*242*12);info.payroll=social+extra;info.payrollLabel='National Insurance + health-insurance contributions';info.taxableIncome=taxable;info.standardDeduction=Math.max(0,newCountryDeductionAnnual);info.bands=r.bands;info.marginalRate=r.marginalRate;
+    info.bandGroups=[{label:'Israel individual income tax',bands:r.bands,activeIncome:taxable,schedule:'2026 annualized payroll brackets'}];info.taxYear='Tax Year 2026';info.summary='2026 wage-tax brackets, default 2.25 credit points (NIS 242 per month per point) and employee National Insurance / health contributions using published reduced and full monthly rates.';info.warnings.push('Credit points depend on residency, family status, children, military service and other personal conditions. Additional high-income surtax and exemptions are simplified.');return info;
+  }
   // Worldwide reference model. This function receives salary in the tax
   // residence's local currency; the wrapper below handles display conversion.
   const world=SALARY_WORLD_DATA[country];
@@ -8091,7 +8305,7 @@ function salaryBuildTax(country,gross,professionalTaxAnnual){
   if(!Number.isFinite(rate)||rate<=0){
     return {tax:0,payroll:0,payrollLabel:'Employee statutory payroll contributions',taxableIncome:gross,standardDeduction:0,bands:[],bandGroups:[],marginalRate:0,taxYear:'FX unavailable',summary:'The exchange rate needed to convert '+displayCode+' into '+localCode+' is not available. The calculator has paused this estimate rather than applying tax thresholds in the wrong currency.',source:SALARY_SOURCE_URLS[country]||SALARY_WORLD_DATA[country]?.url||'',warnings:['Currency conversion is unavailable. Reconnect to the internet and recalculate; no tax estimate has been applied.']};
   }
-  const local=salaryBuildTaxLocal(country,gross*rate,professionalTaxAnnual*rate,salaryInput('salaryOldDeductions')*rate);
+  const local=salaryBuildTaxLocal(country,gross*rate,professionalTaxAnnual*rate,salaryInput('salaryOldDeductions')*rate,salaryInput('salaryNewCountryAnnualDeduction')*rate);
   const back=value=>Number.isFinite(value)?value/rate:value;
   local.tax=back(local.tax);local.payroll=back(local.payroll);local.taxableIncome=back(local.taxableIncome);local.standardDeduction=back(local.standardDeduction||0);
   // Some country models intentionally reuse the same band-array object in
@@ -8140,7 +8354,25 @@ function updateSalaryTaxNote(){
   const source=salarySafeTaxSource(SALARY_SOURCE_URLS[country]||SALARY_WORLD_DATA[country]?.url,isWorldSource);
   const year=country==='IN'?'Tax Year 2026–27':country==='UK'?'2026–27':country==='AU'?'2026–27':country==='FR'?'2026 scale':country==='SG'?'YA 2027':country==='JP'?'2026':country==='OTHER'?'Manual':(SALARY_WORLD_DATA[country]?.tax_year||'2026');
   const link=source?' <a href="'+source+'" target="_blank" rel="noopener noreferrer">'+(isWorldSource?'Dataset details':'Official tax-rate source')+'</a>.':'';
-  const descriptions={IN:'India’s new or old personal income-tax slabs, salary standard deduction, resident-only rebates, surcharge and 4% cess are applied. Residency and age settings affect eligibility.',US:'Federal tax brackets and FICA are applied; state/local tax can be added using the adjustment field.',UK:'The correct UK income-tax bands and employee National Insurance are applied; choose Scotland separately.',CA:'Federal and selected provincial/territorial brackets are combined with estimated CPP and Employment Insurance.',AU:'Australian resident income-tax brackets and the standard Medicare levy are applied.',JP:'Japan’s employment-income deduction, basic deduction, national rates, reconstruction surtax and estimated local resident tax are applied.',SG:'Singapore resident or non-resident tax treatment is selected; eligible CPF is estimated by employee age.',DE:'Germany’s 2026 §32a income-tax formula is applied with an editable social-insurance estimate.',FR:'French progressive rates are applied per household tax share with an editable social-contribution estimate.',IE:'Irish income-tax bands, standard credits, USC and an annualised employee PRSI estimate are applied.',NL:'Dutch 2026 Box 1 rates and estimated general/employment tax credits are applied.',ES:'A simplified Spanish IRPF reference schedule and capped employee Social Security estimate are applied; regional adjustment is available.',OTHER:'Enter the effective income-tax and payroll contribution rates you want to model.'};
+  const descriptions={IN:'India’s new or old personal income-tax slabs, salary standard deduction, resident-only rebates, surcharge and 4% cess are applied. Residency and age settings affect eligibility.',US:'Federal tax brackets and FICA are applied; state/local tax can be added using the adjustment field.',UK:'The correct UK income-tax bands and employee National Insurance are applied; choose Scotland separately.',CA:'Federal and selected provincial/territorial brackets are combined with estimated CPP and Employment Insurance.',AU:'Australian resident income-tax brackets and the standard Medicare levy are applied.',JP:'Japan’s employment-income deduction, basic deduction, national rates, reconstruction surtax and estimated local resident tax are applied.',SG:'Singapore resident or non-resident tax treatment is selected; eligible CPF is estimated by employee age.',DE:'Germany’s 2026 §32a income-tax formula is applied with an editable social-insurance estimate.',FR:'French progressive rates are applied per household tax share with an editable social-contribution estimate.',IE:'Irish income-tax bands, standard credits, USC and an annualised employee PRSI estimate are applied.',NL:'Dutch 2026 Box 1 rates and estimated general/employment tax credits are applied.',ES:'A simplified Spanish IRPF reference schedule and capped employee Social Security estimate are applied; regional adjustment is available.',
+CN:'China 2026 resident comprehensive-income tax bands, basic deduction and estimated employee social insurance are applied; local housing-fund rates vary by city.',
+CH:'Swiss 2026 direct federal tax and adjustable canton / commune estimates are applied with employee social contributions.',
+HK:'Hong Kong 2026/27 salaries tax, basic allowance and mandatory MPF contributions are applied.',
+KR:'South Korea 2026 employment-income tax, local surtax and estimated employee insurance contributions are applied.',
+SE:'Sweden 2026 municipal / regional average tax and state income tax are estimated; personal tax credits vary.',
+MX:'Mexico 2026 annual ISR salary tariff and estimated employee IMSS contributions are applied.',
+NZ:'New Zealand PAYE tax bands and 2026/27 ACC earners’ levy are applied.',
+NO:'Norway 2026 ordinary income tax, bracket tax and estimated employee national insurance are applied.',
+TW:'Taiwan 2026 resident income tax and estimated employee insurance contributions are applied.',
+BR:'Brazil 2026 annual IRPF and progressive employee INSS contributions are applied.',
+ZA:'South Africa 2027 tax-year brackets, primary rebate and employee UIF are applied.',
+PL:'Poland 2026 employment PIT, employee ZUS contributions and health insurance are applied.',
+DK:'Denmark 2026 AM-bidrag, income-tax brackets and adjustable local tax are applied.',
+ID:'Indonesia 2026 annualized PPh 21 and estimated employee BPJS contributions are applied.',
+TR:'Türkiye 2026 employment income tax, estimated minimum-wage exemption and employee SGK are applied.',
+TH:'Thailand 2026 personal income tax and capped employee Social Security are applied.',
+IL:'Israel 2026 wage tax, credit points and employee National Insurance / health contributions are applied.',
+OTHER:'Enter the effective income-tax and payroll contribution rates you want to model.'};
   const worldDescription=isWorldSource?'Automatic progressive '+SALARY_WORLD_DATA[country].income_tax_brackets.length+'-band reference for '+salaryEscapeHtml(SALARY_WORLD_DATA[country].country)+'. Tax thresholds are converted from '+salaryEscapeHtml(SALARY_WORLD_DATA[country].currency||'local currency')+' into your selected site currency using a live FX rate. Employee social contributions use a headline estimate. Data last reviewed: '+salaryEscapeHtml(SALARY_WORLD_DATA[country].last_reviewed||'date not supplied')+'.':null;
   note.innerHTML=(descriptions[country]||worldDescription||descriptions.OTHER)+' Tax year: '+salaryEscapeHtml(year)+'.'+link+(isWorldSource?' <span>Worldwide reference data: TaxAtlas.io (CC BY 4.0).</span>':'');
 }
@@ -8218,6 +8450,7 @@ function calculateSalary(){
   const basisText=country==='IN'&&basis==='ctc'?'Employer PF and gratuity are removed from CTC to estimate cash salary. ':'The salary input is treated as gross employee pay. ';
   const resultNote=document.getElementById('salaryResultNote');resultNote.textContent=basisText+'Tax residence: '+SALARY_COUNTRY_NAMES[country]+'. '+tax.taxYear+'. '+tax.payrollLabel+' is shown separately from income tax. Estimates may differ from actual payroll due to tax credits, benefit eligibility, regional details and employer-specific rules.';
   updateSalaryTaxNote();
+  salaryFormatMoneyInputs2026();
 }
 function resetSalaryDefaultsForCountry(country){
   saveSalaryCountry(country);
@@ -8250,8 +8483,10 @@ document.getElementById('salaryCountrySelect').addEventListener('change',functio
 [
  'salaryTaxMode','salaryOldAgeBand','salaryOldDeductions','salaryUSFilingStatus','salaryUSStateRate','salaryUKRegion','salaryCanadaProvince',
  'salarySingaporeResidency','salarySingaporeCpf','salarySingaporeAge','salaryFranceParts','salaryFranceSocialRate','salaryJapanSocialRate','salaryGermanySocialRate',
- 'salaryIrelandStatus','salarySpainSocialRate','salarySpainRegionalRate','salaryManualTaxRate','salaryOtherPayrollRate','salaryEuroTaxOverride','salaryPayBasis'
+ 'salaryIrelandStatus','salarySpainSocialRate','salarySpainRegionalRate','salaryManualTaxRate','salaryOtherPayrollRate','salaryEuroTaxOverride','salaryNewCountryRegionRate','salaryNewCountryExtraPayrollRate','salaryNewCountryAnnualDeduction','salaryNewCountryCreditPoints','salaryPayBasis'
 ].forEach(id=>{const el=document.getElementById(id);if(el)el.addEventListener('change',calculateSalary);});
+salaryBindMoneyInputs2026();
+salaryFormatMoneyInputs2026();
 document.getElementById('calculateSalaryButton').addEventListener('click',calculateSalary);
 document.getElementById('resetSalaryButton').addEventListener('click',resetSalaryForm);
 // Map the initial site currency to a sensible tax-residence suggestion. The user can change it.
@@ -8310,7 +8545,7 @@ function applySiteCurrency(code, resetAmounts = true){
     // country and convert the salary amount when the shared currency changes.
     const salaryCountry = salaryGetCountry();
     const oldSalaryCode = salaryLastDisplayCurrency || validCode;
-    const salaryAmountIds=['salaryAnnualPay','salaryProfessionalTax','salaryOtherDeductions','salaryOldDeductions'];
+    const salaryAmountIds=['salaryAnnualPay','salaryProfessionalTax','salaryOtherDeductions','salaryOldDeductions','salaryNewCountryAnnualDeduction'];
     const oldSalaryAmounts=Object.fromEntries(salaryAmountIds.map(id=>[id,salaryInput(id)]));
     salarySetCountry(salaryCountry,false,validCode);
     if(oldSalaryCode!==validCode){
