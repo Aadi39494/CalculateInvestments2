@@ -8041,6 +8041,15 @@ function salaryGermanyTax(x){
   if(income<=277825)return .42*income-11135.63;
   return .45*income-19470.38;
 }
+function salaryUKClass1NationalInsurance2026(annualGross){
+  const monthlyGross=Math.max(0,Number(annualGross)||0)/12;
+  const primaryThreshold=1048;
+  const upperEarningsLimit=4189;
+  const monthlyEmployeeNI=
+    Math.max(0,Math.min(monthlyGross,upperEarningsLimit)-primaryThreshold)*0.08+
+    Math.max(0,monthlyGross-upperEarningsLimit)*0.02;
+  return monthlyEmployeeNI*12;
+}
 function salaryBuildTaxLocal(country,gross,professionalTaxAnnual,oldDeductionsAnnual=salaryInput('salaryOldDeductions'),newCountryDeductionAnnual=0){
   const info={tax:0,payroll:0,payrollLabel:'Employee statutory payroll contributions',taxableIncome:gross,standardDeduction:0,bands:[],bandGroups:[],marginalRate:0,taxYear:'2026',summary:'',source:SALARY_SOURCE_URLS[country]||'',warnings:[]};
   const progressive=(income,limits,rates)=>{const bands=salaryMakeBands(limits,rates);const result=salarySetProgressiveTax(income,bands);return {...result,bands};};
@@ -8077,8 +8086,8 @@ function salaryBuildTaxLocal(country,gross,professionalTaxAnnual,oldDeductionsAn
     const region=document.getElementById('salaryUKRegion').value;const allowance=Math.max(0,12570-Math.max(0,gross-100000)/2);info.standardDeduction=allowance;info.taxableIncome=Math.max(0,gross-allowance);
     const limits=region==='scotland'?[3967,16956,31092,62430,125140,Infinity]:[37700,125140,Infinity];
     const rates=region==='scotland'?[.19,.20,.21,.42,.45,.48]:[.20,.40,.45];const r=progressive(info.taxableIncome,limits,rates);info.tax=r.tax;info.bands=r.bands;info.marginalRate=r.marginalRate;info.bandGroups=[{label:region==='scotland'?'Scotland':'England / Wales / Northern Ireland',bands:r.bands,activeIncome:info.taxableIncome,schedule:'Income tax after personal allowance'}];
-    info.payrollLabel='Employee National Insurance';info.payroll=Math.max(0,Math.min(gross,50270)-12570)*.08+Math.max(0,gross-50270)*.02;
-    info.taxYear='Tax Year 2026–27';info.summary='Personal allowance £12,570, reduced by £1 for each £2 of income above £100,000; '+(region==='scotland'?'Scottish income-tax bands':'England, Wales and Northern Ireland income-tax bands')+' applied. Employee Class 1 National Insurance is calculated separately.';
+    info.payrollLabel='Employee Class 1 National Insurance (Category A)';info.payroll=salaryUKClass1NationalInsurance2026(gross);
+    info.taxYear='Tax Year 2026–27';info.summary='Personal allowance £12,570, reduced by £1 for each £2 of income above £100,000; '+(region==='scotland'?'Scottish income-tax bands':'England, Wales and Northern Ireland income-tax bands')+' applied. Employee Class 1 National Insurance (Category A) is also deducted: 8% on monthly earnings from £1,048 to £4,189 and 2% above £4,189. The annual estimate assumes 12 equal monthly pay periods.';
     return info;
   }
   if(country==='CA'){
@@ -8411,7 +8420,7 @@ function calculateSalary(){
   const annualTakeHome=grossCashAnnual-employeePf-annualPayroll-professionalTaxAnnual-otherDeductionsAnnual-annualIncomeTax;const monthlyTakeHome=annualTakeHome/12;
   const values={salaryMonthlyTakeHome:newToolMoney(monthlyTakeHome,code),salaryMonthlyTakeHomeSub:'Annual take-home: '+newToolMoney(annualTakeHome,code),salaryAnnualTakeHome:newToolMoney(annualTakeHome,code),salaryMonthlyGross:newToolMoney(grossCashAnnual/12,code),salaryMonthlyTax:newToolMoney(annualIncomeTax/12,code),salaryMonthlyEmployeePf:newToolMoney((employeePf+annualPayroll)/12,code)};
   Object.entries(values).forEach(([id,value])=>{const el=document.getElementById(id);if(el)el.textContent=value;});
-  const payrollLabel=document.getElementById('salaryPayrollStatLabel');if(payrollLabel)payrollLabel.textContent=country==='IN'?'Monthly Employee PF / Pension':'Monthly Statutory Payroll Deductions';
+  const payrollLabel=document.getElementById('salaryPayrollStatLabel');if(payrollLabel)payrollLabel.textContent=country==='IN'?'Monthly Employee PF / Pension':country==='UK'?'Monthly Employee National Insurance (Class 1)':'Monthly Statutory Payroll Deductions';
   const rows=[
     ['Annual CTC / gross salary entered',annualPay],
     ...(country==='IN'?[['Basic salary component',basicAnnual],['Employer PF contribution',basis==='ctc'?-employerPf:employerPf],['Gratuity provision',basis==='ctc'?-gratuity:gratuity]]:[]),
