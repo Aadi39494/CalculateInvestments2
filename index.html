@@ -9353,15 +9353,8 @@ document.addEventListener('click', function(event){
       }
       @media(prefers-reduced-motion:reduce){#launchIntro.launch-intro.is-chooser>.ci-wind-aurora::before,#launchIntro.launch-intro.is-chooser>.ci-wind-aurora::after{animation:none!important}}
 `;
-    // Retain one full-screen background layer as a direct child of the chooser.
-    intro.querySelector(":scope > .ci-crazy-moving-aurora")?.remove();
-    let wind=intro.querySelector(":scope > .ci-wind-aurora");
-    if(!wind){
-      wind=document.createElement("div");
-      wind.className="ci-wind-aurora";
-      wind.setAttribute("aria-hidden","true");
-      intro.insertBefore(wind,intro.firstChild);
-    }
+    // Remove legacy animated background layers; the chooser uses its existing static background.
+    intro.querySelectorAll(":scope > .ci-wind-aurora, :scope > .ci-crazy-moving-aurora").forEach(node=>node.remove());
 
     function syncChooserState(){
       const active=!!(intro.isConnected&&intro.classList.contains("is-chooser")&&
@@ -9369,10 +9362,8 @@ document.addEventListener('click', function(event){
         !intro.classList.contains("is-replaying"));
       const brand=document.getElementById("ciChooserBrandFixed");
       if(brand)brand.style.setProperty("display",active?"flex":"none","important");
-      wind.style.setProperty("display",active?"block":"none","important");
       if(!intro.isConnected){
         if(brand)brand.style.setProperty("display","none","important");
-        wind.remove();
         observer.disconnect();
       }
     }
@@ -10883,6 +10874,22 @@ document.addEventListener('click', function(event){
     #launchIntro#launchIntro.launch-intro.is-chooser .currency-choice-button:active {
       transition:none!important;animation:none!important;
     }
+  }
+</style>
+
+<style id="ci-remove-chooser-aurora-20261219">
+  /* Remove only the currency chooser's animated aurora backdrop. */
+  #launchIntro#launchIntro.launch-intro.is-chooser>.ci-wind-aurora,
+  #launchIntro#launchIntro.launch-intro.is-chooser>.ci-crazy-moving-aurora{
+    display:none!important;visibility:hidden!important;opacity:0!important;
+    animation:none!important;transition:none!important;pointer-events:none!important;
+  }
+  #launchIntro#launchIntro.is-chooser>.ci-wind-aurora::before,
+  #launchIntro#launchIntro.is-chooser>.ci-wind-aurora::after,
+  #launchIntro#launchIntro.is-chooser>.ci-crazy-moving-aurora::before,
+  #launchIntro#launchIntro.is-chooser>.ci-crazy-moving-aurora::after{
+    content:none!important;display:none!important;animation:none!important;
+    background:none!important;filter:none!important;
   }
 </style>
 
