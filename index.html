@@ -2745,7 +2745,8 @@ html.currency-onboarding-active body{overflow:hidden}
   if (!hasSharedPlan && !hasExplicitTool && (window.location.pathname === '/investment-calculator' || window.location.pathname === '/investment-calculator/')) {
     window.history.replaceState(null, '', '/' + window.location.search + window.location.hash);
   }
-  if (!hasSharedPlan && !hasExplicitTool) {
+  const forceCurrencyChooser = params.get('currencyStep') === '1';
+  if (!hasSharedPlan && (!hasExplicitTool || forceCurrencyChooser)) {
     document.documentElement.classList.add('currency-onboarding-active');
   }
 })();
