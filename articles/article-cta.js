@@ -5,8 +5,9 @@ const slug=(location.pathname.match(/\/articles\/([^/]+)\/?$/)||[])[1]||'';
 const rules=[
 {re:/(rent-vs-buy|rent-vs-own|rent-buy)/,tool:'rentbuy',title:'Try the Rent vs Buy Calculator',copy:'Compare renting with buying using your property price, rent, loan costs and investment assumptions.',button:'Compare rent vs buy'},
 {re:/(home-loan|mortgage|car-loan|personal-loan|education-loan|loan-emi|loan-repayment|loan-prepayment|auto-loan|refinance|fixed-vs-arm|fixed-vs-tracker)/,tool:'emi',title:'Try the Loan EMI Calculator',copy:'Estimate repayments, interest costs and the impact of extra payments.',button:'Calculate loan EMI'},
-{re:/(salary|ctc|gross-net|income-tax|tax-bracket|tax-bands|tax-regime|tax-withholding|estimated-quarterly-tax|side-hustle-tax|state-income-tax|payslip|pay-slip|student-loan)/,tool:'salary',title:'Try the In-Hand Salary Calculator',copy:'Estimate take-home pay after relevant deductions and taxes.',button:'Calculate take-home pay'},
-{re:/(swp|withdrawal|dividend-income|pension-drawdown|annuity|social-security|retirement-corpus|retirement-savings|retirement-healthcare|retirement-number|fire-number|fire-retirement|kiwisaver|superannuation|workplace-pension|sipp|401k|ira|epf|nps-vs-epf|ppf-vs)/,tool:'fire',title:'Try the Retirement & FIRE Calculator',copy:'Estimate a retirement target using spending, inflation and your time horizon.',button:'Plan retirement'},
+{re:/(salary|ctc|gross-net|income-tax|tax-bracket|tax-bands|tax-regime|tax-withholding|estimated-quarterly-tax|side-hustle-tax|state-income-tax|payslip|pay-slip|/),tool:'salary',title:'Try the In-Hand Salary Calculator',copy:'Estimate take-home pay after relevant deductions and taxes.',button:'Calculate take-home pay'},
+{re:/(swp|withdrawal|pension-drawdown|dividend-income)/,tool:'swp',title:'Try the SWP Withdrawal Calculator',copy:'Explore how long a portfolio may support regular withdrawals under different return and inflation assumptions.',button:'Plan regular withdrawals'},
+{re:/(annuity|social-security|retirement-corpus|retirement-savings|retirement-healthcare|retirement-number|fire-number|fire-retirement|kiwisaver|superannuation|workplace-pension|sipp|401k|ira|epf|nps-vs-epf|ppf-vs)/,tool:'fire',title:'Try the Retirement & FIRE Calculator',copy:'Estimate a retirement target using spending, inflation and your time horizon.',button:'Plan retirement'},
 {re:/(budget|emergency-fund|financial-plan|finances-after-marriage|financial-planning|financial-freedom|money-management|saving-goal|automate-savings)/,tool:'score',title:'Check your Financial Freedom Score',copy:'Get a structured snapshot of your financial habits, resilience and progress.',button:'Check my score'},
 {re:/(sip|lump-sum|lumpsum|compounding|invest|mutual-fund|index-fund|etf|equity-vs-debt|bond|treasury|t-bill|dollar-cost|asset-allocation|dividend-investing|portfolio|rebalancing|gold-investing|stock-market|elss|expense-ratio)/,tool:'sip',title:'Try the Investment & SIP Calculator',copy:'Project regular contributions, potential growth and inflation-adjusted outcomes.',button:'Calculate investment growth'}
 ];
@@ -35,5 +36,6 @@ card.querySelector('.ci-article-cta-title').textContent=choice.title;
 card.querySelector('.ci-article-cta-desc').textContent=choice.copy;
 const link=card.querySelector('.ci-article-cta-link');link.href=href;link.textContent=choice.button+' →';
 const hero=document.querySelector('.shell > header.hero');
-if(hero)hero.parentNode.insertBefore(card,hero);
+const top=document.querySelector('.shell > .top');
+if(hero)hero.parentNode.insertBefore(card,hero);else if(top)top.parentNode.insertBefore(card,top.nextSibling);
 })();
