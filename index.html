@@ -4605,7 +4605,7 @@ html.currency-onboarding-active body{overflow:hidden}
           <span class="currency-copy"><strong>INR<small>Indian Rupee</small></strong></span>
         </button>
         <button type="button" class="currency-choice-button" data-currency="KRW" aria-label="KRW — South Korean Won">
-          <span class="currency-flag" aria-hidden="true"><svg class="currency-flag-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 24" width="32" height="24" focusable="false" aria-hidden="true"><rect width="32" height="24" fill="#fff"/><path d="M16 7a5 5 0 0 1 0 10a5 5 0 0 0 0-10" fill="#cd2e3a"/><path d="M16 17a5 5 0 0 1 0-10a5 5 0 0 0 0 10" fill="#0047a0"/><g stroke="#111" stroke-width="1.35"><path d="M5 4l5 2M4 6l5 2M3 8l5 2M22 14l5 2M23 16l5 2M24 18l5 2"/></g></svg></span>
+          <span class="currency-flag" aria-hidden="true"><svg class="currency-flag-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 24" width="32" height="24" focusable="false" aria-hidden="true"><rect width="32" height="24" fill="#fff"/><defs><clipPath id="krw-red"><rect x="10" y="6" width="12" height="6"/></clipPath><clipPath id="krw-blue"><rect x="10" y="12" width="12" height="6"/></clipPath></defs><circle cx="16" cy="12" r="5" fill="#cd2e3a" clip-path="url(#krw-red)"/><circle cx="16" cy="12" r="5" fill="#0047a0" clip-path="url(#krw-blue)"/><g fill="#111"><path d="M4 3h1.5v5H4zM6.5 3H8v5H6.5zM24 16h1.5v5H24zM26.5 16H28v5h-1.5z"/><path d="M23 3h1.5v1.5H23zM26 3h1.5v1.5H26zM23 6.5h1.5V8H23zM26 6.5h1.5V8H26zM4 16h1.5v1.5H4zM7 16h1.5v1.5H7zM4 19.5h1.5V21H4zM7 19.5h1.5V21H7z"/></g></svg></span>
           <span class="currency-v2-symbol" aria-hidden="true">₩</span>
           <span class="currency-copy"><strong>KRW<small>South Korean Won</small></strong></span>
         </button>
@@ -10575,7 +10575,7 @@ document.addEventListener('click', function(event){
       margin-top:7px!important;font-size:12px!important;line-height:1.3!important;
     }
     #launchIntro#launchIntro.launch-intro.is-chooser>.onboarding-card-v3>.currency-choice-grid{
-      grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:7px!important;
+      grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:10px!important;
     }
     #launchIntro#launchIntro.launch-intro.is-chooser .currency-choice-button{
       min-height:56px!important;padding:6px 5px!important;gap:5px!important;border-radius:10px!important;
@@ -10600,7 +10600,7 @@ document.addEventListener('click', function(event){
   }
   @media(max-width:390px){
     #launchIntro#launchIntro.launch-intro.is-chooser>.onboarding-card-v3>.currency-choice-grid{
-      grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:7px!important;
+      grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important;
     }
     #launchIntro#launchIntro.launch-intro.is-chooser .currency-choice-button{min-height:52px!important;padding:6px 8px!important;gap:8px!important}
     #launchIntro#launchIntro.launch-intro.is-chooser .currency-flag{flex-basis:27px!important;width:27px!important;height:20px!important}
